@@ -1243,12 +1243,15 @@ if (clonePlayers[nextIdx].rank === 0 && isExactFourMatch(clonePlayers[nextIdx].c
     rankCounter++;
 }
 
-const rem = clonePlayers.filter(p => p.rank === 0 && !p.isLast);
-if (rem.length === 1) {
-    rem[0].isLast = true;
-    rem[0].totalPoints += getPointsForRank(rankCounter);
-    newStatus = (currentRound < totalRounds) ? 'round_over' : 'match_over';
-}
+                const rem = clonePlayers.filter(p => p.rank === 0 && !p.isLast);
+                if (rem.length <= 1) {
+                    if (rem.length === 1) {
+                        rem[0].isLast = true;
+                        rem[0].totalPoints += getPointsForRank(rankCounter);
+                    }
+                    newStatus = (currentRound < totalRounds) ? 'round_over' : 'match_over';
+                }
+
 
 let nextTurnIdx = nextIdx;
 if (newStatus === 'playing' && clonePlayers[nextIdx].rank !== 0) {
