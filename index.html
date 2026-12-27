@@ -1472,9 +1472,11 @@
                 });
                 return;
             }
-
+            if (isPassing) return;
+            isPassing = true;
             playCardPassSound();
             const movedCard = players[fromIdx].cards.splice(cardIdx, 1)[0];
+            isPassing = false;
             animateFly(fromIdx, nextIdx, () => {
                 if (roundOver) return;
                 players[nextIdx].cards.push(movedCard);
