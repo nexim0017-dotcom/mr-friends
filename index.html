@@ -18,7 +18,7 @@
         #rotate-warning { display: none; position: fixed; inset: 0; background: #041407; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; }
         @media screen and (orientation: portrait) { #rotate-warning { display: flex; } }
 
-        /* কাস্টম সবুজ-সোনালি ড্রপডাউন (সব ফোনে একরকম স্পষ্ট দেখাবে) */
+        /* কাস্টম সবুজ-সোনালি ড্রপডাউন */
         .c-dd-wrap { position: relative; display: inline-block; }
         .c-dd-btn { background: #0c1f10; border: 1.5px solid #ffd700; color: #ffd700; border-radius: 12px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
         .c-dd-menu { display: none; position: absolute; top: 112%; right: 0; background: #0e3b18; border: 2px solid #ffd700; border-radius: 10px; min-width: 85px; max-height: 155px; overflow-y: auto; z-index: 950; box-shadow: 0 6px 18px rgba(0,0,0,0.95); }
@@ -40,22 +40,27 @@
         .gold-btn { width: 100%; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 2px solid #fff59d; border-radius: 25px; padding: 8px 16px; font-size: 14px; font-weight: 900; cursor: pointer; }
         .gold-btn:active { transform: scale(0.96); }
 
-        /* স্ক্রিন ২: মেইন মেনু হাব */
-        .hub-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; }
+        /* স্ক্রিন ২: মেইন মেনু হাব (আসল লোগো ও নিচের কপিরাইট ব্যাজসহ) */
+        .hub-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; padding-bottom: 14px; }
         .user-profile-pill { position: absolute; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; background: rgba(12, 24, 15, 0.9); border: 2px solid #ffd700; border-radius: 30px; padding: 4px 14px 4px 5px; cursor: pointer; }
         .user-profile-pill .mini-pic { width: 34px; height: 34px; border-radius: 50%; background: #2e7d32; border: 1.5px solid #ffd700; display: flex; justify-content: center; align-items: center; overflow: hidden; font-size: 18px; }
         .user-profile-pill .mini-pic img { width: 100%; height: 100%; object-fit: cover; }
         .user-profile-pill .u-info small { display: block; font-size: 9px; color: #a5d6a7; }
         .user-profile-pill .u-info strong { font-size: 13px; color: #ffd700; }
-        .circular-logo-box { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #282006 0%, #0d0a01 100%); border: 4px solid #ffd700; box-shadow: 0 0 25px rgba(255, 215, 0, 0.55); display: flex; flex-direction: column; justify-content: center; align-items: center; margin-bottom: 14px; }
-        .circular-logo-box .c-crown { font-size: 26px; line-height: 1; }
-        .circular-logo-box .c-title { font-size: 15px; font-weight: 900; font-style: italic; color: #ffd700; margin-top: 3px; }
-        .menu-buttons { display: flex; flex-direction: column; gap: 9px; width: 280px; }
-        .menu-btn { padding: 10px 18px; border-radius: 30px; font-size: 15px; font-weight: 900; cursor: pointer; border: 2.5px solid #ffd700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+        .circular-logo-box { width: 120px; height: 120px; border-radius: 50%; background: #041407; border: 3.5px solid #ffd700; box-shadow: 0 0 26px rgba(255, 215, 0, 0.65); display: flex; justify-content: center; align-items: center; overflow: hidden; margin-bottom: 12px; }
+        .circular-logo-box img { width: 112%; height: 112%; object-fit: cover; border-radius: 50%; }
+
+        .menu-buttons { display: flex; flex-direction: column; gap: 8px; width: 280px; }
+        .menu-btn { padding: 9px 18px; border-radius: 30px; font-size: 14.5px; font-weight: 900; cursor: pointer; border: 2.5px solid #ffd700; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .btn-bot { background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; }
         .btn-create { background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%); color: #fff; }
         .btn-join { background: linear-gradient(180deg, #1565c0 0%, #0d47a1 100%); color: #fff; }
-                /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ */
+
+        /* একদম নিচের কপিরাইট ও ডেভেলপার ক্রেডিট */
+        .footer-credits { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 9.5px; line-height: 1.3; color: rgba(255, 215, 0, 0.85); background: rgba(0, 0, 0, 0.52); border: 1px solid rgba(255, 215, 0, 0.35); padding: 3px 14px; border-radius: 14px; white-space: nowrap; pointer-events: none; letter-spacing: 0.3px; }
+        .footer-credits strong { color: #00e676; }
+        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ */
         .modal-box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; justify-content: center; align-items: center; }
         .modal-content { background: #102414; border: 3px solid #ffd700; border-radius: 20px; padding: 14px 20px; width: 440px; max-width: 94vw; text-align: center; box-shadow: 0 0 30px #000; color: #fff; }
         .room-code-bar { display: flex; align-items: center; justify-content: center; gap: 10px; background: #050f07; border: 2px dashed #ffd700; padding: 6px 12px; border-radius: 12px; margin: 6px 0; }
@@ -102,7 +107,6 @@
         .round-ctrl-btn.mic-on { background: #00c853; border-color: #fff; box-shadow: 0 0 10px #00e676; }
         .round-ctrl-btn.mic-off { background: #b71c1c; border-color: #ffcdd2; }
 
-        /* ডান পাশের ১০ সেকেন্ডের টার্ন কাউন্টডাউন ব্যাজ */
         #turn-countdown-box { display: none; background: linear-gradient(180deg, #ff1744, #b71c1c); border: 2px solid #ffd700; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 14px; box-shadow: 0 0 12px rgba(255, 23, 68, 0.8); white-space: nowrap; }
 
         /* মেইন টেবিল */
@@ -119,7 +123,6 @@
         .seat.active-turn .seat-header { border-color: #00e676; box-shadow: 0 0 12px #00e676; background: rgba(0, 50, 20, 0.92); }
         .rank-tag { padding: 1px 5px; border-radius: 9px; font-size: 8.5px; font-weight: 900; color: #000; background: linear-gradient(180deg, #ffe600 0%, #ffb300 100%); border: 1px solid #fff; }
 
-        /* লাস্ট প্লেয়ারের নাম ও পয়েন্ট বক্স সম্পূর্ণ লাল হবে */
         .seat.last-seat .seat-header { background: linear-gradient(180deg, #d50000 0%, #7f0000 100%); border: 1.5px solid #ff8a80; box-shadow: 0 0 10px rgba(255, 23, 68, 0.85); }
         .seat.last-seat .seat-pts-badge { background: rgba(0, 0, 0, 0.45); border-color: #ffcdd2; color: #fff; }
         .rank-tag.rank-last { background: #ffffff; color: #b71c1c; border-color: #ff1744; }
@@ -172,7 +175,6 @@
             </div>
             <div class="input-group">
                 <input type="text" id="user-name-input" placeholder="আপনার নাম লিখুন..." maxlength="15">
-                <!-- কাস্টম সবুজ-সোনালি ভাষা সিলেক্টর -->
                 <div class="c-dd-wrap" id="lang-dd-wrap">
                     <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('lang-dd-wrap', event)">🌐 <span id="lang-dd-label">বাংলা</span> ▾</button>
                     <div class="c-dd-menu">
@@ -185,7 +187,7 @@
         </div>
     </div>
 
-    <!-- স্ক্রিন ২: মেইন মেনু হাব -->
+    <!-- স্ক্রিন ২: মেইন মেনু হাব (আসল লোগো ও ইংরেজি কপিরাইটসহ) -->
     <div id="hub-screen" class="screen-overlay">
         <div class="hub-container">
             <div class="user-profile-pill" onclick="editAccount()">
@@ -195,19 +197,26 @@
                     <strong id="hub-user-name">Player</strong>
                 </div>
             </div>
+
+            <!-- আসল MR FRIENDS লোগো -->
             <div class="circular-logo-box">
-                <div class="c-crown">👑</div>
-                <div class="c-title">MR FRIENDS</div>
+                <img src="icon.png" alt="MR FRIENDS">
             </div>
+
             <div class="menu-buttons">
                 <button class="menu-btn btn-bot" onclick="openBotGame()">🤖 <span id="txt-play-bot">Play with Bot</span></button>
                 <button class="menu-btn btn-create" onclick="createOnlineRoom()">🏠 <span id="txt-create-room">Create Room</span></button>
                 <button class="menu-btn btn-join" onclick="openJoinRoomModal()">🔑 <span id="txt-join-room">Join Room</span></button>
             </div>
+
+            <!-- নিচের কপিরাইট ও ডেভেলপার ক্রেডিট -->
+            <div class="footer-credits">
+                © 2026 <strong>Prime Games</strong> • All Rights Reserved | Developed &amp; Lead Programmed by <strong>MD Imran</strong>
+            </div>
         </div>
     </div>
 
-    <!-- অনলাইন ওয়েটিং রুম লবি মডাল (বামে লাল Leave, ডানে সবুজ Start) -->
+    <!-- অনলাইন ওয়েটিং রুম লবি মডাল -->
     <div id="online-lobby-modal" class="modal-box">
         <div class="modal-content">
             <h3 style="color:#ffd700; font-size:16px;">🌐 অনলাইন রুম লবি</h3>
@@ -241,7 +250,7 @@
         </div>
     </div>
 
-    <!-- Join Room মডাল (বামে লাল Cancel, ডানে সবুজ Join) -->
+    <!-- Join Room মডাল -->
     <div id="join-room-modal" class="modal-box">
         <div class="modal-content">
             <h3 style="color:#ffd700;">🔑 রুমে জয়েন করুন</h3>
@@ -278,7 +287,6 @@
             <div class="top-left-controls">
                 <button class="exit-match-btn" onclick="handleExitMatch()">🚪 Exit</button>
 
-                <!-- অফলাইন মোডের কাস্টম সবুজ-সোনালি প্লেয়ার ও রাউন্ড ড্রপডাউন -->
                 <div id="setup-selectors" style="display:flex; gap:5px;">
                     <div class="c-dd-wrap" id="offline-player-dd-wrap">
                         <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('offline-player-dd-wrap', event)">👥 Players: <span id="offline-player-label">8</span> ▾</button>
@@ -303,7 +311,6 @@
                 <div class="voice-controls-stack">
                     <div class="round-ctrl-btn" id="sound-btn" onclick="toggleSpeaker()" title="Speaker / Sound">🔊</div>
                     <div class="round-ctrl-btn mic-off" id="mic-btn" onclick="toggleMic()" style="display:none;" title="Mic On/Off">🎙️</div>
-                    <!-- ৩ সেকেন্ড ভাবার পর ১০ সেকেন্ডের টার্ন কাউন্টডাউন -->
                     <div id="turn-countdown-box">⏳ 10s</div>
                 </div>
             </div>
@@ -317,7 +324,7 @@
     </div>
 
     <div id="remote-audios" style="display:none;"></div>
-    <script>
+        <script>
         /* ================= কাস্টম ড্রপডাউন (সব ফোনে সবুজ ব্যাকগ্রাউন্ড ও হলুদ লেখা) ================= */
         let selectedLang = 'bn';
         let selectedOfflinePlayers = 8;
@@ -460,7 +467,6 @@
             stopTurnTimer();
             lastTurnTimerKey = key;
 
-            // প্রথম ৩ সেকেন্ড কোনো কাউন্টডাউন আসবে না (ভাবার সময়)
             turnDelayTimer = setTimeout(() => {
                 if (!isPlaying || isDealing || roundOver || currentTurn !== turnIdx) return;
                 let secLeft = 10;
