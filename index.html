@@ -1476,8 +1476,9 @@
             isPassing = true;
             playCardPassSound();
             const movedCard = players[fromIdx].cards.splice(cardIdx, 1)[0];
-            isPassing = false;
+            
             animateFly(fromIdx, nextIdx, () => {
+                isPassing = false;
                 if (roundOver) return;
                 players[nextIdx].cards.push(movedCard);
                 if (nextIdx === 0) players[0].cards.sort();
