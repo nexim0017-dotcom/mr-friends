@@ -34,6 +34,7 @@ jobs:
 
       - name: Apply App Icon (icon.png)
         run: |
+          pip install pillow
           python3 -c '
           from PIL import Image
           import glob, os
