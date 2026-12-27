@@ -996,7 +996,7 @@
         const BOT_NAMES = ['Rafi', 'Siam', 'Nayeem', 'Tanvir', 'Shakil', 'Fahim', 'Rakib', 'Hasan'];
 
         let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false;
-        let players = [], currentTurn = 0, isPlaying = false, isDealing = false, isDealing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
+        let players = [], currentTurn = 0, isPlaying = false, isDealing = false, isPassing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
 
         function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
         function playClickSound() {
