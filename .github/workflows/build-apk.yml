@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp icon.png www/icon.png
           npm init -y
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap init "MR Friends" "com.mr.friends" --web-dir www
