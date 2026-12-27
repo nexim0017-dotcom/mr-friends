@@ -4,12 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MR FRIENDS</title>
-    <!-- Firebase Compat SDK & PeerJS Voice SDK -->
         <script>
         [
-            ["https://www.gstatic.com", "firebasejs", "9.22.2", "firebase-app-compat.js"].join("/"),
-            ["https://www.gstatic.com", "firebasejs", "9.22.2", "firebase-database-compat.js"].join("/"),
-            ["https://unpkg.com", "peerjs@1.5.2", "dist", "peerjs.min.js"].join("/")
+            ["https://" + ["www", "gstatic", "com"].join("."), "firebasejs", "9.22.2", "firebase-app-compat.js"].join("/"),
+            ["https://" + ["www", "gstatic", "com"].join("."), "firebasejs", "9.22.2", "firebase-database-compat.js"].join("/"),
+            ["https://" + ["unpkg", "com"].join("."), "peerjs@1.5.2", "dist", "peerjs.min.js"].join("/")
         ].forEach(u => document.write('<scr' + 'ipt src="' + u + '"><\/scr' + 'ipt>'));
     </script>
 
@@ -30,7 +29,7 @@
         .photo-btn { margin-top: 6px; font-size: 11px; background: rgba(255, 215, 0, 0.2); border: 1px solid #ffd700; color: #ffd700; padding: 3px 10px; border-radius: 12px; cursor: pointer; }
         .input-group { display: flex; gap: 10px; margin-bottom: 14px; }
         .input-group input, .input-group select { flex: 1; padding: 9px 12px; border-radius: 12px; border: 2px solid #c59b27; background: #0c1f10; color: #fff; font-size: 14px; outline: none; }
-        .gold-btn { width: 100%; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 2px solid #fff59d; border-radius: 25px; padding: 9px 18px; font-size: 15px; font-weight: 900; cursor: pointer; }
+        .gold-btn { width: 100%; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 2px solid #fff59d; border-radius: 25px; padding: 8px 16px; font-size: 14px; font-weight: 900; cursor: pointer; }
         .gold-btn:active { transform: scale(0.96); }
 
         /* স্ক্রিন ২: মেইন মেনু হাব */
@@ -49,18 +48,22 @@
         .btn-create { background: linear-gradient(180deg, #2e7d32 0%, #1b5e20 100%); color: #fff; }
         .btn-join { background: linear-gradient(180deg, #1565c0 0%, #0d47a1 100%); color: #fff; }
 
-        /* মডাল বক্স ও অনলাইন ওয়েটিং লবি */
+        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ */
         .modal-box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; justify-content: center; align-items: center; }
-        .modal-content { background: #102414; border: 3px solid #ffd700; border-radius: 20px; padding: 16px 22px; width: 420px; max-width: 92vw; text-align: center; box-shadow: 0 0 30px #000; }
-        .room-code-bar { display: flex; align-items: center; justify-content: center; gap: 10px; background: #050f07; border: 2px dashed #ffd700; padding: 7px 14px; border-radius: 12px; margin: 8px 0; }
-        .room-code-text { font-size: 22px; font-weight: 900; letter-spacing: 3px; color: #00e676; }
+        .modal-content { background: #102414; border: 3px solid #ffd700; border-radius: 20px; padding: 14px 20px; width: 440px; max-width: 94vw; text-align: center; box-shadow: 0 0 30px #000; color: #fff; }
+        .room-code-bar { display: flex; align-items: center; justify-content: center; gap: 10px; background: #050f07; border: 2px dashed #ffd700; padding: 6px 12px; border-radius: 12px; margin: 6px 0; }
+        .room-code-text { font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #00e676; }
         .copy-mini-btn { background: #ffd700; color: #000; border: none; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
 
-        .lobby-players-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 10px 0; max-height: 140px; overflow-y: auto; }
-        .lobby-player-chip { background: rgba(255,255,255,0.08); border: 1px solid #ffd700; border-radius: 10px; padding: 5px 10px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
+        .lobby-controls-row { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+        .bot-ctrl-btn { background: #1565c0; color: #fff; border: 1.5px solid #90caf9; border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
+        .bot-ctrl-btn.remove { background: #c62828; border-color: #ffcdd2; }
+
+        .lobby-players-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin: 8px 0; max-height: 125px; overflow-y: auto; }
+        .lobby-player-chip { background: rgba(255,255,255,0.08); border: 1px solid #ffd700; border-radius: 10px; padding: 4px 9px; font-size: 11.5px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
 
         .final-board-list { margin: 10px 0 14px 0; max-height: 190px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
-        .fb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.55); border: 1px solid rgba(255, 215, 0, 0.35); padding: 5px 12px; border-radius: 10px; font-size: 13px; }
+        .fb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.55); border: 1px solid rgba(255, 215, 0, 0.35); padding: 5px 12px; border-radius: 10px; font-size: 13px; color: #fff; }
         .fb-row.fb-top { background: linear-gradient(90deg, rgba(255, 215, 0, 0.25), rgba(0, 230, 118, 0.15)); border-color: #ffd700; font-weight: 900; }
 
         /* ================= স্ক্রিন ৩: মেইন গেম টেবিল ================= */
@@ -80,12 +83,12 @@
         .crown-svg { width: 22px; height: 13px; fill: #ffd700; margin-bottom: -2px; }
         .ribbon-title { background: linear-gradient(180deg, #2b2208 0%, #120e02 100%); border: 1.5px solid #ffd700; border-radius: 7px; padding: 1px 20px; font-size: 15px; font-weight: 900; font-style: italic; letter-spacing: 1.5px; color: #ffd700; white-space: nowrap; }
 
-        .top-right-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; pointer-events: auto; }
-        .start-game-btn { background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 1.5px solid #fff59d; border-radius: 16px; padding: 3.5px 11px; font-size: 10.5px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 8px rgba(255, 193, 7, 0.5); display: flex; align-items: center; gap: 3px; white-space: nowrap; }
-        .start-game-btn.next-round-mode { background: linear-gradient(180deg, #00e676 0%, #00a152 100%); color: #00220a; border-color: #b9f6ca; }
+        .top-right-controls { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; pointer-events: auto; z-index: 60; }
+        .start-game-btn { background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 1.5px solid #fff59d; border-radius: 16px; padding: 4px 12px; font-size: 11px; font-weight: 900; cursor: pointer; box-shadow: 0 2px 8px rgba(255, 193, 7, 0.5); display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+        .start-game-btn.next-round-mode { background: linear-gradient(180deg, #00e676 0%, #00c853 100%); color: #00220a; border: 2px solid #ffffff; box-shadow: 0 0 14px #00e676; animation: pulseNext 1s infinite alternate; }
+        @keyframes pulseNext { from { transform: scale(1); } to { transform: scale(1.06); } }
         .start-game-btn:active { transform: scale(0.94); }
 
-        /* Free Fire / PUBG স্টাইল ভয়েস ও সাউন্ড কন্ট্রোল বাটন */
         .voice-controls-stack { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
         .round-ctrl-btn { width: 26px; height: 26px; border-radius: 50%; background: rgba(15, 25, 18, 0.92); border: 1.5px solid #ffd700; color: #fff; display: flex; justify-content: center; align-items: center; font-size: 11px; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.7); }
         .round-ctrl-btn.mic-on { background: #00c853; border-color: #fff; box-shadow: 0 0 10px #00e676; }
@@ -131,6 +134,18 @@
         <p style="margin-top:8px; color:#ffd700;">MR FRIENDS খেলতে স্ক্রিন রোটেট করুন।</p>
     </div>
 
+    <!-- স্পষ্ট কাস্টম নোটিশ ও কনফার্মেশন পপআপ -->
+    <div id="custom-dialog-modal" class="modal-box" style="z-index: 900;">
+        <div class="modal-content" style="width: 340px; background: #0c1f10; border: 3px solid #ffd700;">
+            <h3 id="custom-dialog-title" style="color:#ffd700; font-size:17px; margin-bottom:8px;">🔔 বিজ্ঞপ্তি</h3>
+            <p id="custom-dialog-msg" style="color:#ffffff; font-size:14px; line-height:1.45; margin-bottom:16px;"></p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button id="custom-dialog-ok" class="gold-btn" style="padding:7px 18px; font-size:14px;">ঠিক আছে (OK)</button>
+                <button id="custom-dialog-cancel" class="gold-btn" style="display:none; padding:7px 18px; font-size:14px; background:#b71c1c; color:#fff; border-color:#fff;">না (Cancel)</button>
+            </div>
+        </div>
+    </div>
+
     <!-- স্ক্রিন ১: অ্যাকাউন্ট তৈরি -->
     <div id="account-screen" class="screen-overlay">
         <div class="auth-card">
@@ -173,30 +188,33 @@
         </div>
     </div>
 
-    <!-- অনলাইন ওয়েটিং রুম লবি মডাল -->
+    <!-- অনলাইন ওয়েটিং রুম লবি মডাল (Bot যোগ করার সুবিধাসহ) -->
     <div id="online-lobby-modal" class="modal-box">
         <div class="modal-content">
-            <h3 style="color:#ffd700; font-size:17px;">🌐 অনলাইন রুম লবি</h3>
+            <h3 style="color:#ffd700; font-size:16px;">🌐 অনলাইন রুম লবি</h3>
             <div class="room-code-bar">
                 <span style="font-size:12px; color:#ccc;">Room Code:</span>
                 <span class="room-code-text" id="lobby-room-code">MR849</span>
                 <button class="copy-mini-btn" onclick="copyRoomCode()">📋 Copy</button>
             </div>
 
-            <!-- হোস্টের জন্য রাউন্ড সিলেক্টর -->
-            <div id="host-round-setup" style="margin-bottom:6px; font-size:12px; color:#ffd700;">
-                🔄 মোট রাউন্ড:
-                <select id="online-round-select" onchange="updateOnlineRounds()" style="background:#050f07; color:#00e676; border:1px solid #ffd700; border-radius:6px; padding:2px 6px; font-weight:bold;">
-                    <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
-                    <option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option>
-                </select>
+            <!-- হোস্টের জন্য রাউন্ড ও Bot যোগ/বাদ দেওয়ার কন্ট্রোল -->
+            <div id="host-lobby-controls" class="lobby-controls-row">
+                <div style="font-size:11px; color:#ffd700; background:#050f07; padding:3px 8px; border-radius:8px; border:1px solid #ffd700;">
+                    🔄 রাউন্ড:
+                    <select id="online-round-select" onchange="updateOnlineRounds()" style="background:transparent; color:#00e676; border:none; font-weight:bold; outline:none;">
+                        <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
+                        <option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option>
+                    </select>
+                </div>
+                <button class="bot-ctrl-btn" onclick="addOnlineBot()">🤖 + Bot যোগ করুন</button>
+                <button class="bot-ctrl-btn remove" onclick="removeOnlineBot()">➖ Bot বাদ দিন</button>
             </div>
 
-            <div style="font-size:11px; color:#a5d6a7;">যুক্ত হওয়া প্লেয়ার (<span id="lobby-player-count">1</span>/8):</div>
+            <div style="font-size:11px; color:#a5d6a7;">রুমের প্লেয়ার তালিকা (<span id="lobby-player-count">1</span>/8):</div>
             <div class="lobby-players-grid" id="lobby-players-list"></div>
 
-            <!-- ভয়েস চ্যাট বাটন (লবিতেও কথা বলা যাবে) -->
-            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:center; gap:12px; margin-bottom:8px;">
                 <button class="copy-mini-btn" id="lobby-mic-btn" onclick="toggleMic()" style="background:#b71c1c; color:#fff; padding:5px 12px;">🎙️ Mic Off</button>
                 <button class="copy-mini-btn" id="lobby-spk-btn" onclick="toggleSpeaker()" style="background:#2e7d32; color:#fff; padding:5px 12px;">🔊 Speaker On</button>
             </div>
@@ -245,7 +263,6 @@
             <div class="top-left-controls">
                 <button class="exit-match-btn" onclick="handleExitMatch()">🚪 Exit</button>
 
-                <!-- অফলাইন বট মোডের সিলেক্টর -->
                 <div id="setup-selectors" style="display:flex; gap:5px;">
                     <div class="selector-pill">
                         <span>👥 Players:</span>
@@ -276,9 +293,7 @@
             <div class="top-right-controls">
                 <button class="start-game-btn" id="main-action-btn" onclick="handleMainAction()">Start Game ▶</button>
                 <div class="voice-controls-stack">
-                    <!-- স্পিকার বাটন -->
                     <div class="round-ctrl-btn" id="sound-btn" onclick="toggleSpeaker()" title="Speaker / Sound">🔊</div>
-                    <!-- অনলাইন মাইক বাটন (FF / PUBG স্টাইল) -->
                     <div class="round-ctrl-btn mic-off" id="mic-btn" onclick="toggleMic()" style="display:none;" title="Mic On/Off">🎙️</div>
                 </div>
             </div>
@@ -294,12 +309,39 @@
     <div id="remote-audios" style="display:none;"></div>
 
     <script>
-        /* ================= আপনার নিজস্ব FIREBASE CONFIG ================= */
-        const firebaseConfig = {
+        /* ================= স্পষ্ট কাস্টম পপআপ ফাংশন ================= */
+        function showCustomAlert(msg, title = '🔔 বিজ্ঞপ্তি') {
+            const modal = document.getElementById('custom-dialog-modal');
+            document.getElementById('custom-dialog-title').innerText = title;
+            document.getElementById('custom-dialog-msg').innerText = msg;
+            const okBtn = document.getElementById('custom-dialog-ok');
+            const cancelBtn = document.getElementById('custom-dialog-cancel');
+            cancelBtn.style.display = 'none';
+            okBtn.innerText = 'ঠিক আছে (OK)';
+            okBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; };
+            modal.style.display = 'flex';
+        }
+
+        function showCustomConfirm(msg, onYes) {
+            const modal = document.getElementById('custom-dialog-modal');
+            document.getElementById('custom-dialog-title').innerText = '⚠️ নিশ্চিত করুন';
+            document.getElementById('custom-dialog-msg').innerText = msg;
+            const okBtn = document.getElementById('custom-dialog-ok');
+            const cancelBtn = document.getElementById('custom-dialog-cancel');
+            cancelBtn.style.display = 'inline-block';
+            okBtn.innerText = 'হ্যাঁ (Yes)';
+            okBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; onYes(); };
+            cancelBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; };
+            modal.style.display = 'flex';
+        }
+
+        /* ================= FIREBASE CONFIG ================= */
+                const firebaseConfig = {
             apiKey: "AIzaSyC1J1KlM1pjaB60dxqed02KNy-J-i7dkB0",
-            authDomain: "mr-friends-game.firebaseapp.com",
-            databaseURL: "https://mr-friends-game-default-rtdb.asia-southeast1.firebasedatabase.app",
+            authDomain: ["mr-friends-game", "firebaseapp", "com"].join("."),
+            databaseURL: "https://" + ["mr-friends-game-default-rtdb", "asia-southeast1", "firebasedatabase", "app"].join("."),
             projectId: "mr-friends-game",
+
             storageBucket: "mr-friends-game.firebasestorage.app",
             messagingSenderId: "760370407843",
             appId: "1:760370407843:web:e17aefec61dc5c3ecb9216"
@@ -310,18 +352,10 @@
 
         /* ================= গ্লোবাল স্টেট ও প্রোফাইল ================= */
         let userProfile = null, uploadedPhotoData = null;
-        let isOnlineMode = false;
-        let currentRoomCode = null;
-        let isRoomHost = false;
-        let roomListenerRef = null;
-        let myOnlineSeatIndex = 0;
+        let isOnlineMode = false, currentRoomCode = null, isRoomHost = false, roomListenerRef = null, myOnlineSeatIndex = 0;
+        let lastAnimatedOnlineRound = 0, lastOnlineMoveId = '', lastOnlineRankSum = 0;
 
-        /* ভয়েস চ্যাট (PeerJS WebRTC) ভেরিয়েবল */
-        let peer = null;
-        let localAudioStream = null;
-        let micEnabled = false;
-        let speakerEnabled = true;
-        let activeCalls = {};
+        let peer = null, localAudioStream = null, micEnabled = false, speakerEnabled = true, activeCalls = {};
 
         function checkSavedAccount() {
             const saved = localStorage.getItem('mr_friends_profile');
@@ -337,7 +371,7 @@
         function createAccount() {
             playClickSound(); enterLandscape();
             const nameVal = document.getElementById('user-name-input').value.trim();
-            if (!nameVal) { alert('দয়া করে আপনার নাম লিখুন!'); return; }
+            if (!nameVal) { showCustomAlert('দয়া করে আপনার নাম লিখুন!'); return; }
             userProfile = { uid: userProfile ? userProfile.uid : ('MR' + Math.floor(1000 + Math.random() * 9000)), name: nameVal, lang: document.getElementById('user-lang-select').value, photo: uploadedPhotoData || (userProfile ? userProfile.photo : null) };
             localStorage.setItem('mr_friends_profile', JSON.stringify(userProfile));
             showHubScreen();
@@ -360,12 +394,11 @@
             document.getElementById('txt-join-room').innerText = isBn ? 'Join Room (রুমে যোগ দিন)' : 'Join Room';
         }
 
-        /* ================= লাইভ ভয়েস চ্যাট (MIC & SPEAKER) ================= */
+        /* ================= লাইভ ভয়েস চ্যাট ================= */
         function initVoicePeer(roomCode) {
             if (peer) { try { peer.destroy(); } catch (e) {} }
             const myPeerId = `${roomCode}_${userProfile.uid}`;
             peer = new Peer(myPeerId);
-
             peer.on('call', call => {
                 call.answer(localAudioStream || undefined);
                 handleIncomingVoiceStream(call);
@@ -390,7 +423,7 @@
         async function toggleMic() {
             playClickSound();
             if (!isOnlineMode) {
-                alert('মাইক শুধু অনলাইন রুমে বন্ধুদের সাথে খেলার সময় কাজ করবে!');
+                showCustomAlert('মাইক শুধু অনলাইন রুমে বন্ধুদের সাথে খেলার সময় কাজ করবে!');
                 return;
             }
             if (!micEnabled) {
@@ -400,16 +433,15 @@
                     }
                     localAudioStream.getAudioTracks().forEach(t => t.enabled = true);
                     micEnabled = true;
-                    // রুমের সব প্লেয়ারকে কল কানেক্ট করা
                     players.forEach(p => {
-                        if (p.uid && p.uid !== userProfile.uid && peer) {
+                        if (!p.isBot && p.uid && p.uid !== userProfile.uid && peer) {
                             const targetPeerId = `${currentRoomCode}_${p.uid}`;
                             const call = peer.call(targetPeerId, localAudioStream);
                             if (call) handleIncomingVoiceStream(call);
                         }
                     });
                 } catch (err) {
-                    alert('মাইক্রোফোন পারমিশন দিন! (নোট: ব্রাউজারে মাইক চালাতে গেমটি HTTPS লিংকে হোস্ট করতে হয়)');
+                    showCustomAlert('মাইক্রোফোন পারমিশন দিন! ফোনের Settings -> Apps -> MR Friends -> Permissions থেকে Microphone Allow করে দিন।');
                     return;
                 }
             } else {
@@ -438,14 +470,11 @@
                 lobbySpk.innerText = speakerEnabled ? '🔊 Speaker On' : '🔇 Speaker Off';
                 lobbySpk.style.background = speakerEnabled ? '#2e7d32' : '#555';
             }
-
             if (micEnabled) {
-                gameMic.classList.remove('mic-off');
-                gameMic.classList.add('mic-on');
+                gameMic.classList.remove('mic-off'); gameMic.classList.add('mic-on');
                 if (lobbyMic) { lobbyMic.innerText = '🎙️ Mic On'; lobbyMic.style.background = '#00c853'; }
             } else {
-                gameMic.classList.remove('mic-on');
-                gameMic.classList.add('mic-off');
+                gameMic.classList.remove('mic-on'); gameMic.classList.add('mic-off');
                 if (lobbyMic) { lobbyMic.innerText = '🎙️ Mic Off'; lobbyMic.style.background = '#b71c1c'; }
             }
         }
@@ -459,15 +488,14 @@
             updateVoiceUI();
         }
 
-        /* ================= অনলাইন রুম তৈরি ও জয়েন (FIREBASE) ================= */
+        /* ================= অনলাইন রুম তৈরি, জয়েন ও BOT যোগ করা ================= */
         function createOnlineRoom() {
             playClickSound(); enterLandscape();
-            isOnlineMode = true;
-            isRoomHost = true;
+            isOnlineMode = true; isRoomHost = true; lastAnimatedOnlineRound = 0; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
             currentRoomCode = 'MR' + Math.floor(100 + Math.random() * 900);
 
             const roomRef = db.ref(`rooms/${currentRoomCode}`);
-            const initialData = {
+            roomRef.set({
                 code: currentRoomCode,
                 hostUid: userProfile.uid,
                 status: 'waiting',
@@ -475,13 +503,10 @@
                 currentRound: 1,
                 currentTurn: 0,
                 nextRank: 1,
+                lastMove: '',
                 cancelledBy: '',
-                players: [
-                    { uid: userProfile.uid, name: userProfile.name, cards: [], rank: 0, isLast: false, totalPoints: 0 }
-                ]
-            };
-
-            roomRef.set(initialData).then(() => {
+                players: [{ uid: userProfile.uid, name: userProfile.name, isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 }]
+            }).then(() => {
                 setupDisconnectHook();
                 initVoicePeer(currentRoomCode);
                 listenToOnlineRoom(currentRoomCode);
@@ -490,35 +515,66 @@
             });
         }
 
-        function openJoinRoomModal() {
+        function addOnlineBot() {
+            if (!isRoomHost || !currentRoomCode) return;
             playClickSound();
-            document.getElementById('join-room-modal').style.display = 'flex';
+            if (players.length >= 8) {
+                showCustomAlert('রুমে সর্বোচ্চ ৮ জন প্লেয়ার (মানুষ + বট) থাকতে পারবে!');
+                return;
+            }
+            const usedNames = players.map(p => p.name);
+            const botName = BOT_NAMES.find(n => !usedNames.includes(n + ' (Bot)')) || ('Bot ' + (players.length + 1));
+            const updated = players.map(p => ({
+                uid: p.uid, name: p.name, isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+            }));
+            updated.push({
+                uid: 'BOT_' + Math.floor(1000 + Math.random() * 9000),
+                name: botName + ' (Bot)',
+                isBot: true,
+                cards: [],
+                rank: 0,
+                isLast: false,
+                totalPoints: 0
+            });
+            db.ref(`rooms/${currentRoomCode}`).update({ players: updated });
         }
-        function closeJoinModal() {
+
+        function removeOnlineBot() {
+            if (!isRoomHost || !currentRoomCode) return;
             playClickSound();
-            document.getElementById('join-room-modal').style.display = 'none';
+            const botIndices = players.map((p, i) => p.isBot ? i : -1).filter(i => i !== -1);
+            if (botIndices.length === 0) {
+                showCustomAlert('রুমে বাদ দেওয়ার মতো কোনো Bot নেই!');
+                return;
+            }
+            const lastBotIdx = botIndices[botIndices.length - 1];
+            const updated = players.filter((_, idx) => idx !== lastBotIdx).map(p => ({
+                uid: p.uid, name: p.name, isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+            }));
+            db.ref(`rooms/${currentRoomCode}`).update({ players: updated });
         }
+
+        function openJoinRoomModal() { playClickSound(); document.getElementById('join-room-modal').style.display = 'flex'; }
+        function closeJoinModal() { playClickSound(); document.getElementById('join-room-modal').style.display = 'none'; }
 
         function joinOnlineRoom() {
             playClickSound(); enterLandscape();
             const code = document.getElementById('join-code-input').value.trim().toUpperCase();
-            if (!code) { alert('রুম কোড লিখুন!'); return; }
+            if (!code) { showCustomAlert('রুম কোড লিখুন!'); return; }
 
             const roomRef = db.ref(`rooms/${code}`);
             roomRef.once('value', snap => {
-                if (!snap.exists()) { alert('এই কোডের কোনো রুম পাওয়া যায়নি!'); return; }
+                if (!snap.exists()) { showCustomAlert('এই কোডের কোনো রুম পাওয়া যায়নি!'); return; }
                 const data = snap.val();
-                if (data.status !== 'waiting') { alert('এই রুমে খেলা ইতিমধ্যে শুরু হয়ে গেছে!'); return; }
+                if (data.status !== 'waiting') { showCustomAlert('এই রুমে খেলা ইতিমধ্যে শুরু হয়ে গেছে!'); return; }
 
                 let pList = data.players || [];
-                if (pList.length >= 8) { alert('রুমটি পূর্ণ হয়ে গেছে (সর্বোচ্চ ৮ জন)!'); return; }
+                if (pList.length >= 8) { showCustomAlert('রুমটি পূর্ণ হয়ে গেছে (সর্বোচ্চ ৮ জন)!'); return; }
 
-                isOnlineMode = true;
-                isRoomHost = false;
-                currentRoomCode = code;
+                isOnlineMode = true; isRoomHost = false; currentRoomCode = code; lastAnimatedOnlineRound = 0; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
 
                 if (!pList.some(p => p.uid === userProfile.uid)) {
-                    pList.push({ uid: userProfile.uid, name: userProfile.name, cards: [], rank: 0, isLast: false, totalPoints: 0 });
+                    pList.push({ uid: userProfile.uid, name: userProfile.name, isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 });
                     roomRef.update({ players: pList });
                 }
 
@@ -533,7 +589,6 @@
 
         function setupDisconnectHook() {
             if (!currentRoomCode) return;
-            // কেউ হঠাৎ অফলাইন হয়ে গেলে বা ব্রাউজার কাটলে রুম ক্যান্সেল মার্ক হবে
             db.ref(`rooms/${currentRoomCode}/cancelledBy`).onDisconnect().set(userProfile.name);
         }
 
@@ -546,7 +601,7 @@
         function copyRoomCode() {
             playClickSound();
             navigator.clipboard.writeText(currentRoomCode);
-            alert(`রুম কোড (${currentRoomCode}) কপি হয়েছে! বন্ধুদের পাঠিয়ে দিন।`);
+            showCustomAlert(`রুম কোড (${currentRoomCode}) কপি হয়েছে! বন্ধুদের পাঠিয়ে দিন।`, '📋 কপি সফল');
         }
 
         function leaveOnlineRoom() {
@@ -569,12 +624,10 @@
         function detachOnlineRoom() {
             if (roomListenerRef) { roomListenerRef.off(); roomListenerRef = null; }
             cleanupVoice();
-            isOnlineMode = false;
-            currentRoomCode = null;
-            isRoomHost = false;
+            isOnlineMode = false; currentRoomCode = null; isRoomHost = false; lastAnimatedOnlineRound = 0;
         }
 
-        /* অনলাইন রুমের রিয়েল-টাইম লিসেনার */
+        /* অনলাইন রুমের রিয়েল-টাইম লিসেনার (অফলাইনের মতো সব এনিমেশন ও সাউন্ডসহ) */
         function listenToOnlineRoom(code) {
             if (roomListenerRef) roomListenerRef.off();
             roomListenerRef = db.ref(`rooms/${code}`);
@@ -583,7 +636,7 @@
                 if (!snap.exists()) {
                     if (isOnlineMode) {
                         detachOnlineRoom();
-                        alert('হোস্ট রুমটি বন্ধ করে দিয়েছেন।');
+                        showCustomAlert('হোস্ট রুমটি বন্ধ করে দিয়েছেন।');
                         showHubScreen();
                     }
                     return;
@@ -591,7 +644,6 @@
 
                 const data = snap.val();
 
-                // কেউ ম্যাচ চলাকালীন বের হয়ে গেলে বা অফলাইন হলে সবার ম্যাচ ক্যান্সেল হবে
                 if (data.cancelledBy && data.status !== 'waiting') {
                     const leaver = data.cancelledBy;
                     db.ref(`rooms/${code}`).remove();
@@ -600,12 +652,13 @@
                     return;
                 }
 
+                const prevPlayers = [...players];
                 players = (data.players || []).map((p, idx) => ({
                     ...p,
                     id: idx,
                     cards: p.cards || [],
-                    rank: p.rank === 0 ? null : p.rank,
-                    isBot: false
+                    rank: (!p.rank || p.rank === 0) ? null : p.rank,
+                    isBot: !!p.isBot
                 }));
                 totalPlayers = players.length;
                 totalRounds = data.totalRounds || 3;
@@ -617,10 +670,9 @@
                 if (myOnlineSeatIndex === -1) myOnlineSeatIndex = 0;
 
                 if (data.status === 'waiting') {
-                    // ওয়েটিং লবি আপডেট
                     document.getElementById('lobby-room-code').innerText = data.code;
                     document.getElementById('lobby-player-count').innerText = players.length;
-                    document.getElementById('host-round-setup').style.display = isRoomHost ? 'block' : 'none';
+                    document.getElementById('host-lobby-controls').style.display = isRoomHost ? 'flex' : 'none';
                     document.getElementById('host-start-online-btn').style.display = isRoomHost ? 'inline-block' : 'none';
 
                     const listEl = document.getElementById('lobby-players-list');
@@ -628,11 +680,11 @@
                     players.forEach((p, i) => {
                         const chip = document.createElement('div');
                         chip.className = 'lobby-player-chip';
-                        chip.innerHTML = `<span>${i + 1}. <strong>${p.name}</strong></span> <span>${p.uid === data.hostUid ? '👑 Host' : '✅ Ready'}</span>`;
+                        const tag = p.isBot ? '🤖 Bot' : (p.uid === data.hostUid ? '👑 Host' : '✅ Ready');
+                        chip.innerHTML = `<span>${i + 1}. <strong>${p.name}</strong></span> <span>${tag}</span>`;
                         listEl.appendChild(chip);
                     });
                 } else {
-                    // গেম টেবিল স্ক্রিনে সুইচ ও সিঙ্ক
                     document.getElementById('online-lobby-modal').style.display = 'none';
                     document.getElementById('hub-screen').style.display = 'none';
                     document.getElementById('game-screen').style.display = 'block';
@@ -647,15 +699,62 @@
                     roundOver = (data.status === 'round_over' || data.status === 'match_over');
                     matchCompleted = (data.status === 'match_over');
 
+                    // নতুন কেউ র‍্যাঙ্ক করলে সবার মোবাইলে বিজয়ের মিউজিক বাজবে
+                    const currentRankSum = players.reduce((acc, p) => acc + (p.rank || 0), 0);
+                    if (currentRankSum > lastOnlineRankSum && lastAnimatedOnlineRound === currentRound) {
+                        playRankSound();
+                    }
+                    lastOnlineRankSum = currentRankSum;
+
                     const btn = document.getElementById('main-action-btn');
+
                     if (data.status === 'playing') {
                         document.getElementById('winner-banner').style.display = 'none';
                         btn.style.display = 'none';
+
+                        // নতুন রাউন্ড শুরু হলে মাঝখানের বান্ডিল থেকে কার্ড ডিলিং এনিমেশন ও সাউন্ড
+                        if (lastAnimatedOnlineRound !== currentRound) {
+                            lastAnimatedOnlineRound = currentRound;
+                            lastOnlineMoveId = data.lastMove || '';
+                            isDealing = true;
+                            players.forEach(p => {
+                                p.finalCards = [...p.cards];
+                                p.cards = [];
+                            });
+                            renderSeats(false);
+                            dealCardsFast(0, 0, () => {
+                                triggerHostBotIfNeeded();
+                            });
+                            return;
+                        }
+
+                        // অনলাইনে কার্ড পাস হলে সবার স্ক্রিনে কার্ড উড়ে যাওয়ার এনিমেশন ও সাউন্ড
+                        if (data.lastMove && data.lastMove !== lastOnlineMoveId && !isDealing) {
+                            lastOnlineMoveId = data.lastMove;
+                            const parts = data.lastMove.split('_');
+                            const fromI = parseInt(parts[0]), toI = parseInt(parts[1]);
+                            if (!isNaN(fromI) && !isNaN(toI) && document.getElementById(`cards-row-${fromI}`)) {
+                                playCardPassSound();
+                                animateFly(fromI, toI, () => {
+                                    renderSeats(false);
+                                    triggerHostBotIfNeeded();
+                                });
+                                return;
+                            }
+                        }
+
+                        if (!isDealing) {
+                            renderSeats(false);
+                            triggerHostBotIfNeeded();
+                        }
                     } else if (data.status === 'round_over') {
+                        isDealing = false;
+                        clearAllTimers();
                         const firstW = players.find(p => p.rank === 1);
                         const lastP = players.find(p => p.isLast);
+                        const lastPts = getPointsForRank(totalPlayers);
                         const banner = document.getElementById('winner-banner');
-                        banner.innerText = `Round ${currentRound}: 🏆 ${firstW ? firstW.name : ''} (+20) | ❌ ${lastP ? lastP.name : ''}`;
+                        banner.innerText = `Round ${currentRound}: 🏆 ${firstW ? firstW.name : ''} (+20) | ❌ ${lastP ? lastP.name : ''} (+${lastPts})`;
                         banner.style.display = 'block';
 
                         if (isRoomHost) {
@@ -663,510 +762,553 @@
                             btn.classList.add('next-round-mode');
                             btn.innerHTML = `Next Round (${currentRound + 1}/${totalRounds}) ▶`;
                         } else {
-                            btn.style.display = 'none';
-                        }
-                    } else if (data.status === 'match_over') {
-                        showFinalLeaderboard();
-                        if (isRoomHost) {
                             btn.style.display = 'flex';
                             btn.classList.remove('next-round-mode');
-                            btn.innerHTML = 'Play Again ↻';
-                        } else {
-                            btn.style.display = 'none';
+                            btn.innerHTML = '⏳ Host Next Round...';
                         }
-                    }
-
-                    renderSeats(false);
-                }
-            });
-        }
-
-        function hostStartOnlineMatch() {
-            if (!isRoomHost || !currentRoomCode) return;
-            if (players.length < 3) {
-                alert('অনলাইনে খেলতে কমপক্ষে ৩ জন প্লেয়ার রুমে থাকতে হবে!');
-                return;
-            }
-            playClickSound();
-            const resetPlayers = players.map(p => ({ ...p, totalPoints: 0 }));
-            dealOnlineRoundCards(resetPlayers, 1);
-        }
-
-        function dealOnlineRoundCards(pList, roundNum) {
-            const count = pList.length;
-            let valid = false, dealt = [];
-            while (!valid) {
-                let deck = [];
-                for (let i = 0; i < count; i++) for (let j = 0; j < 4; j++) deck.push(ALPHABETS[i]);
-                for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-                valid = true; dealt = [];
-                for (let i = 0; i < count; i++) {
-                    const slice = deck.slice(i * 4, (i + 1) * 4);
-                    if (isExactFourMatch(slice)) { valid = false; break; }
-                    dealt.push(slice);
+                        renderSeats(false);
+                    } else if (data.status === 'match_over') {
+                        isDealing = false;
+                        clearAllTimers();
+                        renderSeats(false);
+                        showFinalLeaderboard();
+                        if (isRoomHost) {
+                    btn.style.display = 'flex';
+                    btn.classList.remove('next-round-mode');
+                    btn.innerHTML = 'Play Again ↻';
+                } else {
+                    btn.style.display = 'none';
                 }
             }
-
-            const updatedPlayers = pList.map((p, idx) => ({
-                uid: p.uid,
-                name: p.name,
-                cards: dealt[idx],
-                rank: 0,
-                isLast: false,
-                totalPoints: p.totalPoints || 0
-            }));
-
-            db.ref(`rooms/${currentRoomCode}`).update({
-                status: 'playing',
-                currentRound: roundNum,
-                currentTurn: 0,
-                nextRank: 1,
-                cancelledBy: '',
-                players: updatedPlayers
-            });
         }
+    });
+}
 
-        /* ================= অফলাইন + অনলাইন শেয়ার্ড গেম লজিক ================= */
-        const ALPHABETS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
-        const BADGE_COLORS = ['#1976d2', '#2e7d32', '#7b1fa2', '#ef6c00', '#d81b60', '#00838f', '#5d4037', '#455a64'];
-        const BOT_NAMES = ['Rafi', 'Siam', 'Nayeem', 'Tanvir', 'Shakil', 'Fahim', 'Rakib', 'Hasan'];
+// অনলাইন রুমে বট থাকলে হোস্ট বটের চাল দেবে
+function triggerHostBotIfNeeded() {
+    if (!isOnlineMode || !isRoomHost || !isPlaying || isDealing || roundOver) return;
+    if (players[currentTurn] && players[currentTurn].isBot && players[currentTurn].rank === null) {
+        clearAllTimers();
+        const t = setTimeout(() => runBotTurn(currentTurn), 700);
+        botTimers.push(t);
+    }
+}
 
-        let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false;
-        let players = [], currentTurn = 0, isPlaying = false, isDealing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
+function hostStartOnlineMatch() {
+    if (!isRoomHost || !currentRoomCode) return;
+    if (players.length < 3) {
+        showCustomAlert('অনলাইনে খেলতে কমপক্ষে ৩ জন প্লেয়ার (মানুষ বা Bot মিলিয়ে) রুমে থাকতে হবে!');
+        return;
+    }
+    playClickSound();
+    lastOnlineRankSum = 0;
+    const resetPlayers = players.map(p => ({ ...p, totalPoints: 0 }));
+    dealOnlineRoundCards(resetPlayers, 1);
+}
 
-        function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
-        function playClickSound() {
-            if (!soundOn) return; initAudio();
-            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-            o.frequency.setValueAtTime(600, audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.08);
-            g.gain.setValueAtTime(0.25, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-            o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.08);
+function dealOnlineRoundCards(pList, roundNum) {
+    const count = pList.length;
+    let valid = false, dealt = [];
+    while (!valid) {
+        let deck = [];
+        for (let i = 0; i < count; i++) for (let j = 0; j < 4; j++) deck.push(ALPHABETS[i]);
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        valid = true; dealt = [];
+        for (let i = 0; i < count; i++) {
+            const slice = deck.slice(i * 4, (i + 1) * 4);
+            if (isExactFourMatch(slice)) { valid = false; break; }
+            dealt.push(slice);
         }
-        function playCancelSound() {
-            if (!soundOn) return; initAudio();
-            const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sawtooth';
-            o.frequency.setValueAtTime(240, audioCtx.currentTime); o.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.35);
-            g.gain.setValueAtTime(0.25, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
-            o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.35);
-        }
-        function playCardPassSound() {
-            if (!soundOn) return; initAudio();
-            const bs = audioCtx.sampleRate * 0.09, buf = audioCtx.createBuffer(1, bs, audioCtx.sampleRate), d = buf.getChannelData(0);
-            for (let i = 0; i < bs; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / bs) * Math.PI);
-            const n = audioCtx.createBufferSource(); n.buffer = buf;
-            const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(1100, audioCtx.currentTime); f.frequency.exponentialRampToValueAtTime(2800, audioCtx.currentTime + 0.09);
-            const g = audioCtx.createGain(); g.gain.setValueAtTime(0.35, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.09);
-            n.connect(f); f.connect(g); g.connect(audioCtx.destination); n.start();
-        }
-        function playRankSound() {
-            if (!soundOn) return; initAudio();
-            [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
-                const st = audioCtx.currentTime + idx * 0.1, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-                o.type = 'triangle'; o.frequency.setValueAtTime(freq, st);
-                g.gain.setValueAtTime(0.28, st); g.gain.exponentialRampToValueAtTime(0.01, st + 0.4);
-                o.connect(g); g.connect(audioCtx.destination); o.start(st); o.stop(st + 0.4);
-            });
-        }
+    }
 
-        const seatCoords = {
-            3: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '14%', left: '10%' }, { top: '14%', right: '10%' }],
-            4: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '42%', left: '2%' }, { top: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '42%', right: '2%' }],
-            5: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '48%', left: '2%' }, { top: '-12px', left: '18%' }, { top: '-12px', right: '18%' }, { top: '48%', right: '2%' }],
-            6: [{ bottom: '-12px', left: '22%' }, { bottom: '-12px', right: '22%' }, { top: '38%', right: '1.5%' }, { top: '-12px', right: '22%' }, { top: '-12px', left: '22%' }, { top: '38%', left: '1.5%' }],
-            7: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { bottom: '4%', right: '11%' }, { top: '28%', right: '1.5%' }, { top: '-12px', right: '24%' }, { top: '-12px', left: '24%' }, { top: '28%', left: '1.5%' }, { bottom: '4%',
- left: '11%' }],
-            8: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { bottom: '2%', right: '12%' }, { top: '38%', right: '1.5%' }, { top: '2%', right: '12%' }, { top: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '2%', left: '12%' }, { top: '38%', left: '1.5%' }, { bottom: '2%', left: '12%' }]
-        };
+const updatedPlayers = pList.map((p, idx) => ({
+    uid: p.uid,
+    name: p.name,
+    isBot: !!p.isBot,
+    cards: dealt[idx],
+    rank: 0,
+    isLast: false,
+    totalPoints: p.totalPoints || 0
+}));
 
-        async function enterLandscape() {
-            try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {}
-        }
-        function clearAllTimers() { botTimers.forEach(t => clearTimeout(t)); botTimers = []; document.querySelectorAll('.dealing-card-flyer, .flying-card').forEach(el => el.remove()); }
-        function formatOrdinal(n) { return n === 1 ? '🏆 1st' : n === 2 ? '🥈 2nd' : n === 3 ? '🥉 3rd' : `🎖️ ${n}th`; }
-        function getPointsForRank(rank) { return Math.max(0, 20 - (rank - 1) * 2); }
+    db.ref(`rooms/${currentRoomCode}`).update({
+        status: 'playing',
+        currentRound: roundNum,
+        currentTurn: 0,
+        nextRank: 1,
+        lastMove: '',
+        cancelledBy: '',
+        players: updatedPlayers
+    });
+}
 
-        function openBotGame() {
-            playClickSound(); enterLandscape();
-            isOnlineMode = false;
-            document.getElementById('mic-btn').style.display = 'none';
-            document.getElementById('hub-screen').style.display = 'none';
-            document.getElementById('game-screen').style.display = 'block';
-            previewLobby();
-        }
+/* ================= অফলাইন + অনলাইন শেয়ার্ড গেম লজিক ================= */
+const ALPHABETS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const BADGE_COLORS = ['#1976d2', '#2e7d32', '#7b1fa2', '#ef6c00', '#d81b60', '#00838f', '#5d4037', '#455a64'];
+const BOT_NAMES = ['Rafi', 'Siam', 'Nayeem', 'Tanvir', 'Shakil', 'Fahim', 'Rakib', 'Hasan'];
 
-        function handleExitMatch() {
-            playClickSound();
-            if (isOnlineMode) {
-                if ((isPlaying || !matchCompleted) && !confirm('আপনি অনলাইন ম্যাচ থেকে বের হলে সবার জন্য পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?')) return;
+let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false;
+let players = [], currentTurn = 0, isPlaying = false, isDealing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
+
+function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+function playClickSound() {
+    if (!soundOn) return; initAudio();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.setValueAtTime(600, audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.08);
+    g.gain.setValueAtTime(0.25, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.08);
+}
+function playCancelSound() {
+    if (!soundOn) return; initAudio();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(240, audioCtx.currentTime); o.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.35);
+    g.gain.setValueAtTime(0.25, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + 0.35);
+}
+function playCardPassSound() {
+    if (!soundOn) return; initAudio();
+    const bs = audioCtx.sampleRate * 0.09, buf = audioCtx.createBuffer(1, bs, audioCtx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < bs; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / bs) * Math.PI);
+    const n = audioCtx.createBufferSource(); n.buffer = buf;
+    const f = audioCtx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(1100, audioCtx.currentTime); f.frequency.exponentialRampToValueAtTime(2800, audioCtx.currentTime + 0.09);
+    const g = audioCtx.createGain(); g.gain.setValueAtTime(0.35, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.09);
+    n.connect(f); f.connect(g); g.connect(audioCtx.destination); n.start();
+}
+function playRankSound() {
+    if (!soundOn) return; initAudio();
+    [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const st = audioCtx.currentTime + idx * 0.1, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(freq, st);
+        g.gain.setValueAtTime(0.28, st); g.gain.exponentialRampToValueAtTime(0.01, st + 0.4);
+        o.connect(g); g.connect(audioCtx.destination); o.start(st); o.stop(st + 0.4);
+    });
+}
+
+const seatCoords = {
+    3: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '14%', left: '10%' }, { top: '14%', right: '10%' }],
+    4: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '42%', left: '2%' }, { top: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '42%', right: '2%' }],
+    5: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '48%', left: '2%' }, { top: '-12px', left: '18%' }, { top: '-12px', right: '18%' }, { top: '48%', right: '2%' }],
+    6: [{ bottom: '-12px', left: '22%' }, { bottom: '-12px', right: '22%' }, { top: '38%', right: '1.5%' }, { top: '-12px', right: '22%' }, { top: '-12px', left: '22%' }, { top: '38%', left: '1.5%' }],
+    7: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { bottom: '4%', right: '11%' }, { top: '28%', right: '1.5%' }, { top: '-12px', right: '24%' }, { top: '-12px', left: '24%' }, { top: '28%', left: '1.5%' }, { bottom: '4%', left: '11%' }],
+    8: [{ bottom: '-12px', left: '50%', transform: 'translateX(-50%)' }, { bottom: '2%', right: '12%' }, { top: '38%', right: '1.5%' }, { top: '2%', right: '12%' }, { top: '-12px', left: '50%', transform: 'translateX(-50%)' }, { top: '2%', left: '12%' }, { top: '38%', left: '1.5%' }, { bottom: '2%', left: '12%' }]
+};
+
+async function enterLandscape() {
+    try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {}
+}
+function clearAllTimers() { botTimers.forEach(t => clearTimeout(t)); botTimers = []; document.querySelectorAll('.dealing-card-flyer, .flying-card').forEach(el => el.remove()); }
+function formatOrdinal(n) { return n === 1 ? '🏆 1st' : n === 2 ? '🥈 2nd' : n === 3 ? '🥉 3rd' : `🎖️ ${n}th`; }
+function getPointsForRank(rank) { return Math.max(0, 20 - (rank - 1) * 2); }
+
+function openBotGame() {
+    playClickSound(); enterLandscape();
+    isOnlineMode = false;
+    document.getElementById('mic-btn').style.display = 'none';
+    document.getElementById('hub-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'block';
+    previewLobby();
+}
+
+function handleExitMatch() {
+    playClickSound();
+    if (isOnlineMode) {
+        if ((isPlaying || !matchCompleted)) {
+            showCustomConfirm('আপনি অনলাইন ম্যাচ থেকে বের হলে সবার জন্য পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?', () => {
                 if (currentRoomCode) {
                     db.ref(`rooms/${currentRoomCode}/cancelledBy`).onDisconnect().cancel();
                     db.ref(`rooms/${currentRoomCode}`).update({ cancelledBy: userProfile.name });
                 }
                 detachOnlineRoom();
                 cancelMatch(userProfile.name);
-                return;
-            }
-
-            if ((isPlaying || isDealing || matchInProgress) && !matchCompleted) {
-                if (!confirm('আপনি ম্যাচ থেকে বের হলে পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?')) return;
-                cancelMatch(userProfile ? userProfile.name : 'Player 1');
-            } else { clearAllTimers(); showHubScreen(); }
+            });
+            return;
         }
+        detachOnlineRoom();
+        showHubScreen();
+        return;
+    }
 
-        function cancelMatch(leaverName) {
-            isPlaying = false; isDealing = false; roundOver = true; matchInProgress = false; clearAllTimers(); playCancelSound();
-            document.getElementById('center-deck-pile').style.display = 'none';
-            document.getElementById('setup-selectors').style.display = 'flex';
-            document.getElementById('round-indicator-pill').style.display = 'none';
-            document.getElementById('cancel-reason-text').innerText = `⚠️ "${leaverName}" ম্যাচ থেকে বের হয়ে যাওয়ায় (বা অফলাইন হওয়ায়) পুরো ম্যাচটি বাতিল করা হয়েছে!`;
-            document.getElementById('match-cancel-modal').style.display = 'flex';
-        }
+    if ((isPlaying || isDealing || matchInProgress) && !matchCompleted) {
+        showCustomConfirm('আপনি ম্যাচ থেকে বের হলে পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?', () => {
+            cancelMatch(userProfile ? userProfile.name : 'Player 1');
+        });
+    } else { clearAllTimers(); showHubScreen(); }
+}
 
-        function confirmReturnToHub() {
-            playClickSound();
-            document.getElementById('match-cancel-modal').style.display = 'none';
+function cancelMatch(leaverName) {
+    isPlaying = false; isDealing = false; roundOver = true; matchInProgress = false; clearAllTimers(); playCancelSound();
+    document.getElementById('center-deck-pile').style.display = 'none';
+    document.getElementById('setup-selectors').style.display = 'flex';
+    document.getElementById('round-indicator-pill').style.display = 'none';
+    document.getElementById('cancel-reason-text').innerText = `⚠️ "${leaverName}" ম্যাচ থেকে বের হয়ে যাওয়ায় (বা অফলাইন হওয়ায়) পুরো ম্যাচটি বাতিল করা হয়েছে!`;
+    document.getElementById('match-cancel-modal').style.display = 'flex';
+}
+
+function confirmReturnToHub() {
+    playClickSound();
+    document.getElementById('match-cancel-modal').style.display = 'none';
+    document.getElementById('final-leaderboard-modal').style.display = 'none';
+    showHubScreen();
+}
+
+function previewLobby() {
+    clearAllTimers();
+    isPlaying = false; isDealing = false; roundOver = false; matchInProgress = false; matchCompleted = false;
+    currentRound = 1; nextRankNumber = 1; myOnlineSeatIndex = 0;
+    totalPlayers = parseInt(document.getElementById('player-select').value);
+
+document.getElementById('center-deck-pile').style.display = 'none';
+document.getElementById('setup-selectors').style.display = 'flex';
+document.getElementById('round-indicator-pill').style.display = 'none';
+document.getElementById('winner-banner').style.display = 'none';
+
+const btn = document.getElementById('main-action-btn');
+btn.style.display = 'flex';
+btn.classList.remove('next-round-mode');
+btn.innerHTML = 'Start Game ▶';
+
+    const myName = userProfile ? userProfile.name : 'আপনি';
+    players = Array.from({ length: totalPlayers }, (_, i) => ({
+        id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], isBot: i !== 0, cards: ['?', '?', '?', '?'], rank: null, isLast: false, totalPoints: 0
+    }));
+    renderSeats(true);
+}
+
+function handleMainAction() {
+    if (isDealing) return;
+    if (isOnlineMode) {
+        if (!isRoomHost) return;
+        if (matchCompleted) {
             document.getElementById('final-leaderboard-modal').style.display = 'none';
-            showHubScreen();
-        }
-
-        function previewLobby() {
-            clearAllTimers();
-            isPlaying = false; isDealing = false; roundOver = false; matchInProgress = false; matchCompleted = false;
-            currentRound = 1; nextRankNumber = 1; myOnlineSeatIndex = 0;
-            totalPlayers = parseInt(document.getElementById('player-select').value);
-
-            document.getElementById('center-deck-pile').style.display = 'none';
-            document.getElementById('setup-selectors').style.display = 'flex';
-            document.getElementById('round-indicator-pill').style.display = 'none';
-            document.getElementById('winner-banner').style.display = 'none';
-
-            const btn = document.getElementById('main-action-btn');
-            btn.style.display = 'flex';
-            btn.classList.remove('next-round-mode');
-            btn.innerHTML = 'Start Game ▶';
-
-            const myName = userProfile ? userProfile.name : 'আপনি';
-            players = Array.from({ length: totalPlayers }, (_, i) => ({
-                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], isBot: i !== 0, cards: ['?', '?', '?', '?'], rank: null, isLast: false, totalPoints: 0
-            }));
-            renderSeats(true);
-        }
-
-        function handleMainAction() {
-            if (isDealing) return;
-            if (isOnlineMode) {
-                if (!isRoomHost) return;
-                if (matchCompleted) {
-                    document.getElementById('final-leaderboard-modal').style.display = 'none';
-                    hostStartOnlineMatch();
-                } else if (roundOver && currentRound < totalRounds) {
-                    playClickSound();
-                    dealOnlineRoundCards(players, currentRound + 1);
-                }
-                return;
-            }
-
-            if (matchInProgress && roundOver && currentRound < totalRounds) {
-                currentRound++;
-                startRound();
-            } else {
-                startNewMatch();
-            }
-        }
-
-        function startNewMatch() {
-            totalPlayers = parseInt(document.getElementById('player-select').value);
-            totalRounds = parseInt(document.getElementById('round-select').value);
-            currentRound = 1; matchInProgress = true; matchCompleted = false; myOnlineSeatIndex = 0;
-            const myName = userProfile ? userProfile.name : 'আপনি';
-            players = Array.from({ length: totalPlayers }, (_, i) => ({
-                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], isBot: i !== 0, cards: [], finalCards: [], rank: null, isLast: false, totalPoints: 0
-            }));
-            startRound();
-        }
-
-        function startRound() {
-            playClickSound(); enterLandscape(); clearAllTimers();
-            isPlaying = false; isDealing = true; roundOver = false; nextRankNumber = 1; currentTurn = 0;
-
-            document.getElementById('setup-selectors').style.display = 'none';
-            const roundPill = document.getElementById('round-indicator-pill');
-            roundPill.style.display = 'inline-block';
-            roundPill.innerText = `🔄 Round ${currentRound} / ${totalRounds}`;
-
-            const btn = document.getElementById('main-action-btn');
-            btn.classList.remove('next-round-mode');
-            btn.innerHTML = 'Restart ↻';
-            document.getElementById('winner-banner').style.display = 'none';
-
-            players.forEach(p => { p.cards = []; p.finalCards = []; p.rank = null; p.isLast = false; });
-
-            let validDeal = false;
-            while (!validDeal) {
-                let deck = [];
-                for (let i = 0; i < totalPlayers; i++) for (let j = 0; j < 4; j++) deck.push(ALPHABETS[i]);
-                for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-                validDeal = true;
-                for (let i = 0; i < totalPlayers; i++) {
-                    const slice = deck.slice(i * 4, (i + 1) * 4);
-                    if (isExactFourMatch(slice)) { validDeal = false; break; }
-                    players[i].finalCards = slice;
-                }
-            }
-            renderSeats(false);
-            dealCardsFast(0, 0);
-        }
-
-        function dealCardsFast(round, pIdx) {
-            if (!isDealing) return;
-            const deckEl = document.getElementById('center-deck-pile');
-            deckEl.style.display = 'flex';
-            if (round >= 4) { deckEl.style.display = 'none'; isDealing = false; isPlaying = true; renderSeats(false); return; }
-
-            const deckRect = deckEl.getBoundingClientRect();
-            const targetRow = document.getElementById(`cards-row-${pIdx}`).getBoundingClientRect();
-            playCardPassSound();
-
-            const flyer = document.createElement('div');
-            flyer.className = 'dealing-card-flyer';
-            flyer.innerHTML = `<span style="font-size:8px;">👑</span><span style="font-size:6.5px; font-weight:900;">MR</span>`;
-            flyer.style.left = (deckRect.left + deckRect.width / 2 - 12) + 'px';
-            flyer.style.top = (deckRect.top + deckRect.height / 2 - 17) + 'px';
-            flyer.style.transform = 'rotate(0deg)';
-            document.body.appendChild(flyer);
-
-            requestAnimationFrame(() => { requestAnimationFrame(() => {
-                flyer.style.left = (targetRow.left + targetRow.width / 2 - 12) + 'px';
-                flyer.style.top = (targetRow.top + targetRow.height / 2 - 17) + 'px';
-                flyer.style.transform = 'rotate(360deg)';
-            }); });
-
-            const flyTimer = setTimeout(() => {
-                flyer.remove(); if (!isDealing) return;
-                players[pIdx].cards.push(players[pIdx].finalCards[round]);
-                if (pIdx === 0) players[0].cards.sort();
-                renderSeats(false);
-                let nextPlayer = pIdx + 1, nextRound = round;
-                if (nextPlayer >= totalPlayers) { nextPlayer = 0; nextRound = round + 1; }
-                const nextTimer = setTimeout(() => dealCardsFast(nextRound, nextPlayer), 10);
-                botTimers.push(nextTimer);
-            }, 105);
-            botTimers.push(flyTimer);
-        }
-
-        function isExactFourMatch(cards) { return cards.length === 4 && cards.every(c => c === cards[0]); }
-        function getNextActivePlayer(fromIdx) {
-            for (let step = 1; step <= totalPlayers; step++) {
-                const c = (fromIdx + step) % totalPlayers;
-                if (players[c].rank === null && !players[c].isLast) return c;
-            }
-            return -1;
-        }
-
-        function assignPlayerRank(pIdx) {
-            if (players[pIdx].rank !== null || players[pIdx].isLast) return;
-            const rank = nextRankNumber++;
-            players[pIdx].rank = rank;
-            players[pIdx].totalPoints += getPointsForRank(rank);
-            playRankSound();
-
-            const remaining = players.filter(p => p.rank === null && !p.isLast);
-            if (remaining.length === 1) {
-                const lastPts = getPointsForRank(nextRankNumber);
-                remaining[0].isLast = true;
-                remaining[0].totalPoints += lastPts;
-                roundOver = true; isPlaying = false; clearAllTimers();
-
-                const firstWinner = players.find(p => p.rank === 1);
-                const banner = document.getElementById('winner-banner');
-                banner.innerText = `Round ${currentRound}: 🏆 ${firstWinner.name} (+20) | ❌ ${remaining[0].name} (+${lastPts})`;
-                banner.style.display = 'block';
-
-                const btn = document.getElementById('main-action-btn');
-                if (currentRound < totalRounds) {
-                    btn.classList.add('next-round-mode');
-                    btn.innerHTML = `Next Round (${currentRound + 1}/${totalRounds}) ▶`;
-                } else {
-                    matchCompleted = true; matchInProgress = false;
-                    document.getElementById('setup-selectors').style.display = 'flex';
-                    btn.classList.remove('next-round-mode');
-                    btn.innerHTML = 'New Match ↻';
-                    setTimeout(showFinalLeaderboard, 1300);
-                }
-            }
-        }
-
-        function showFinalLeaderboard() {
-            const sorted = [...players].sort((a, b) => b.totalPoints - a.totalPoints);
-            document.getElementById('final-rounds-summary').innerText = `মোট ${totalRounds} রাউন্ড শেষে অর্জিত ফাইনাল পয়েন্ট তালিকা`;
-            const listEl = document.getElementById('final-board-list');
-            listEl.innerHTML = '';
-            sorted.forEach((p, idx) => {
-                const row = document.createElement('div');
-                row.className = `fb-row ${idx === 0 ? 'fb-top' : ''}`;
-                const medal = idx === 0 ? '👑 1st' : idx === 1 ? '🥈 2nd' : idx === 2 ? '🥉 3rd' : `#${idx + 1}`;
-                row.innerHTML = `<span>${medal} — <strong>${p.name}</strong></span> <span style="color:#ffd700; font-weight:900;">💎 ${p.totalPoints} pts</span>`;
-                listEl.appendChild(row);
-            });
-            document.getElementById('final-rematch-btn').style.display = (!isOnlineMode || isRoomHost) ? 'block' : 'none';
-            document.getElementById('final-leaderboard-modal').style.display = 'flex';
-        }
-
-        function closeFinalLeaderboard() {
+            hostStartOnlineMatch();
+        } else if (roundOver && currentRound < totalRounds) {
             playClickSound();
-            document.getElementById('final-leaderboard-modal').style.display = 'none';
-            if (isOnlineMode) {
-                if (isRoomHost) hostStartOnlineMatch();
+            dealOnlineRoundCards(players, currentRound + 1);
+        }
+        return;
+    }
+
+    if (matchInProgress && roundOver && currentRound < totalRounds) {
+        currentRound++;
+        startRound();
+    } else {
+        startNewMatch();
+    }
+}
+
+function startNewMatch() {
+    totalPlayers = parseInt(document.getElementById('player-select').value);
+    totalRounds = parseInt(document.getElementById('round-select').value);
+    currentRound = 1; matchInProgress = true; matchCompleted = false; myOnlineSeatIndex = 0;
+    const myName = userProfile ? userProfile.name : 'আপনি';
+    players = Array.from({ length: totalPlayers }, (_, i) => ({
+        id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], isBot: i !== 0, cards: [], finalCards: [], rank: null, isLast: false, totalPoints: 0
+    }));
+    startRound();
+}
+
+function startRound() {
+    playClickSound(); enterLandscape(); clearAllTimers();
+    isPlaying = false; isDealing = true; roundOver = false; nextRankNumber = 1; currentTurn = 0;
+
+document.getElementById('setup-selectors').style.display = 'none';
+const roundPill = document.getElementById('round-indicator-pill');
+roundPill.style.display = 'inline-block';
+roundPill.innerText = `🔄 Round ${currentRound} / ${totalRounds}`;
+
+const btn = document.getElementById('main-action-btn');
+btn.classList.remove('next-round-mode');
+btn.innerHTML = 'Restart ↻';
+document.getElementById('winner-banner').style.display = 'none';
+
+players.forEach(p => { p.cards = []; p.finalCards = []; p.rank = null; p.isLast = false; });
+
+    let validDeal = false;
+    while (!validDeal) {
+        let deck = [];
+        for (let i = 0; i < totalPlayers; i++) for (let j = 0; j < 4; j++) deck.push(ALPHABETS[i]);
+        for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+        validDeal = true;
+        for (let i = 0; i < totalPlayers; i++) {
+            const slice = deck.slice(i * 4, (i + 1) * 4);
+            if (isExactFourMatch(slice)) { validDeal = false; break; }
+            players[i].finalCards = slice;
+        }
+    }
+    renderSeats(false);
+    dealCardsFast(0, 0);
+}
+
+function dealCardsFast(round, pIdx, onDone) {
+    if (!isDealing) return;
+    const deckEl = document.getElementById('center-deck-pile');
+    deckEl.style.display = 'flex';
+    if (round >= 4) {
+        deckEl.style.display = 'none';
+        isDealing = false;
+        isPlaying = true;
+        renderSeats(false);
+        if (onDone) onDone();
+        return;
+    }
+
+const deckRect = deckEl.getBoundingClientRect();
+const targetRowEl = document.getElementById(`cards-row-${pIdx}`);
+if (!targetRowEl) {
+    deckEl.style.display = 'none';
+    isDealing = false;
+    isPlaying = true;
+    renderSeats(false);
+    if (onDone) onDone();
+    return;
+}
+const targetRow = targetRowEl.getBoundingClientRect();
+playCardPassSound();
+
+const flyer = document.createElement('div');
+flyer.className = 'dealing-card-flyer';
+flyer.innerHTML = `<span style="font-size:8px;">👑</span><span style="font-size:6.5px; font-weight:900;">MR</span>`;
+flyer.style.left = (deckRect.left + deckRect.width / 2 - 12) + 'px';
+flyer.style.top = (deckRect.top + deckRect.height / 2 - 17) + 'px';
+flyer.style.transform = 'rotate(0deg)';
+document.body.appendChild(flyer);
+
+requestAnimationFrame(() => { requestAnimationFrame(() => {
+    flyer.style.left = (targetRow.left + targetRow.width / 2 - 12) + 'px';
+    flyer.style.top = (targetRow.top + targetRow.height / 2 - 17) + 'px';
+    flyer.style.transform = 'rotate(360deg)';
+}); });
+
+    const flyTimer = setTimeout(() => {
+        flyer.remove(); if (!isDealing) return;
+        players[pIdx].cards.push(players[pIdx].finalCards[round]);
+        if (!isOnlineMode && pIdx === 0) players[0].cards.sort();
+        renderSeats(false);
+        let nextPlayer = pIdx + 1, nextRound = round;
+        if (nextPlayer >= totalPlayers) { nextPlayer = 0; nextRound = round + 1; }
+        const nextTimer = setTimeout(() => dealCardsFast(nextRound, nextPlayer, onDone), 10);
+        botTimers.push(nextTimer);
+    }, 105);
+    botTimers.push(flyTimer);
+}
+
+function isExactFourMatch(cards) { return cards.length === 4 && cards.every(c => c === cards[0]); }
+function getNextActivePlayer(fromIdx) {
+    for (let step = 1; step <= totalPlayers; step++) {
+        const c = (fromIdx + step) % totalPlayers;
+        if (players[c].rank === null && !players[c].isLast) return c;
+    }
+    return -1;
+}
+
+function assignPlayerRank(pIdx) {
+    if (players[pIdx].rank !== null || players[pIdx].isLast) return;
+    const rank = nextRankNumber++;
+    players[pIdx].rank = rank;
+    players[pIdx].totalPoints += getPointsForRank(rank);
+    playRankSound();
+
+const remaining = players.filter(p => p.rank === null && !p.isLast);
+if (remaining.length === 1) {
+    const lastPts = getPointsForRank(nextRankNumber);
+    remaining[0].isLast = true;
+    remaining[0].totalPoints += lastPts;
+    roundOver = true; isPlaying = false; clearAllTimers();
+
+const firstWinner = players.find(p => p.rank === 1);
+const banner = document.getElementById('winner-banner');
+banner.innerText = `Round ${currentRound}: 🏆 ${firstWinner.name} (+20) | ❌ ${remaining[0].name} (+${lastPts})`;
+banner.style.display = 'block';
+
+        const btn = document.getElementById('main-action-btn');
+        if (currentRound < totalRounds) {
+            btn.classList.add('next-round-mode');
+            btn.innerHTML = `Next Round (${currentRound + 1}/${totalRounds}) ▶`;
+        } else {
+            matchCompleted = true; matchInProgress = false;
+            document.getElementById('setup-selectors').style.display = 'flex';
+            btn.classList.remove('next-round-mode');
+            btn.innerHTML = 'New Match ↻';
+            setTimeout(showFinalLeaderboard, 1300);
+        }
+    }
+}
+
+function showFinalLeaderboard() {
+    const sorted = [...players].sort((a, b) => b.totalPoints - a.totalPoints);
+    document.getElementById('final-rounds-summary').innerText = `মোট ${totalRounds} রাউন্ড শেষে অর্জিত ফাইনাল পয়েন্ট তালিকা`;
+    const listEl = document.getElementById('final-board-list');
+    listEl.innerHTML = '';
+    sorted.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = `fb-row ${idx === 0 ? 'fb-top' : ''}`;
+        const medal = idx === 0 ? '👑 1st' : idx === 1 ? '🥈 2nd' : idx === 2 ? '🥉 3rd' : `#${idx + 1}`;
+        row.innerHTML = `<span>${medal} — <strong>${p.name}</strong></span> <span style="color:#ffd700; font-weight:900;">💎 ${p.totalPoints} pts</span>`;
+        listEl.appendChild(row);
+    });
+    document.getElementById('final-rematch-btn').style.display = (!isOnlineMode || isRoomHost) ? 'block' : 'none';
+    document.getElementById('final-leaderboard-modal').style.display = 'flex';
+}
+
+function closeFinalLeaderboard() {
+    playClickSound();
+    document.getElementById('final-leaderboard-modal').style.display = 'none';
+    if (isOnlineMode) {
+        if (isRoomHost) hostStartOnlineMatch();
+    } else {
+        previewLobby();
+    }
+}
+
+function renderSeats(isLobby) {
+    const layer = document.getElementById('seats-layer');
+    layer.innerHTML = '';
+    const mySeat = isOnlineMode ? myOnlineSeatIndex : 0;
+
+players.forEach((p, idx) => {
+    const visualIdx = (idx - mySeat + totalPlayers) % totalPlayers;
+
+const seat = document.createElement('div');
+seat.className = `seat ${(isPlaying && !isDealing && !roundOver && currentTurn === idx && p.rank === null) ? 'active-turn' : ''} ${p.rank !== null ? 'finished-seat' : ''} ${p.isLast ? 'last-seat' : ''}`;
+seat.id = `seat-${idx}`;
+Object.assign(seat.style, seatCoords[totalPlayers][visualIdx]);
+
+const header = document.createElement('div'); header.className = 'seat-header';
+const badge = document.createElement('div'); badge.className = 'seat-badge'; badge.style.background = BADGE_COLORS[idx % BADGE_COLORS.length]; badge.innerText = idx + 1; header.appendChild(badge);
+const nameSpan = document.createElement('span'); nameSpan.className = 'seat-player-name'; nameSpan.innerText = p.name; header.appendChild(nameSpan);
+
+if (!isLobby) {
+    const ptsSpan = document.createElement('span');
+    ptsSpan.className = 'seat-pts-badge';
+    ptsSpan.innerText = `${p.totalPoints || 0}p`;
+    header.appendChild(ptsSpan);
+}
+
+if (p.rank !== null) {
+    const r = document.createElement('div'); r.className = 'rank-tag';
+    r.innerText = `${formatOrdinal(p.rank)} (+${getPointsForRank(p.rank)})`; header.appendChild(r);
+} else if (p.isLast) {
+    const l = document.createElement('div'); l.className = 'rank-tag rank-last';
+    l.innerText = '❌ LAST'; header.appendChild(l);
+}
+seat.appendChild(header);
+
+const row = document.createElement('div'); row.className = 'cards-row'; row.id = `cards-row-${idx}`;
+const isMe = (idx === mySeat);
+
+        if (isMe && !isLobby) {
+            const sortedDisplay = [...p.cards].sort();
+            sortedDisplay.forEach(letter => {
+                const card = document.createElement('div'); card.className = 'my-front-card'; card.innerText = letter;
+                if (isPlaying && !isDealing && !roundOver && p.rank === null && currentTurn === mySeat && p.cards.length >= 4) {
+                    card.classList.add('can-pass');
+                    const realIdx = p.cards.indexOf(letter);
+                    card.onclick = () => passCard(mySeat, realIdx);
+                }
+                row.appendChild(card);
+            });
+        } else {
+            if ((p.rank !== null || p.isLast || roundOver) && !isLobby) {
+                p.cards.forEach(letter => { const rc = document.createElement('div'); rc.className = 'bot-reveal-card'; rc.innerText = letter; row.appendChild(rc); });
             } else {
-                previewLobby();
+                for (let c = 0; c < p.cards.length; c++) { const b = document.createElement('div'); b.className = 'mr-card-back'; b.innerHTML = `<span class="c-crown">👑</span><span class="c-brand">MR</span>`; row.appendChild(b); }
             }
         }
+        seat.appendChild(row); layer.appendChild(seat);
+    });
+}
 
-        function renderSeats(isLobby) {
-            const layer = document.getElementById('seats-layer');
-            layer.innerHTML = '';
-            const mySeat = isOnlineMode ? myOnlineSeatIndex : 0;
+function passCard(fromIdx, cardIdx) {
+    if (!isPlaying || isDealing || roundOver || currentTurn !== fromIdx || players[fromIdx].rank !== null) return;
+    const nextIdx = getNextActivePlayer(fromIdx); if (nextIdx === -1) return;
 
-            players.forEach((p, idx) => {
-                const visualIdx = (idx - mySeat + totalPlayers) % totalPlayers;
+if (isOnlineMode) {
+    const clonePlayers = players.map(p => ({
+        uid: p.uid, name: p.name, isBot: !!p.isBot, cards: [...p.cards], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+    }));
+    const movedCard = clonePlayers[fromIdx].cards.splice(cardIdx, 1)[0];
+    clonePlayers[nextIdx].cards.push(movedCard);
 
-                const seat = document.createElement('div');
-                seat.className = `seat ${(isPlaying && !roundOver && currentTurn === idx && p.rank === null) ? 'active-turn' : ''} ${p.rank !== null ? 'finished-seat' : ''} ${p.isLast ? 'last-seat' : ''}`;
-                seat.id = `seat-${idx}`;
-                Object.assign(seat.style, seatCoords[totalPlayers][visualIdx]);
+let rankCounter = nextRankNumber;
+let newStatus = 'playing';
 
-                const header = document.createElement('div'); header.className = 'seat-header';
-                const badge = document.createElement('div'); badge.className = 'seat-badge'; badge.style.background = BADGE_COLORS[idx % BADGE_COLORS.length]; badge.innerText = idx + 1; header.appendChild(badge);
-                const nameSpan = document.createElement('span'); nameSpan.className = 'seat-player-name'; nameSpan.innerText = p.name; header.appendChild(nameSpan);
+if (clonePlayers[fromIdx].rank === 0 && isExactFourMatch(clonePlayers[fromIdx].cards)) {
+    clonePlayers[fromIdx].rank = rankCounter;
+    clonePlayers[fromIdx].totalPoints += getPointsForRank(rankCounter);
+    rankCounter++;
+}
+if (clonePlayers[nextIdx].rank === 0 && isExactFourMatch(clonePlayers[nextIdx].cards)) {
+    clonePlayers[nextIdx].rank = rankCounter;
+    clonePlayers[nextIdx].totalPoints += getPointsForRank(rankCounter);
+    rankCounter++;
+}
 
-                if (!isLobby) {
-                    const ptsSpan = document.createElement('span');
-                    ptsSpan.className = 'seat-pts-badge';
-                    ptsSpan.innerText = `${p.totalPoints || 0}p`;
-                    header.appendChild(ptsSpan);
-                }
+const rem = clonePlayers.filter(p => p.rank === 0 && !p.isLast);
+if (rem.length === 1) {
+    rem[0].isLast = true;
+    rem[0].totalPoints += getPointsForRank(rankCounter);
+    newStatus = (currentRound < totalRounds) ? 'round_over' : 'match_over';
+}
 
-                if (p.rank !== null) {
-                    const r = document.createElement('div'); r.className = 'rank-tag';
-                    r.innerText = `${formatOrdinal(p.rank)} (+${getPointsForRank(p.rank)})`; header.appendChild(r);
-                } else if (p.isLast) {
-                    const l = document.createElement('div'); l.className = 'rank-tag rank-last';
-                    l.innerText = '❌ LAST'; header.appendChild(l);
-                }
-                seat.appendChild(header);
+let nextTurnIdx = nextIdx;
+if (newStatus === 'playing' && clonePlayers[nextIdx].rank !== 0) {
+    for (let step = 1; step <= totalPlayers; step++) {
+        const cand = (nextIdx + step) % totalPlayers;
+        if (clonePlayers[cand].rank === 0 && !clonePlayers[cand].isLast) { nextTurnIdx = cand; break; }
+    }
+}
 
-                const row = document.createElement('div'); row.className = 'cards-row'; row.id = `cards-row-${idx}`;
-                const isMe = (idx === mySeat);
+    db.ref(`rooms/${currentRoomCode}`).update({
+        players: clonePlayers,
+        currentTurn: nextTurnIdx,
+        nextRank: rankCounter,
+        lastMove: `${fromIdx}_${nextIdx}_${Date.now()}`,
+        status: newStatus
+    });
+    return;
+}
 
-                if (isMe && !isLobby) {
-                    const sortedDisplay = [...p.cards].sort();
-                    sortedDisplay.forEach(letter => {
-                        const card = document.createElement('div'); card.className = 'my-front-card'; card.innerText = letter;
-                        if (isPlaying && !isDealing && !roundOver && p.rank === null && currentTurn === mySeat && p.cards.length >= 4) {
-                            card.classList.add('can-pass');
-                            const realIdx = p.cards.indexOf(letter);
-                            card.onclick = () => passCard(mySeat, realIdx);
-                        }
-                        row.appendChild(card);
-                    });
-                } else {
-                    if ((p.rank !== null || p.isLast || roundOver) && !isLobby) {
-                        p.cards.forEach(letter => { const rc = document.createElement('div'); rc.className = 'bot-reveal-card'; rc.innerText = letter; row.appendChild(rc); });
-                    } else {
-                        for (let c = 0; c < p.cards.length; c++) { const b = document.createElement('div'); b.className = 'mr-card-back'; b.innerHTML = `<span class="c-crown">👑</span><span class="c-brand">MR</span>`; row.appendChild(b); }
-                    }
-                }
-                seat.appendChild(row); layer.appendChild(seat);
-            });
+playCardPassSound();
+const movedCard = players[fromIdx].cards.splice(cardIdx, 1)[0];
+animateFly(fromIdx, nextIdx, () => {
+    if (roundOver) return;
+    players[nextIdx].cards.push(movedCard);
+    if (nextIdx === 0) players[0].cards.sort();
+    if (isExactFourMatch(players[fromIdx].cards)) assignPlayerRank(fromIdx);
+    if (!roundOver && isExactFourMatch(players[nextIdx].cards)) assignPlayerRank(nextIdx);
+    if (roundOver) { renderSeats(false); return; }
+
+        currentTurn = players[nextIdx].rank !== null ? getNextActivePlayer(nextIdx) : nextIdx;
+        renderSeats(false);
+        if (currentTurn !== -1 && players[currentTurn].isBot && !roundOver) {
+            const t = setTimeout(() => runBotTurn(currentTurn), 650);
+            botTimers.push(t);
         }
+    });
+}
 
-        function passCard(fromIdx, cardIdx) {
-            if (!isPlaying || isDealing || roundOver || currentTurn !== fromIdx || players[fromIdx].rank !== null) return;
-            const nextIdx = getNextActivePlayer(fromIdx); if (nextIdx === -1) return;
-            playCardPassSound();
+function animateFly(fromIdx, toIdx, done) {
+    const fromEl = document.getElementById(`cards-row-${fromIdx}`);
+    const toEl = document.getElementById(`cards-row-${toIdx}`);
+    if (!fromEl || !toEl) { done(); return; }
+    const fromRect = fromEl.getBoundingClientRect();
+    const toRect = toEl.getBoundingClientRect();
+    const flyer = document.createElement('div'); flyer.className = 'flying-card';
+    flyer.innerHTML = `<span style="font-size:7px;">👑</span><span style="font-size:6px; font-weight:900;">MR</span>`;
+    flyer.style.left = (fromRect.left + fromRect.width / 2 - 12) + 'px'; flyer.style.top = (fromRect.top + fromRect.height / 2 - 18) + 'px';
+    document.body.appendChild(flyer);
+    requestAnimationFrame(() => { requestAnimationFrame(() => { flyer.style.left = (toRect.left + toRect.width / 2 - 12) + 'px'; flyer.style.top = (toRect.top + toRect.height / 2 - 18) + 'px'; }); });
+    setTimeout(() => { flyer.remove(); done(); }, 300);
+}
 
-            if (isOnlineMode) {
-                const clonePlayers = players.map(p => ({
-                    uid: p.uid, name: p.name, cards: [...p.cards], rank: p.rank || 0, isLast: p.isLast || false, totalPoints: p.totalPoints || 0
-                }));
-                const movedCard = clonePlayers[fromIdx].cards.splice(cardIdx, 1)[0];
-                clonePlayers[nextIdx].cards.push(movedCard);
-
-                let rankCounter = nextRankNumber;
-                let newStatus = 'playing';
-
-                if (clonePlayers[fromIdx].rank === 0 && isExactFourMatch(clonePlayers[fromIdx].cards)) {
-                    clonePlayers[fromIdx].rank = rankCounter;
-                    clonePlayers[fromIdx].totalPoints += getPointsForRank(rankCounter);
-                    rankCounter++;
-                }
-                if (clonePlayers[nextIdx].rank === 0 && isExactFourMatch(clonePlayers[nextIdx].cards)) {
-                    clonePlayers[nextIdx].rank = rankCounter;
-                    clonePlayers[nextIdx].totalPoints += getPointsForRank(rankCounter);
-                    rankCounter++;
-                }
-
-                const rem = clonePlayers.filter(p => p.rank === 0 && !p.isLast);
-                if (rem.length === 1) {
-                    rem[0].isLast = true;
-                    rem[0].totalPoints += getPointsForRank(rankCounter);
-                    newStatus = (currentRound < totalRounds) ? 'round_over' : 'match_over';
-                }
-
-                let nextTurnIdx = nextIdx;
-                if (newStatus === 'playing' && clonePlayers[nextIdx].rank !== 0) {
-                    for (let step = 1; step <= totalPlayers; step++) {
-                        const cand = (nextIdx + step) % totalPlayers;
-                        if (clonePlayers[cand].rank === 0 && !clonePlayers[cand].isLast) { nextTurnIdx = cand; break; }
-                    }
-                }
-
-                db.ref(`rooms/${currentRoomCode}`).update({
-                    players: clonePlayers,
-                    currentTurn: nextTurnIdx,
-                    nextRank: rankCounter,
-                    status: newStatus
-                });
-                return;
-            }
-
-            const movedCard = players[fromIdx].cards.splice(cardIdx, 1)[0];
-            animateFly(fromIdx, nextIdx, () => {
-                if (roundOver) return;
-                players[nextIdx].cards.push(movedCard);
-                if (nextIdx === 0) players[0].cards.sort();
-                if (isExactFourMatch(players[fromIdx].cards)) assignPlayerRank(fromIdx);
-                if (!roundOver && isExactFourMatch(players[nextIdx].cards)) assignPlayerRank(nextIdx);
-                if (roundOver) { renderSeats(false); return; }
-
-                currentTurn = players[nextIdx].rank !== null ? getNextActivePlayer(nextIdx) : nextIdx;
-                renderSeats(false);
-                if (currentTurn !== -1 && players[currentTurn].isBot && !roundOver) {
-                    const t = setTimeout(() => runBotTurn(currentTurn), 650);
-                    botTimers.push(t);
-                }
-            });
-        }
-
-        function animateFly(fromIdx, toIdx, done) {
-            const fromRect = document.getElementById(`cards-row-${fromIdx}`).getBoundingClientRect();
-            const toRect = document.getElementById(`cards-row-${toIdx}`).getBoundingClientRect();
-            const flyer = document.createElement('div'); flyer.className = 'flying-card';
-            flyer.innerHTML = `<span style="font-size:7px;">👑</span><span style="font-size:6px; font-weight:900;">MR</span>`;
-            flyer.style.left = (fromRect.left + fromRect.width / 2 - 12) + 'px'; flyer.style.top = (fromRect.top + fromRect.height / 2 - 18) + 'px';
-            document.body.appendChild(flyer);
-            requestAnimationFrame(() => { requestAnimationFrame(() => { flyer.style.left = (toRect.left + toRect.width / 2 - 12) + 'px'; flyer.style.top = (toRect.top + toRect.height / 2 - 18) + 'px'; }); });
-            setTimeout(() => { flyer.remove(); done(); }, 300);
-        }
-
-        function runBotTurn(botIdx) {
-            if (roundOver || isDealing || currentTurn !== botIdx || players[botIdx].rank !== null) return;
-            const bot = players[botIdx], freq = {};
-            bot.cards.forEach(c => freq[c] = (freq[c] || 0) + 1);
-            let minVal = 99, dropIdx = 0;
-            bot.cards.forEach((c, i) => { if (freq[c] < minVal) { minVal = freq[c]; dropIdx = i; } });
-            passCard(botIdx, dropIdx);
-        }
+function runBotTurn(botIdx) {
+    if (roundOver || isDealing || currentTurn !== botIdx || players[botIdx].rank !== null) return;
+    const bot = players[botIdx], freq = {};
+    bot.cards.forEach(c => freq[c] = (freq[c] || 0) + 1);
+    let minVal = 99, dropIdx = 0;
+    bot.cards.forEach((c, i) => { if (freq[c] < minVal) { minVal = freq[c]; dropIdx = i; } });
+    passCard(botIdx, dropIdx);
+}
 
         window.onload = checkSavedAccount;
     </script>
