@@ -1288,14 +1288,102 @@
             restartBgmLoop();
         }
 
-        /* ================= লাইভ ভয়েস চ্যাট ================= */
+                /* ================= লাইভ ভয়েস চ্যাট (Wi-Fi + মোবাইল ডাটা MB ও TURN রিলে সাপোর্টসহ) ================= */
+        let voiceAutoSyncTimer = null;
+
+        function getSilentDummyStream() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const dest = ctx.createMediaStreamDestination();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                gain.gain.value = 0.00001;
+                osc.connect(gain);
+                gain.connect(dest);
+                osc.start();
+                return dest.stream;
+            } catch (e) {
+                return null;
+            }
+        }
+
         function initVoicePeer(roomCode) {
             if (peer) { try { peer.destroy(); } catch (e) {} }
+            if (voiceAutoSyncTimer) { clearInterval(voiceAutoSyncTimer); voiceAutoSyncTimer = null; }
+
             const myPeerId = `${roomCode}_${userProfile.uid}`;
-            peer = new Peer(myPeerId);
+            peer = new Peer(myPeerId, {
+                config: {
+                    iceServers: [
+                        { urls: 'stun:google.com' },
+                        { urls: 'stun:google.com' },
+                        { urls: 'stun:stun.relay.metered.ca:80' },
+                        {
+                            urls: 'turn:global.relay.metered.ca:80',
+                            username: 'e8dd65b92f62d3e365b2680c',
+                            credential: 'uWdWNmkhvyqTEEaO'
+                        },
+                        {
+                            urls: 'turn:global.relay.metered.ca:80?transport=tcp',
+                            username: 'e8dd65b92f62d3e365b2680c',
+                            credential: 'uWdWNmkhvyqTEEaO'
+                        },
+                        {
+                            urls: 'turn:global.relay.metered.ca:443',
+                            username: 'e8dd65b92f62d3e365b2680c',
+                            credential: 'uWdWNmkhvyqTEEaO'
+                        },
+                        {
+                            urls: 'turns:global.relay.metered.ca:443?transport=tcp',
+                            username: 'e8dd65b92f62d3e365b2680c',
+                            credential: 'uWdWNmkhvyqTEEaO'
+                        }
+                    ],
+                    iceCandidatePoolSize: 10
+                }
+            });
+
+            peer.on('open', () => {
+                connectVoiceToAllRoomPeers();
+            });
+
             peer.on('call', call => {
-                call.answer(localAudioStream || undefined);
+                const streamToSend = localAudioStream || getSilentDummyStream();
+                call.answer(streamToSend || undefined);
                 handleIncomingVoiceStream(call);
+            });
+
+            peer.on('disconnected', () => {
+                if (isOnlineMode && peer && !peer.destroyed) {
+                    try { peer.reconnect(); } catch (e) {}
+                }
+            });
+
+            // প্রতি ৪ সেকেন্ড পরপর রুমের সবার সাথে ভয়েস কানেকশন সচল রাখবে (Wi-Fi <-> MB বদলালেও অটো কানেক্ট হবে)
+            voiceAutoSyncTimer = setInterval(() => {
+                if (isOnlineMode && currentRoomCode) {
+                    connectVoiceToAllRoomPeers();
+                }
+            }, 4000);
+        }
+
+        function connectVoiceToAllRoomPeers() {
+            if (!isOnlineMode || !currentRoomCode || !peer || !peer.open) return;
+            const streamToSend = localAudioStream || getSilentDummyStream();
+            if (!streamToSend) return;
+
+            players.forEach(p => {
+                if (!p.isBot && p.uid && p.uid !== userProfile.uid) {
+                    const targetPeerId = `${currentRoomCode}_${p.uid}`;
+                    const existing = activeCalls[targetPeerId];
+                    if (!existing || !existing.open) {
+                        // ছোট UID বড় UID-কে কল করবে যাতে ডাবল কল সংঘর্ষ না হয়
+                        if (String(userProfile.uid) < String(p.uid) || micEnabled) {
+                            const call = peer.call(targetPeerId, streamToSend);
+                            if (call) handleIncomingVoiceStream(call);
+                        }
+                    }
+                }
             });
         }
 
@@ -1307,10 +1395,18 @@
                     audioEl = document.createElement('audio');
                     audioEl.id = `audio_${call.peer}`;
                     audioEl.autoplay = true;
+                    audioEl.setAttribute('playsinline', 'true');
                     document.getElementById('remote-audios').appendChild(audioEl);
                 }
                 audioEl.srcObject = remoteStream;
                 audioEl.muted = isAppMinimized || !speakerEnabled;
+                audioEl.play().catch(() => {});
+            });
+            call.on('close', () => {
+                delete activeCalls[call.peer];
+            });
+            call.on('error', () => {
+                delete activeCalls[call.peer];
             });
         }
 
@@ -1323,17 +1419,28 @@
             if (!micEnabled) {
                 try {
                     if (!localAudioStream) {
-                        localAudioStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        localAudioStream = await navigator.mediaDevices.getUserMedia({
+                            audio: {
+                                echoCancellation: true,
+                                noiseSuppression: true,
+                                autoGainControl: true
+                            }
+                        });
                     }
-                    localAudioStream.getAudioTracks().forEach(t => t.enabled = true);
+                    const newTrack = localAudioStream.getAudioTracks()[0];
+                    if (newTrack) newTrack.enabled = true;
                     micEnabled = true;
-                    players.forEach(p => {
-                        if (!p.isBot && p.uid && p.uid !== userProfile.uid && peer) {
-                            const targetPeerId = `${currentRoomCode}_${p.uid}`;
-                            const call = peer.call(targetPeerId, localAudioStream);
-                            if (call) handleIncomingVoiceStream(call);
+
+                    // চলমান সব ভয়েস কলে আসল মাইক্রোফোন অডিও বসিয়ে দেওয়া হচ্ছে
+                    Object.values(activeCalls).forEach(call => {
+                        if (call && call.peerConnection && newTrack) {
+                            const sender = call.peerConnection.getSenders().find(s => s.track && s.track.kind === 'audio');
+                            if (sender) {
+                                sender.replaceTrack(newTrack).catch(() => {});
+                            }
                         }
                     });
+                    connectVoiceToAllRoomPeers();
                 } catch (err) {
                     showCustomAlert(t('micPermErr'));
                     return;
@@ -1347,7 +1454,10 @@
 
         function toggleSpeaker() {
             speakerEnabled = !speakerEnabled;
-            document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = isAppMinimized || !speakerEnabled);
+            document.querySelectorAll('#remote-audios audio').forEach(a => {
+                a.muted = isAppMinimized || !speakerEnabled;
+                if (!a.muted) a.play().catch(() => {});
+            });
             updateVoiceUI();
             if (speakerEnabled) playClickSound();
         }
@@ -1372,6 +1482,7 @@
 
         function cleanupVoice() {
             micEnabled = false;
+            if (voiceAutoSyncTimer) { clearInterval(voiceAutoSyncTimer); voiceAutoSyncTimer = null; }
             if (localAudioStream) { localAudioStream.getTracks().forEach(t => t.stop()); localAudioStream = null; }
             if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
             document.getElementById('remote-audios').innerHTML = '';
