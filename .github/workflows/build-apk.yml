@@ -151,6 +151,7 @@ jobs:
                           fileUploadCallback = null;
                       }
                   );
+                  this.bridge.getWebView().setBackgroundColor(android.graphics.Color.parseColor("#041407"));
 
                   this.bridge.getWebView().setWebChromeClient(new BridgeWebChromeClient(this.bridge) {
                       @Override
