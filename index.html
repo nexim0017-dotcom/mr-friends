@@ -1288,7 +1288,7 @@
             restartBgmLoop();
         }
 
-                /* ================= লাইভ ভয়েস চ্যাট (Firebase Real-Time Voice Engine — Wi-Fi + MB 100% গ্যারান্টি) ================= */
+                /* ================= লাইভ ভয়েস চ্যাট (গেম রুম থেকে সম্পূর্ণ আলাদা চ্যানেল — খেলা থামবে না + ক্লিয়ার ভয়েস) ================= */
         let mediaRecorder = null;
         let voiceRoomRef = null;
         let lastPlayedVoiceKeys = {};
@@ -1299,15 +1299,15 @@
             cleanupVoice();
             if (!roomCode) return;
 
-            voiceRoomRef = db.ref(`rooms/${roomCode}/voiceChunks`);
+            // গেমের rooms/ থেকে সম্পূর্ণ আলাদা voiceRooms/ পাথ ব্যবহার করা হচ্ছে যাতে কার্ড ডিলিং বা খেলা কখনো না থামে
+            voiceRoomRef = db.ref(`voiceRooms/${roomCode}`);
             voiceRoomRef.on('child_added', snap => {
                 const val = snap.val();
                 if (!val || !val.audio || !val.senderUid) return;
-                if (val.senderUid === userProfile.uid) return; // নিজের ভয়েস নিজে শুনবে না
+                if (val.senderUid === userProfile.uid) return;
                 if (lastPlayedVoiceKeys[snap.key]) return;
                 lastPlayedVoiceKeys[snap.key] = true;
 
-                // পুরনো মেমোরি পরিষ্কার রাখা
                 const keys = Object.keys(lastPlayedVoiceKeys);
                 if (keys.length > 60) delete lastPlayedVoiceKeys[keys[0]];
 
@@ -1356,11 +1356,11 @@
                 try {
                     let options = {};
                     if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-                        options = { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 16000 };
+                        options = { mimeType: 'audio/webm;codecs=opus', audioBitsPerSecond: 32000 };
                     } else if (MediaRecorder.isTypeSupported('audio/webm')) {
-                        options = { mimeType: 'audio/webm', audioBitsPerSecond: 16000 };
+                        options = { mimeType: 'audio/webm', audioBitsPerSecond: 32000 };
                     } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
-                        options = { mimeType: 'audio/mp4', audioBitsPerSecond: 16000 };
+                        options = { mimeType: 'audio/mp4', audioBitsPerSecond: 32000 };
                     }
 
                     const recorder = new MediaRecorder(localAudioStream, options);
@@ -1374,17 +1374,16 @@
                     recorder.onstop = () => {
                         if (chunks.length > 0 && micEnabled && isOnlineMode && currentRoomCode && !isAppMinimized) {
                             const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
-                            if (blob.size > 150 && blob.size < 45000) {
+                            if (blob.size > 150 && blob.size < 85000) {
                                 const reader = new FileReader();
                                 reader.onloadend = () => {
                                     if (!currentRoomCode || !micEnabled) return;
-                                    const chunkRef = db.ref(`rooms/${currentRoomCode}/voiceChunks`).push();
+                                    const chunkRef = db.ref(`voiceRooms/${currentRoomCode}`).push();
                                     chunkRef.set({
                                         senderUid: userProfile.uid,
                                         audio: reader.result,
                                         ts: Date.now()
                                     });
-                                    // ২.৫ সেকেন্ড পর অটো ডিলিট হবে যাতে ডাটাবেজ কখনো না ভরে
                                     setTimeout(() => { try { chunkRef.remove(); } catch (e) {} }, 2500);
                                 };
                                 reader.readAsDataURL(blob);
@@ -1400,7 +1399,7 @@
                         if (recorder.state === 'recording') {
                             try { recorder.stop(); } catch (e) {}
                         }
-                    }, 480); // প্রতি ০.৪৮ সেকেন্ডে রিয়েল-টাইম ভয়েস প্যাকেট যাবে
+                    }, 650);
                 } catch (err) {
                     micEnabled = false;
                     updateVoiceUI();
@@ -1482,9 +1481,7 @@
             }
             mediaRecorder = null;
             if (localAudioStream) { localAudioStream.getTracks().forEach(t => t.stop()); localAudioStream = null; }
-            if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
             document.getElementById('remote-audios').innerHTML = '';
-            activeCalls = {};
             updateVoiceUI();
         }
 
