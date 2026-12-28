@@ -45,11 +45,12 @@
 
         /* স্ক্রিন ২: মেইন মেনু হাব */
         .hub-container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; padding-bottom: 14px; }
-        .user-profile-pill { position: absolute; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; background: rgba(12, 24, 15, 0.92); border: 2px solid #ffd700; border-radius: 30px; padding: 4px 14px 4px 5px; cursor: pointer; z-index: 25; }
-        .user-profile-pill .mini-pic { width: 34px; height: 34px; border-radius: 50%; background: #2e7d32; border: 1.5px solid #ffd700; display: flex; justify-content: center; align-items: center; overflow: hidden; font-size: 18px; }
+        .user-profile-pill { position: absolute; top: 12px; left: 16px; display: flex; align-items: center; gap: 8px; background: rgba(12, 24, 15, 0.92); border: 2px solid #ffd700; border-radius: 30px; padding: 4px 14px 4px 5px; cursor: pointer; z-index: 25; box-shadow: 0 3px 12px rgba(0,0,0,0.6); }
+        .user-profile-pill .mini-pic { width: 36px; height: 36px; border-radius: 50%; background: #2e7d32; border: 1.5px solid #ffd700; display: flex; justify-content: center; align-items: center; overflow: hidden; font-size: 18px; }
         .user-profile-pill .mini-pic img { width: 100%; height: 100%; object-fit: cover; }
         .user-profile-pill .u-info small { display: block; font-size: 9px; color: #a5d6a7; }
         .user-profile-pill .u-info strong { font-size: 13px; color: #ffd700; }
+        .hub-lvl-badge { background: linear-gradient(180deg, #00e676, #00a152); color: #00220a; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 10px; border: 1px solid #fff; margin-left: 2px; }
 
         .hub-audio-pill { position: absolute; top: 12px; right: 16px; display: flex; align-items: center; gap: 7px; background: rgba(12, 24, 15, 0.92); border: 2px solid #ffd700; border-radius: 30px; padding: 5px 13px 5px 7px; cursor: pointer; z-index: 25; box-shadow: 0 3px 12px rgba(0,0,0,0.6); }
         .hub-audio-pill .a-icon { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; display: flex; justify-content: center; align-items: center; font-size: 15px; font-weight: 900; }
@@ -74,6 +75,26 @@
         .room-code-text { font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #00e676; }
         .copy-mini-btn { background: #ffd700; color: #000; border: none; border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
 
+        /* প্রোফাইল স্ট্যাটাস ও লেভেল পপআপ কার্ড */
+        .prof-top-card { display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.52); border: 1.5px solid #ffd700; border-radius: 14px; padding: 8px 12px; margin-bottom: 8px; text-align: left; }
+        .prof-big-pic { width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid #ffd700; background: #1b5e20; display: flex; justify-content: center; align-items: center; font-size: 26px; overflow: hidden; flex-shrink: 0; }
+        .prof-big-pic img { width: 100%; height: 100%; object-fit: cover; }
+        .prof-meta { flex: 1; }
+        .prof-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+        .prof-name-row strong { font-size: 15px; color: #ffd700; }
+        .prof-lvl-pill { background: linear-gradient(180deg, #00e676, #00a152); color: #00220a; font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 12px; border: 1px solid #fff; }
+        .xp-bar-bg { width: 100%; height: 8px; background: #050f07; border: 1px solid #c59b27; border-radius: 8px; overflow: hidden; margin-top: 5px; }
+        .xp-bar-fill { height: 100%; background: linear-gradient(90deg, #ffe600, #00e676); width: 0%; transition: width 0.3s ease; }
+        .xp-sub-text { display: flex; justify-content: space-between; font-size: 9.5px; color: #a5d6a7; margin-top: 2px; }
+
+        .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+        .stat-box-card { background: rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 215, 0, 0.45); border-radius: 12px; padding: 7px 6px; }
+        .stat-box-card h4 { font-size: 10.5px; color: #ffd700; margin-bottom: 5px; border-bottom: 1px solid rgba(255, 215, 0, 0.25); padding-bottom: 3px; }
+        .stat-line { display: flex; justify-content: space-between; font-size: 10.5px; padding: 1.5px 4px; color: #eee; }
+        .stat-line span:last-child { font-weight: 900; }
+        .stat-win { color: #00e676 !important; }
+        .stat-loss { color: #ff5252 !important; }
+
         .lobby-controls-row { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
         .bot-ctrl-btn { background: #1565c0; color: #fff; border: 1.5px solid #90caf9; border-radius: 10px; padding: 4px 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
         .bot-ctrl-btn.remove { background: #c62828; border-color: #ffcdd2; }
@@ -96,6 +117,7 @@
         .action-pair-row { display: flex; gap: 12px; justify-content: space-between; margin-top: 8px; }
         .btn-red-left { flex: 1; background: linear-gradient(180deg, #e53935 0%, #9a0007 100%); color: #fff; border: 2px solid #ffcdd2; border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
         .btn-green-right { flex: 1; background: linear-gradient(180deg, #00e676 0%, #00a152 100%); color: #00220a; border: 2px solid #b9f6ca; border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
+        .btn-gold-mid { flex: 1; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; border: 2px solid #fff59d; border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
 
         /* ================= স্ক্রিন ৩: মেইন গেম টেবিল ================= */
         #game-screen { display: none; width: 100%; height: 100%; position: relative; }
@@ -128,12 +150,13 @@
         #center-deck-pile { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 34px; height: 48px; background: linear-gradient(145deg, #1f1f1f 0%, #080808 100%); border: 2px solid #ffd700; border-radius: 6px; box-shadow: 2px 2px 0 #111, 4px 4px 0 #b8860b, 6px 6px 0 #111, 8px 8px 0 #8b6508; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 25; }
         #winner-banner { display: none; position: absolute; top: 49%; left: 50%; transform: translate(-50%, -50%); font-size: 11.5px; font-weight: 900; color: #ffd700; background: rgba(15, 55, 20, 0.96); padding: 6px 14px; border-radius: 22px; border: 2px solid #ffd700; white-space: nowrap; z-index: 30; pointer-events: none; text-align: center; }
 
-        /* প্লেয়ার সিট ও প্রোফাইল ছবি ব্যাজ */
+        /* প্লেয়ার সিট, প্রোফাইল ছবি ও লেভেল ব্যাজ */
         .seat { position: absolute; display: flex; flex-direction: column; align-items: center; z-index: 20; }
-        .seat-header { display: flex; align-items: center; gap: 4px; margin-bottom: 2px; background: rgba(0, 0, 0, 0.8); padding: 1.5px 6px 1.5px 2px; border-radius: 18px; border: 1px solid rgba(255, 215, 0, 0.6); white-space: nowrap; }
+        .seat-header { display: flex; align-items: center; gap: 3px; margin-bottom: 2px; background: rgba(0, 0, 0, 0.82); padding: 1.5px 6px 1.5px 2px; border-radius: 18px; border: 1px solid rgba(255, 215, 0, 0.6); white-space: nowrap; }
         .seat-badge { width: 21px; height: 21px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 11px; display: flex; justify-content: center; align-items: center; border: 1.5px solid #ffd700; flex-shrink: 0; overflow: hidden; }
         .seat-badge img { width: 100%; height: 100%; object-fit: cover; }
-        .seat-player-name { font-size: 9.5px; font-weight: bold; color: #fff; max-width: 58px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .seat-player-name { font-size: 9.5px; font-weight: bold; color: #fff; max-width: 55px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .seat-lvl-tag { background: #00c853; color: #00220a; font-size: 8px; font-weight: 900; padding: 0.5px 4px; border-radius: 6px; }
         .seat-pts-badge { background: rgba(255, 215, 0, 0.18); border: 1px solid #ffd700; color: #ffd700; font-size: 8.5px; font-weight: 900; padding: 0.5px 5px; border-radius: 8px; }
         .seat.active-turn .seat-header { border-color: #00e676; box-shadow: 0 0 12px #00e676; background: rgba(0, 50, 20, 0.92); }
         .rank-tag { padding: 1px 5px; border-radius: 9px; font-size: 8.5px; font-weight: 900; color: #000; background: linear-gradient(180deg, #ffe600 0%, #ffb300 100%); border: 1px solid #fff; }
@@ -205,12 +228,13 @@
     <!-- স্ক্রিন ২: মেইন মেনু হাব -->
     <div id="hub-screen" class="screen-overlay smooth-view">
         <div class="hub-container">
-            <div class="user-profile-pill" onclick="editAccount()">
+            <div class="user-profile-pill" onclick="openProfileStatsModal()">
                 <div class="mini-pic" id="hub-user-pic">😎</div>
                 <div class="u-info">
                     <small id="hub-user-id">ID: #1024</small>
                     <strong id="hub-user-name">Player</strong>
                 </div>
+                <span class="hub-lvl-badge" id="hub-user-lvl">Lv.1</span>
             </div>
 
             <div class="hub-audio-pill" onclick="openAudioSettingsModal()">
@@ -233,6 +257,55 @@
 
             <div class="footer-credits" id="txt-footer-credits">
                 © 2026 <strong>Prime Games</strong> • সর্বস্বত্ব সংরক্ষিত | ডেভেলপমেন্ট ও প্রধান প্রোগ্রামার: <strong>MD Imran</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- প্রোফাইল স্ট্যাটাস ও লেভেল মডাল -->
+    <div id="profile-stats-modal" class="modal-box smooth-view" style="z-index: 2100;">
+        <div class="modal-content" style="width: 470px;">
+            <div class="prof-top-card">
+                <div class="prof-big-pic" id="prof-modal-pic">😎</div>
+                <div class="prof-meta">
+                    <div class="prof-name-row">
+                        <strong id="prof-modal-name">Player</strong>
+                        <span class="prof-lvl-pill" id="prof-modal-lvl">Level 1</span>
+                    </div>
+                    <div style="font-size: 10.5px; color: #a5d6a7; margin-top: 2px;" id="prof-modal-id">ID: MR1024</div>
+                    <div class="xp-bar-bg">
+                        <div class="xp-bar-fill" id="prof-xp-fill"></div>
+                    </div>
+                    <div class="xp-sub-text">
+                        <span id="prof-total-xp-text">মোট পয়েন্ট: 0</span>
+                        <span id="prof-next-lvl-text">পরবর্তী লেভেল: 0 / 100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid-3">
+                <div class="stat-box-card">
+                    <h4 id="txt-stat-total-h">📊 মোট ম্যাচ</h4>
+                    <div class="stat-line"><span id="txt-st-p1">খেলা:</span> <span id="st-tot-played">0</span></div>
+                    <div class="stat-line"><span id="txt-st-w1">জয়:</span> <span class="stat-win" id="st-tot-won">0</span></div>
+                    <div class="stat-line"><span id="txt-st-l1">পরাজয়:</span> <span class="stat-loss" id="st-tot-lost">0</span></div>
+                </div>
+                <div class="stat-box-card">
+                    <h4 id="txt-stat-bot-h">🤖 বট ম্যাচ</h4>
+                    <div class="stat-line"><span id="txt-st-p2">খেলা:</span> <span id="st-bot-played">0</span></div>
+                    <div class="stat-line"><span id="txt-st-w2">জয়:</span> <span class="stat-win" id="st-bot-won">0</span></div>
+                    <div class="stat-line"><span id="txt-st-l2">পরাজয়:</span> <span class="stat-loss" id="st-bot-lost">0</span></div>
+                </div>
+                <div class="stat-box-card">
+                    <h4 id="txt-stat-room-h">🌐 রুম ম্যাচ</h4>
+                    <div class="stat-line"><span id="txt-st-p3">খেলা:</span> <span id="st-room-played">0</span></div>
+                    <div class="stat-line"><span id="txt-st-w3">জয়:</span> <span class="stat-win" id="st-room-won">0</span></div>
+                    <div class="stat-line"><span id="txt-st-l3">পরাজয়:</span> <span class="stat-loss" id="st-room-lost">0</span></div>
+                </div>
+            </div>
+
+            <div class="action-pair-row">
+                <button class="btn-red-left" id="txt-prof-close-btn" onclick="closeProfileStatsModal()">✖ বন্ধ করুন</button>
+                <button class="btn-gold-mid" id="txt-prof-edit-btn" onclick="editAccountFromStats()">✏️ প্রোফাইল এডিট</button>
             </div>
         </div>
     </div>
@@ -405,6 +478,19 @@
                 createRoom: 'রুম তৈরি করুন',
                 joinRoom: 'রুমে যোগ দিন',
                 footerCredits: '© 2026 <strong>Prime Games</strong> • সর্বস্বত্ব সংরক্ষিত | ডেভেলপমেন্ট ও প্রধান প্রোগ্রামার: <strong>MD Imran</strong>',
+                statTotalH: '📊 মোট ম্যাচ',
+                statBotH: '🤖 বট ম্যাচ',
+                statRoomH: '🌐 রুম ম্যাচ',
+                stPlayed: 'খেলা:',
+                stWon: 'জয়:',
+                stLost: 'পরাজয়:',
+                profCloseBtn: '✖ বন্ধ করুন',
+                profEditBtn: '✏️ প্রোফাইল এডিট',
+                totalXpText: (xp) => `মোট পয়েন্ট: ${xp}`,
+                nextLvlText: (cur) => `পরবর্তী লেভেল: ${cur} / 100`,
+                levelLabel: (lv) => `লেভেল ${lv}`,
+                levelUpTitle: '🎉 লেভেল আপ!',
+                levelUpMsg: (lv) => `অভিনন্দন! আপনি ১০০ পয়েন্ট অর্জন করে এখন লেভেল ${lv}-এ উন্নীত হয়েছেন!`,
                 audioModalTitle: '🎵 মিউজিক ও সাউন্ড সেটিংস',
                 musicOffOpt: '🔇 মিউজিক বন্ধ রাখুন',
                 bgmVolLabel: '🎶 ব্যাকগ্রাউন্ড মিউজিক ভলিউম',
@@ -484,6 +570,19 @@
                 createRoom: 'Create Room',
                 joinRoom: 'Join Room',
                 footerCredits: '© 2026 <strong>Prime Games</strong> • All Rights Reserved | Developed &amp; Lead Programmed by <strong>MD Imran</strong>',
+                statTotalH: '📊 Total Matches',
+                statBotH: '🤖 Bot Matches',
+                statRoomH: '🌐 Room Matches',
+                stPlayed: 'Played:',
+                stWon: 'Won:',
+                stLost: 'Lost:',
+                profCloseBtn: '✖ Close',
+                profEditBtn: '✏️ Edit Profile',
+                totalXpText: (xp) => `Total Points: ${xp}`,
+                nextLvlText: (cur) => `Next Level: ${cur} / 100`,
+                levelLabel: (lv) => `Level ${lv}`,
+                levelUpTitle: '🎉 Level Up!',
+                levelUpMsg: (lv) => `Congratulations! You earned 100 points and reached Level ${lv}!`,
                 audioModalTitle: '🎵 Music & Sound Settings',
                 musicOffOpt: '🔇 Music Off',
                 bgmVolLabel: '🎶 Background Music Volume',
@@ -563,6 +662,22 @@
             document.getElementById('txt-create-room').innerText = t('createRoom');
             document.getElementById('txt-join-room').innerText = t('joinRoom');
             document.getElementById('txt-footer-credits').innerHTML = t('footerCredits');
+
+            document.getElementById('txt-stat-total-h').innerText = t('statTotalH');
+            document.getElementById('txt-stat-bot-h').innerText = t('statBotH');
+            document.getElementById('txt-stat-room-h').innerText = t('statRoomH');
+            document.getElementById('txt-st-p1').innerText = t('stPlayed');
+            document.getElementById('txt-st-w1').innerText = t('stWon');
+            document.getElementById('txt-st-l1').innerText = t('stLost');
+            document.getElementById('txt-st-p2').innerText = t('stPlayed');
+            document.getElementById('txt-st-w2').innerText = t('stWon');
+            document.getElementById('txt-st-l2').innerText = t('stLost');
+            document.getElementById('txt-st-p3').innerText = t('stPlayed');
+            document.getElementById('txt-st-w3').innerText = t('stWon');
+            document.getElementById('txt-st-l3').innerText = t('stLost');
+            document.getElementById('txt-prof-close-btn').innerText = t('profCloseBtn');
+            document.getElementById('txt-prof-edit-btn').innerText = t('profEditBtn');
+
             document.getElementById('txt-audio-modal-title').innerText = t('audioModalTitle');
             document.getElementById('txt-music-off-opt').innerText = t('musicOffOpt');
             document.getElementById('txt-bgm-vol-label').innerText = t('bgmVolLabel');
@@ -591,6 +706,115 @@
             document.getElementById('txt-off-rounds-prefix').innerText = t('offRoundsPrefix');
             updateAudioSettingsUI();
             updateVoiceUI();
+        }
+
+        /* ================= পরিসংখ্যান (Stats) ও প্রতি ১০০ পয়েন্টে আনলিমিটেড লেভেল আপ সিস্টেম ================= */
+        let playerStats = {
+            xp: 0,
+            botPlayed: 0, botWon: 0, botLost: 0,
+            roomPlayed: 0, roomWon: 0, roomLost: 0
+        };
+        let matchResultRecordedKey = '';
+
+        function loadPlayerStats() {
+            const saved = localStorage.getItem('mr_friends_stats');
+            if (saved) {
+                try {
+                    const p = JSON.parse(saved);
+                    playerStats = {
+                        xp: p.xp || 0,
+                        botPlayed: p.botPlayed || 0,
+                        botWon: p.botWon || 0,
+                        botLost: p.botLost || 0,
+                        roomPlayed: p.roomPlayed || 0,
+                        roomWon: p.roomWon || 0,
+                        roomLost: p.roomLost || 0
+                    };
+                } catch (e) {}
+            }
+        }
+
+        function savePlayerStats() {
+            localStorage.setItem('mr_friends_stats', JSON.stringify(playerStats));
+        }
+
+        // প্রতি ১০০ পয়েন্টে ১ করে আনলিমিটেড লেভেল বাড়বে (0-99 = Lv.1, 100-199 = Lv.2, 200-299 = Lv.3 ...)
+        function getLevelFromXp(xp) {
+            return Math.floor((xp || 0) / 100) + 1;
+        }
+
+        function recordCompletedMatchStats(mode, earnedPoints, isWinner, uniqueMatchKey) {
+            if (uniqueMatchKey && matchResultRecordedKey === uniqueMatchKey) return;
+            if (uniqueMatchKey) matchResultRecordedKey = uniqueMatchKey;
+
+            const oldLevel = getLevelFromXp(playerStats.xp);
+            playerStats.xp += Math.max(0, earnedPoints || 0);
+            const newLevel = getLevelFromXp(playerStats.xp);
+
+            if (mode === 'bot') {
+                playerStats.botPlayed++;
+                if (isWinner) playerStats.botWon++; else playerStats.botLost++;
+            } else if (mode === 'room') {
+                playerStats.roomPlayed++;
+                if (isWinner) playerStats.roomWon++; else playerStats.roomLost++;
+            }
+
+            savePlayerStats();
+            const lvlPill = document.getElementById('hub-user-lvl');
+            if (lvlPill) lvlPill.innerText = `Lv.${newLevel}`;
+
+            if (newLevel > oldLevel) {
+                playRankSound();
+                showCustomAlert(t('levelUpMsg')(newLevel), t('levelUpTitle'));
+            }
+        }
+
+        function openProfileStatsModal() {
+            playClickSound();
+            const lv = getLevelFromXp(playerStats.xp);
+            const progressXp = playerStats.xp % 100;
+
+            const picEl = document.getElementById('prof-modal-pic');
+            if (userProfile && userProfile.photo) {
+                picEl.innerHTML = `<img src="${userProfile.photo}">`;
+            } else {
+                picEl.innerText = '😎';
+            }
+
+            document.getElementById('prof-modal-name').innerText = userProfile ? userProfile.name : 'Player';
+            document.getElementById('prof-modal-id').innerText = `ID: ${userProfile ? userProfile.uid : 'MR1024'}`;
+            document.getElementById('prof-modal-lvl').innerText = t('levelLabel')(lv);
+            document.getElementById('prof-xp-fill').style.width = `${progressXp}%`;
+            document.getElementById('prof-total-xp-text').innerText = t('totalXpText')(playerStats.xp);
+            document.getElementById('prof-next-lvl-text').innerText = t('nextLvlText')(progressXp);
+
+            const totPlayed = playerStats.botPlayed + playerStats.roomPlayed;
+            const totWon = playerStats.botWon + playerStats.roomWon;
+            const totLost = playerStats.botLost + playerStats.roomLost;
+
+            document.getElementById('st-tot-played').innerText = totPlayed;
+            document.getElementById('st-tot-won').innerText = totWon;
+            document.getElementById('st-tot-lost').innerText = totLost;
+
+            document.getElementById('st-bot-played').innerText = playerStats.botPlayed;
+            document.getElementById('st-bot-won').innerText = playerStats.botWon;
+            document.getElementById('st-bot-lost').innerText = playerStats.botLost;
+
+            document.getElementById('st-room-played').innerText = playerStats.roomPlayed;
+            document.getElementById('st-room-won').innerText = playerStats.roomWon;
+            document.getElementById('st-room-lost').innerText = playerStats.roomLost;
+
+            document.getElementById('profile-stats-modal').style.display = 'flex';
+        }
+
+        function closeProfileStatsModal() {
+            playClickSound();
+            document.getElementById('profile-stats-modal').style.display = 'none';
+        }
+
+        function editAccountFromStats() {
+            closeProfileStatsModal();
+            editAccount();
         }
 
         /* ================= অ্যাপ মিনিমাইজ করলে সব সাউন্ড বন্ধ (ম্যাচ চলতে থাকবে) ================= */
@@ -635,7 +859,7 @@
         });
 
         /* ================= Relaxing Music (শুধুমাত্র Main Lobby / Homepage-এ বাজবে) ================= */
-        let selectedMusicTrack = 1; // 1 = Relaxing Music, 0 = Off
+        let selectedMusicTrack = 1;
         let bgmVolume = 0.50;
         let sfxVolume = 0.80;
         let bgmInterval = null, bgmStep = 0;
@@ -726,10 +950,9 @@
             }
         }
 
-        // আপনার ভিডিওর মতো নরম অনুভূত পিয়ানো (Felt Piano + Warm Ambient Pad)
         function playSoftFeltPiano(freq, duration, isPad = false) {
             if (isAppMinimized || document.hidden) return;
-            if (!isHomeHubActive()) return; // শুধু হোমপেজেই বাজবে
+            if (!isHomeHubActive()) return;
             if (selectedMusicTrack === 0 || bgmVolume <= 0.01) return;
 
             try {
@@ -748,7 +971,6 @@
                 subOsc.type = 'sine';
                 subOsc.frequency.setValueAtTime(freq * 0.5, now);
 
-                // লো-পাস ফিল্টার তীক্ষ্ণতা কমিয়ে নরম পিয়ানোর অনুভূতি দেয়
                 filter.type = 'lowpass';
                 filter.frequency.setValueAtTime(isPad ? 420 : 680, now);
 
@@ -768,10 +990,11 @@
 
                 osc.start(now);
                 subOsc.start(now);
-                osc.stop(now + duration + 0.08);
-                subOsc.stop(now + duration + 0.08);
+                osc1StopSafe(osc, now + duration + 0.08);
+                osc1StopSafe(subOsc, now + duration + 0.08);
             } catch (e) {}
         }
+        function osc1StopSafe(o, t) { try { o.stop(t); } catch (e) {} }
 
         function stopBgmLoop() {
             if (bgmInterval) { clearInterval(bgmInterval); bgmInterval = null; }
@@ -781,24 +1004,23 @@
             stopBgmLoop();
             if (selectedMusicTrack === 0 || !isHomeHubActive()) return;
 
-            // আপনার পাঠানো ভিডিওর "Quiet Start" শান্ত পিয়ানো মেলোডি ও কর্ড
             const quietStartSequence = [
-                { pad: 130.81, note: 329.63, dur: 2.8 }, // C3 pad + E4
-                { pad: null,   note: 392.00, dur: 2.4 }, // G4
-                { pad: null,   note: 493.88, dur: 2.6 }, // B4
-                { pad: null,   note: 392.00, dur: 2.4 }, // G4
-                { pad: 174.61, note: 440.00, dur: 2.8 }, // F3 pad + A4
-                { pad: null,   note: 392.00, dur: 2.4 }, // G4
-                { pad: null,   note: 329.63, dur: 2.6 }, // E4
-                { pad: null,   note: 293.66, dur: 2.4 }, // D4
-                { pad: 220.00, note: 329.63, dur: 2.8 }, // A3 pad + E4
-                { pad: null,   note: 392.00, dur: 2.4 }, // G4
-                { pad: null,   note: 523.25, dur: 2.8 }, // C5
-                { pad: null,   note: 493.88, dur: 2.4 }, // B4
-                { pad: 196.00, note: 392.00, dur: 2.8 }, // G3 pad + G4
-                { pad: null,   note: 329.63, dur: 2.4 }, // E4
-                { pad: null,   note: 293.66, dur: 2.6 }, // D4
-                { pad: null,   note: 261.63, dur: 3.0 }  // C4
+                { pad: 130.81, note: 329.63, dur: 2.8 },
+                { pad: null,   note: 392.00, dur: 2.4 },
+                { pad: null,   note: 493.88, dur: 2.6 },
+                { pad: null,   note: 392.00, dur: 2.4 },
+                { pad: 174.61, note: 440.00, dur: 2.8 },
+                { pad: null,   note: 392.00, dur: 2.4 },
+                { pad: null,   note: 329.63, dur: 2.6 },
+                { pad: null,   note: 293.66, dur: 2.4 },
+                { pad: 220.00, note: 329.63, dur: 2.8 },
+                { pad: null,   note: 392.00, dur: 2.4 },
+                { pad: null,   note: 523.25, dur: 2.8 },
+                { pad: null,   note: 493.88, dur: 2.4 },
+                { pad: 196.00, note: 392.00, dur: 2.8 },
+                { pad: null,   note: 329.63, dur: 2.4 },
+                { pad: null,   note: 293.66, dur: 2.6 },
+                { pad: null,   note: 261.63, dur: 3.0 }
             ];
 
             bgmStep = 0;
@@ -995,6 +1217,7 @@
         function checkSavedAccount() {
             initCustomDropdowns();
             loadAudioPrefs();
+            loadPlayerStats();
             const saved = localStorage.getItem('mr_friends_profile');
             if (saved) {
                 userProfile = JSON.parse(saved);
@@ -1003,7 +1226,7 @@
                 applyLanguageUI();
                 showHubScreen();
             } else {
-                stopBgmLoop(); // অ্যাকাউন্ট খোলার আগে মিউজিক বাজবে না
+                stopBgmLoop();
                 applyLanguageUI();
                 document.getElementById('account-screen').style.display = 'flex';
             }
@@ -1035,7 +1258,7 @@
             currentLang = selectedLang;
             localStorage.setItem('mr_friends_profile', JSON.stringify(userProfile));
             applyLanguageUI();
-            showHubScreen(); // অ্যাকাউন্ট খোলার পর হোমপেজে গেলে মিউজিক বাজা শুরু হবে
+            showHubScreen();
         }
 
         function editAccount() {
@@ -1059,9 +1282,10 @@
             document.getElementById('hub-screen').style.display = 'flex';
             document.getElementById('hub-user-name').innerText = userProfile.name;
             document.getElementById('hub-user-id').innerText = `ID: ${userProfile.uid}`;
+            document.getElementById('hub-user-lvl').innerText = `Lv.${getLevelFromXp(playerStats.xp)}`;
             if (userProfile.photo) document.getElementById('hub-user-pic').innerHTML = `<img src="${userProfile.photo}">`;
             applyLanguageUI();
-            restartBgmLoop(); // শুধু মেইন হোমপেজে মিউজিক বাজবে
+            restartBgmLoop();
         }
 
         /* ================= লাইভ ভয়েস চ্যাট ================= */
@@ -1158,10 +1382,11 @@
         /* ================= অনলাইন রুম তৈরি, জয়েন ও BOT যোগ করা ================= */
         function createOnlineRoom() {
             playClickSound(); enterLandscape();
-            stopBgmLoop(); // রুম তৈরি করলে BGM বন্ধ হয়ে যাবে
+            stopBgmLoop();
             isOnlineMode = true; isRoomHost = true; lastAnimatedOnlineRound = ''; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
             currentRoomCode = 'MR' + Math.floor(100 + Math.random() * 900);
 
+            const myLvl = getLevelFromXp(playerStats.xp);
             const roomRef = db.ref(`rooms/${currentRoomCode}`);
             roomRef.set({
                 code: currentRoomCode,
@@ -1174,7 +1399,7 @@
                 nextRank: 1,
                 lastMove: '',
                 cancelledBy: '',
-                players: [{ uid: userProfile.uid, name: userProfile.name, photo: userProfile.photo || '', isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 }]
+                players: [{ uid: userProfile.uid, name: userProfile.name, photo: userProfile.photo || '', level: myLvl, isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 }]
             }).then(() => {
                 setupDisconnectHook();
                 initVoicePeer(currentRoomCode);
@@ -1195,12 +1420,13 @@
             const botLabel = t('botPrefix');
             const botName = BOT_NAMES.find(n => !usedNames.some(u => u.startsWith(n))) || `${botLabel} ${players.length + 1}`;
             const updated = players.map(p => ({
-                uid: p.uid, name: p.name, photo: p.photo || '', isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+                uid: p.uid, name: p.name, photo: p.photo || '', level: p.level || 1, isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
             }));
             updated.push({
                 uid: 'BOT_' + Math.floor(1000 + Math.random() * 9000),
                 name: `${botName} (${botLabel})`,
                 photo: '',
+                level: 1,
                 isBot: true,
                 cards: [],
                 rank: 0,
@@ -1220,7 +1446,7 @@
             }
             const lastBotIdx = botIndices[botIndices.length - 1];
             const updated = players.filter((_, idx) => idx !== lastBotIdx).map(p => ({
-                uid: p.uid, name: p.name, photo: p.photo || '', isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+                uid: p.uid, name: p.name, photo: p.photo || '', level: p.level || 1, isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
             }));
             db.ref(`rooms/${currentRoomCode}`).update({ players: updated });
         }
@@ -1244,12 +1470,13 @@
                     showCustomAlert(t('roomFullErr'));
                     return;
                 }
-                stopBgmLoop(); // রুমে জয়েন করলে BGM বন্ধ হয়ে যাবে
+                stopBgmLoop();
                 isOnlineMode = true; isRoomHost = false; currentRoomCode = code;
                 lastAnimatedOnlineRound = ''; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
 
+                const myLvl = getLevelFromXp(playerStats.xp);
                 if (!pList.some(p => p.uid === userProfile.uid)) {
-                    pList.push({ uid: userProfile.uid, name: userProfile.name, photo: userProfile.photo || '', isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 });
+                    pList.push({ uid: userProfile.uid, name: userProfile.name, photo: userProfile.photo || '', level: myLvl, isBot: false, cards: [], rank: 0, isLast: false, totalPoints: 0 });
                     roomRef.update({ players: pList });
                 }
 
@@ -1326,6 +1553,7 @@
                     ...p,
                     id: idx,
                     photo: p.photo || '',
+                    level: p.level || 1,
                     cards: p.cards || [],
                     rank: (!p.rank || p.rank === 0) ? null : p.rank,
                     isBot: !!p.isBot
@@ -1351,7 +1579,7 @@
                         const chip = document.createElement('div');
                         chip.className = 'lobby-player-chip';
                         const tag = p.isBot ? t('botTag') : (p.uid === data.hostUid ? t('hostTag') : t('readyTag'));
-                        chip.innerHTML = `<span>${i + 1}. <strong>${p.name}</strong></span> <span>${tag}</span>`;
+                        chip.innerHTML = `<span>${i + 1}. <strong>${p.name}</strong> <small style="color:#00e676;">(Lv.${p.level || 1})</small></span> <span>${tag}</span>`;
                         listEl.appendChild(chip);
                     });
                 } else {
@@ -1446,6 +1674,19 @@
                         isDealing = false;
                         stopTurnTimer();
                         clearAllTimers();
+
+                        // অনলাইন ম্যাচ শেষে প্লেয়ারের জয়-পরাজয় ও অর্জিত পয়েন্ট স্থায়ীভাবে সেভ হবে
+                        const myObj = players[myOnlineSeatIndex];
+                        if (myObj) {
+                            const maxPts = Math.max(...players.map(p => p.totalPoints || 0));
+                            const didWin = (myObj.totalPoints || 0) === maxPts && maxPts > 0;
+                            recordCompletedMatchStats('room', myObj.totalPoints || 0, didWin, `room_${data.matchId || code}`);
+                            const updatedLvl = getLevelFromXp(playerStats.xp);
+                            if (myObj.level !== updatedLvl) {
+                                db.ref(`rooms/${code}/players/${myOnlineSeatIndex}`).update({ level: updatedLvl });
+                            }
+                        }
+
                         renderSeats(false);
                         showFinalLeaderboard();
                         if (isRoomHost) {
@@ -1502,6 +1743,7 @@
                 uid: p.uid,
                 name: p.name,
                 photo: p.photo || '',
+                level: p.level || 1,
                 isBot: !!p.isBot,
                 cards: dealt[idx],
                 rank: 0,
@@ -1528,7 +1770,7 @@
         const BADGE_COLORS = ['#1976d2', '#2e7d32', '#7b1fa2', '#ef6c00', '#d81b60', '#00838f', '#5d4037', '#455a64'];
         const BOT_NAMES = ['Rafi', 'Siam', 'Nayeem', 'Tanvir', 'Shakil', 'Fahim', 'Rakib', 'Hasan'];
 
-        let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false;
+        let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false, offlineMatchUid = '';
         let players = [], currentTurn = 0, isPlaying = false, isDealing = false, isPassing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
 
         function initAudio() {
@@ -1634,7 +1876,7 @@
 
         function openBotGame() {
             playClickSound(); enterLandscape();
-            stopBgmLoop(); // বট মোডে ঢুকলে BGM বন্ধ হয়ে যাবে
+            stopBgmLoop();
             isOnlineMode = false;
             document.getElementById('mic-btn').style.display = 'none';
             document.getElementById('hub-screen').style.display = 'none';
@@ -1727,8 +1969,9 @@
 
             const myName = userProfile ? userProfile.name : t('youName');
             const myPhoto = userProfile ? (userProfile.photo || '') : '';
+            const myLvl = getLevelFromXp(playerStats.xp);
             players = Array.from({ length: totalPlayers }, (_, i) => ({
-                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', isBot: i !== 0, cards: ['?', '?', '?', '?'], rank: null, isLast: false, totalPoints: 0
+                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', level: i === 0 ? myLvl : (i % 5 + 1), isBot: i !== 0, cards: ['?', '?', '?', '?'], rank: null, isLast: false, totalPoints: 0
             }));
             renderSeats(true);
         }
@@ -1759,10 +2002,12 @@
             totalPlayers = selectedOfflinePlayers;
             totalRounds = selectedOfflineRounds;
             currentRound = 1; matchInProgress = true; matchCompleted = false; myOnlineSeatIndex = 0;
+            offlineMatchUid = 'BOT_' + Date.now();
             const myName = userProfile ? userProfile.name : t('youName');
             const myPhoto = userProfile ? (userProfile.photo || '') : '';
+            const myLvl = getLevelFromXp(playerStats.xp);
             players = Array.from({ length: totalPlayers }, (_, i) => ({
-                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', isBot: i !== 0, cards: [], finalCards: [], rank: null, isLast: false, totalPoints: 0
+                id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', level: i === 0 ? myLvl : (i % 5 + 1), isBot: i !== 0, cards: [], finalCards: [], rank: null, isLast: false, totalPoints: 0
             }));
             startRound();
         }
@@ -1900,6 +2145,16 @@
                     document.getElementById('setup-selectors').style.display = 'flex';
                     btn.classList.remove('next-round-mode');
                     btn.innerHTML = t('newMatchBtn');
+
+                    // বট ম্যাচ শেষে প্লেয়ারের জয়-পরাজয় ও অর্জিত পয়েন্ট স্থায়ীভাবে সেভ ও লেভেল আপ চেক হবে
+                    const myObj = players[0];
+                    if (myObj) {
+                        const maxPts = Math.max(...players.map(p => p.totalPoints || 0));
+                        const didWin = (myObj.totalPoints || 0) === maxPts && maxPts > 0;
+                        recordCompletedMatchStats('bot', myObj.totalPoints || 0, didWin, offlineMatchUid);
+                        myObj.level = getLevelFromXp(playerStats.xp);
+                    }
+
                     setTimeout(showFinalLeaderboard, 1300);
                 }
             }
@@ -1914,7 +2169,7 @@
                 const row = document.createElement('div');
                 row.className = `fb-row ${idx === 0 ? 'fb-top' : ''}`;
                 const medal = idx === 0 ? (currentLang === 'bn' ? '👑 ১ম' : '👑 1st') : idx === 1 ? (currentLang === 'bn' ? '🥈 ২য়' : '🥈 2nd') : idx === 2 ? (currentLang === 'bn' ? '🥉 ৩য়' : '🥉 3rd') : `#${idx + 1}`;
-                row.innerHTML = `<span>${medal} — <strong>${p.name}</strong></span> <span style="color:#ffd700; font-weight:900;">💎 ${p.totalPoints} pts</span>`;
+                row.innerHTML = `<span>${medal} — <strong>${p.name}</strong> <small style="color:#00e676;">(Lv.${p.level || 1})</small></span> <span style="color:#ffd700; font-weight:900;">💎 ${p.totalPoints} pts</span>`;
                 listEl.appendChild(row);
             });
             document.getElementById('final-rematch-btn').style.display = (!isOnlineMode || isRoomHost) ? 'inline-block' : 'none';
@@ -1959,6 +2214,11 @@
                 header.appendChild(badge);
 
                 const nameSpan = document.createElement('span'); nameSpan.className = 'seat-player-name'; nameSpan.innerText = p.name; header.appendChild(nameSpan);
+
+                const lvlSpan = document.createElement('span');
+                lvlSpan.className = 'seat-lvl-tag';
+                lvlSpan.innerText = `Lv.${idx === mySeat ? getLevelFromXp(playerStats.xp) : (p.level || 1)}`;
+                header.appendChild(lvlSpan);
 
                 if (!isLobby) {
                     const ptsSpan = document.createElement('span');
@@ -2008,7 +2268,7 @@
 
             if (isOnlineMode) {
                 const clonePlayers = players.map(p => ({
-                    uid: p.uid, name: p.name, photo: p.photo || '', isBot: !!p.isBot, cards: [...p.cards], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
+                    uid: p.uid, name: p.name, photo: p.photo || '', level: p.level || 1, isBot: !!p.isBot, cards: [...p.cards], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
                 }));
                 const movedCard = clonePlayers[fromIdx].cards.splice(cardIdx, 1)[0];
                 clonePlayers[nextIdx].cards.push(movedCard);
