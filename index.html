@@ -51,7 +51,6 @@
         .user-profile-pill .u-info small { display: block; font-size: 9px; color: #a5d6a7; }
         .user-profile-pill .u-info strong { font-size: 13px; color: #ffd700; }
 
-        /* ডান পাশের উপরের কর্নারে মিউজিক ও সাউন্ড কন্ট্রোল পিল */
         .hub-audio-pill { position: absolute; top: 12px; right: 16px; display: flex; align-items: center; gap: 7px; background: rgba(12, 24, 15, 0.92); border: 2px solid #ffd700; border-radius: 30px; padding: 5px 13px 5px 7px; cursor: pointer; z-index: 25; box-shadow: 0 3px 12px rgba(0,0,0,0.6); }
         .hub-audio-pill .a-icon { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(180deg, #ffe600 0%, #f59e00 100%); color: #1a1100; display: flex; justify-content: center; align-items: center; font-size: 15px; font-weight: 900; }
         .hub-audio-pill .a-info small { display: block; font-size: 8.5px; color: #00e676; }
@@ -68,8 +67,8 @@
 
         .footer-credits { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 9.5px; line-height: 1.3; color: rgba(255, 215, 0, 0.85); background: rgba(0, 0, 0, 0.52); border: 1px solid rgba(255, 215, 0, 0.35); padding: 3px 14px; border-radius: 14px; white-space: nowrap; pointer-events: none; letter-spacing: 0.3px; }
         .footer-credits strong { color: #00e676; }
-        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ */
-        .modal-box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; justify-content: center; align-items: center; }
+        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ (সবসময় কার্ড ও টেবিলের উপরে থাকবে) */
+        .modal-box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 2000; justify-content: center; align-items: center; }
         .modal-content { background: #102414; border: 3px solid #ffd700; border-radius: 20px; padding: 14px 20px; width: 440px; max-width: 94vw; text-align: center; box-shadow: 0 0 30px #000; color: #fff; }
         .room-code-bar { display: flex; align-items: center; justify-content: center; gap: 10px; background: #050f07; border: 2px dashed #ffd700; padding: 6px 12px; border-radius: 12px; margin: 6px 0; }
         .room-code-text { font-size: 20px; font-weight: 900; letter-spacing: 3px; color: #00e676; }
@@ -87,8 +86,8 @@
         .fb-row.fb-top { background: linear-gradient(90deg, rgba(255, 215, 0, 0.25), rgba(0, 230, 118, 0.15)); border-color: #ffd700; font-weight: 900; }
 
         /* মিউজিক ও সাউন্ড সেটিংস প্যানেল */
-        .music-tracks-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 12px 0; }
-        .track-option-btn { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 215, 0, 0.45); color: #fff; padding: 7px 12px; border-radius: 12px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+        .music-tracks-list { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 12px 0; }
+        .track-option-btn { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 215, 0, 0.45); color: #fff; padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; }
         .track-option-btn.selected { background: linear-gradient(90deg, rgba(0, 230, 118, 0.25), rgba(255, 215, 0, 0.2)); border-color: #00e676; color: #ffd700; }
         .slider-box { background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 215, 0, 0.35); border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; text-align: left; }
         .slider-label-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: #ffd700; margin-bottom: 4px; }
@@ -158,8 +157,9 @@
         @keyframes cardJump { 0%, 100% { transform: translateY(0); border-color: #ffd700; } 50% { transform: translateY(-7px); border-color: #00e676; } }
         .my-front-card.can-pass { cursor: pointer; animation: cardJump 0.85s infinite ease-in-out; }
 
-        .dealing-card-flyer { position: fixed; width: 24px; height: 35px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 999; pointer-events: none; transition: left 0.1s linear, top 0.1s linear, transform 0.1s linear; }
-        .flying-card { position: fixed; width: 24px; height: 36px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 999; pointer-events: none; transition: all 0.3s ease-out; }
+        /* উড়ন্ত কার্ডের z-index পপআপ বক্সের (2000) নিচে রাখা হয়েছে যাতে পপআপের উপর কার্ড না আসে */
+        .dealing-card-flyer { position: fixed; width: 24px; height: 35px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 150; pointer-events: none; transition: left 0.1s linear, top 0.1s linear, transform 0.1s linear; }
+        .flying-card { position: fixed; width: 24px; height: 36px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 150; pointer-events: none; transition: all 0.3s ease-out; }
     </style>
 </head>
 <body>
@@ -170,7 +170,7 @@
     </div>
 
     <!-- স্পষ্ট কাস্টম নোটিশ ও কনফার্মেশন পপআপ -->
-    <div id="custom-dialog-modal" class="modal-box smooth-view" style="z-index: 900;">
+    <div id="custom-dialog-modal" class="modal-box smooth-view" style="z-index: 2500;">
         <div class="modal-content" style="width: 340px; background: #0c1f10; border: 3px solid #ffd700;">
             <h3 id="custom-dialog-title" style="color:#ffd700; font-size:17px; margin-bottom:8px;">🔔 বিজ্ঞপ্তি</h3>
             <p id="custom-dialog-msg" style="color:#ffffff; font-size:14px; line-height:1.45; margin-bottom:16px;"></p>
@@ -219,7 +219,7 @@
             <div class="hub-audio-pill" onclick="openAudioSettingsModal()">
                 <div class="a-icon" id="hub-music-icon">🎵</div>
                 <div class="a-info">
-                    <small id="hub-music-status">Music: On</small>
+                    <small id="hub-music-status">Relaxing Music</small>
                     <strong>Sound &amp; BGM</strong>
                 </div>
             </div>
@@ -240,19 +240,13 @@
         </div>
     </div>
 
-    <!-- মিউজিক ও সাউন্ড সেটিংস মডাল -->
-    <div id="audio-settings-modal" class="modal-box smooth-view" style="z-index: 450;">
-        <div class="modal-content" style="width: 400px;">
+    <!-- মিউজিক ও সাউন্ড সেটিংস মডাল (শুধু Relaxing Music ও Off) -->
+    <div id="audio-settings-modal" class="modal-box smooth-view" style="z-index: 2200;">
+        <div class="modal-content" style="width: 390px;">
             <h3 style="color:#ffd700; font-size:16px;">🎵 Music &amp; Sound Settings</h3>
             <div class="music-tracks-list">
                 <div class="track-option-btn selected" id="track-btn-1" onclick="selectMusicTrack(1)">
-                    <span>🌲 Peaceful Piano (Minecraft Style)</span> <span id="track-check-1">✅</span>
-                </div>
-                <div class="track-option-btn" id="track-btn-2" onclick="selectMusicTrack(2)">
-                    <span>🌙 Night Chill Ambient</span> <span id="track-check-2"></span>
-                </div>
-                <div class="track-option-btn" id="track-btn-3" onclick="selectMusicTrack(3)">
-                    <span>👑 Royal Lounge Melody</span> <span id="track-check-3"></span>
+                    <span>🎵 Relaxing Music</span> <span id="track-check-1">✅</span>
                 </div>
                 <div class="track-option-btn" id="track-btn-0" onclick="selectMusicTrack(0)">
                     <span>🔇 Music Off (বন্ধ রাখুন)</span> <span id="track-check-0"></span>
@@ -334,7 +328,7 @@
         </div>
     </div>
 
-    <!-- ফাইনাল স্কোরবোর্ড মডাল (বামে Back to Home, ডানে নতুন ম্যাচ খেলুন) -->
+    <!-- ফাইনাল স্কোরবোর্ড মডাল -->
     <div id="final-leaderboard-modal" class="modal-box smooth-view">
         <div class="modal-content">
             <h3 style="color:#ffd700; font-size:18px;">🏆 ফাইনাল ম্যাচ পয়েন্ট বোর্ড</h3>
@@ -391,8 +385,49 @@
 
     <div id="remote-audios" style="display:none;"></div>
     <script>
-        /* ================= মিউজিক (৩টি শান্তশিষ্ট ট্র্যাক) ও SFX ভলিউম ইঞ্জিন ================= */
-        let selectedMusicTrack = 1; // 1 = Peaceful Piano, 2 = Night Chill, 3 = Royal Lounge, 0 = Off
+        /* ================= অ্যাপ মিনিমাইজ করলে সব সাউন্ড বন্ধ (ম্যাচ চলতে থাকবে) ================= */
+        let isAppMinimized = false;
+
+        function handleAppVisibilityChange() {
+            const hidden = document.hidden || document.visibilityState === 'hidden';
+            isAppMinimized = hidden;
+            if (hidden) {
+                if (audioCtx && audioCtx.state === 'running') {
+                    try { audioCtx.suspend(); } catch (e) {}
+                }
+                document.querySelectorAll('audio').forEach(a => a.muted = true);
+            } else {
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    try { audioCtx.resume(); } catch (e) {}
+                }
+                document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = !speakerEnabled);
+            }
+        }
+
+        document.addEventListener('visibilitychange', handleAppVisibilityChange);
+        window.addEventListener('pagehide', () => {
+            isAppMinimized = true;
+            if (audioCtx && audioCtx.state === 'running') { try { audioCtx.suspend(); } catch (e) {} }
+            document.querySelectorAll('audio').forEach(a => a.muted = true);
+        });
+        window.addEventListener('pageshow', () => {
+            isAppMinimized = false;
+            if (audioCtx && audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+            document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = !speakerEnabled);
+        });
+        window.addEventListener('blur', () => {
+            isAppMinimized = true;
+            if (audioCtx && audioCtx.state === 'running') { try { audioCtx.suspend(); } catch (e) {} }
+            document.querySelectorAll('audio').forEach(a => a.muted = true);
+        });
+        window.addEventListener('focus', () => {
+            isAppMinimized = false;
+            if (audioCtx && audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (e) {} }
+            document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = !speakerEnabled);
+        });
+
+        /* ================= Relaxing Music (আপনার পাঠানো ভিডিওর হুবহু শান্ত ইলেকট্রিক পিয়ানো সুর) ================= */
+        let selectedMusicTrack = 1; // 1 = Relaxing Music, 0 = Off
         let bgmVolume = 0.50;
         let sfxVolume = 0.80;
         let bgmInterval = null, bgmStep = 0;
@@ -402,7 +437,7 @@
             if (saved) {
                 try {
                     const p = JSON.parse(saved);
-                    selectedMusicTrack = p.track !== undefined ? p.track : 1;
+                    selectedMusicTrack = (p.track === 0) ? 0 : 1;
                     bgmVolume = p.bgm !== undefined ? p.bgm : 0.50;
                     sfxVolume = p.sfx !== undefined ? p.sfx : 0.80;
                 } catch (e) {}
@@ -451,7 +486,7 @@
         }
 
         function updateAudioSettingsUI() {
-            [0, 1, 2, 3].forEach(id => {
+            [0, 1].forEach(id => {
                 const btn = document.getElementById(`track-btn-${id}`);
                 const chk = document.getElementById(`track-check-${id}`);
                 if (btn) btn.classList.toggle('selected', selectedMusicTrack === id);
@@ -469,32 +504,53 @@
             const hubStatus = document.getElementById('hub-music-status');
             const hubIcon = document.getElementById('hub-music-icon');
             if (hubStatus) {
-                const names = { 0: 'Music: Off', 1: 'Peaceful Piano', 2: 'Night Chill', 3: 'Royal Lounge' };
-                hubStatus.innerText = names[selectedMusicTrack] || 'Music: On';
+                hubStatus.innerText = selectedMusicTrack === 0 ? 'Music: Off' : 'Relaxing Music';
                 hubIcon.innerText = selectedMusicTrack === 0 ? '🔇' : '🎵';
             }
         }
 
-        function playAmbientNote(freq, duration, type = 'sine', gainMult = 1.0) {
+        // ওয়ার্ম ইলেকট্রিক পিয়ানো / বেল টোন (আপনার ভিডিওর শান্ত সুরের মতো)
+        function playElectricPianoNote(freq, duration, gainMult = 1.0) {
+            if (isAppMinimized || document.hidden) return;
             if (selectedMusicTrack === 0 || bgmVolume <= 0.01) return;
-            if (isOnlineMode && micEnabled) return; // ভয়েস চ্যাটে কথা বলার সময় মিউজিক মৃদু/বন্ধ থাকবে
+            if (isOnlineMode && micEnabled) return;
             try {
                 initAudio();
+                if (audioCtx.state === 'suspended') return;
                 const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
 
-                const peak = Math.min(0.18, bgmVolume * 0.16 * gainMult);
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now); // নরম ওভারটোন (Bell warmth)
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(950, now);
+
+                const peak = Math.min(0.20, bgmVolume * 0.18 * gainMult);
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(peak, now + 0.35);
+                gain.gain.linearRampToValueAtTime(peak, now + 0.08);
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-                osc.connect(gain);
+                const osc2Gain = audioCtx.createGain();
+                osc2Gain.gain.setValueAtTime(0.18, now);
+
+                osc1.connect(filter);
+                osc2.connect(osc2Gain);
+                osc2Gain.connect(filter);
+                filter.connect(gain);
                 gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + duration + 0.05);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + duration + 0.05);
+                osc2.stop(now + duration + 0.05);
             } catch (e) {}
         }
 
@@ -506,40 +562,37 @@
             stopBgmLoop();
             if (selectedMusicTrack === 0) return;
 
-            // ৩টি আলাদা শান্তশিষ্ট সুরের প্যাটার্ন (Minecraft C418 অনুপ্রাণিত শান্ত পিয়ানো ও অ্যাম্বিয়েন্ট কর্ড)
-            const tracks = {
-                1: [ // Peaceful Piano (Minecraft Style)
-                    [261.63, 329.63], [392.00], [493.88, 329.63], [392.00],
-                    [220.00, 261.63], [329.63], [392.00, 293.66], [329.63],
-                    [174.61, 220.00], [261.63], [349.23], [329.63],
-                    [196.00, 246.94], [293.66], [392.00], [329.63]
-                ],
-                2: [ // Night Chill Ambient
-                    [220.00, 329.63], [261.63], [293.66], [329.63],
-                    [196.00, 293.66], [246.94], [261.63], [293.66],
-                    [174.61, 261.63], [220.00], [246.94], [261.63],
-                    [164.81, 246.94], [196.00], [220.00], [246.94]
-                ],
-                3: [ // Royal Lounge Melody
-                    [293.66, 369.99], [440.00], [554.37], [440.00],
-                    [246.94, 293.66], [369.99], [440.00], [369.99],
-                    [196.00, 246.94], [293.66], [369.99], [329.63],
-                    [220.00, 277.18], [329.63], [440.00], [369.99]
-                ]
-            };
+            // আপনার ভিডিওর শান্ত পিয়ানো মেলোডি ও আরপেজিও নোট সিকোয়েন্স
+            const relaxingMelody = [
+                { notes: [523.25, 261.63], dur: 2.2 }, // C5 + C4
+                { notes: [392.00], dur: 1.8 },         // G4
+                { notes: [329.63], dur: 1.8 },         // E4
+                { notes: [392.00], dur: 1.8 },         // G4
+                { notes: [440.00, 174.61], dur: 2.2 }, // A4 + F3
+                { notes: [349.23], dur: 1.8 },         // F4
+                { notes: [329.63], dur: 1.8 },         // E4
+                { notes: [293.66], dur: 1.8 },         // D4
+                { notes: [329.63, 220.00], dur: 2.2 }, // E4 + A3
+                { notes: [392.00], dur: 1.8 },         // G4
+                { notes: [493.88], dur: 1.8 },         // B4
+                { notes: [392.00], dur: 1.8 },         // G4
+                { notes: [349.23, 196.00], dur: 2.2 }, // F4 + G3
+                { notes: [329.63], dur: 1.8 },         // E4
+                { notes: [293.66], dur: 2.0 },         // D4
+                { notes: [261.63], dur: 2.4 }          // C4
+            ];
 
-            const pattern = tracks[selectedMusicTrack] || tracks[1];
             bgmStep = 0;
             bgmInterval = setInterval(() => {
-                const notes = pattern[bgmStep % pattern.length];
-                notes.forEach((f, idx) => {
-                    setTimeout(() => playAmbientNote(f, 2.6, idx === 0 ? 'sine' : 'triangle', idx === 0 ? 1.0 : 0.65), idx * 180);
+                if (isAppMinimized || document.hidden) return;
+                const stepObj = relaxingMelody[bgmStep % relaxingMelody.length];
+                stepObj.notes.forEach((f, idx) => {
+                    playElectricPianoNote(f, stepObj.dur, idx === 0 ? 1.0 : 0.65);
                 });
                 bgmStep++;
-            }, 1450);
+            }, 950);
         }
 
-        // প্রথমবার স্ক্রিনে টাচ করলেই ব্যাকগ্রাউন্ড মিউজিক সচল হবে
         window.addEventListener('pointerdown', () => {
             if (!bgmInterval && selectedMusicTrack !== 0) restartBgmLoop();
         }, { once: true });
@@ -657,7 +710,7 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
 
-        /* ================= গ্লোবাল স্টেট ও প্রোফাইল (ছবি অপ্টিমাইজেশনসহ) ================= */
+        /* ================= গ্লোবাল স্টেট ও প্রোফাইল ================= */
         let userProfile = null, uploadedPhotoData = null;
         let isOnlineMode = false, currentRoomCode = null, isRoomHost = false, roomListenerRef = null, myOnlineSeatIndex = 0;
         let lastAnimatedOnlineRound = '', lastOnlineMoveId = '', lastOnlineRankSum = 0;
@@ -721,7 +774,6 @@
             else { document.getElementById('account-screen').style.display = 'flex'; }
         }
 
-        // ছবি আপলোড করলে অটোমেটিক 96x96 সাইজে রিসাইজ হবে যাতে সব বন্ধুর মোবাইলে দ্রুত প্রোফাইল ছবি দেখায়
         function handlePhotoUpload(e) {
             const file = e.target.files[0]; if (!file) return;
             const r = new FileReader();
@@ -793,7 +845,7 @@
                     document.getElementById('remote-audios').appendChild(audioEl);
                 }
                 audioEl.srcObject = remoteStream;
-                audioEl.muted = !speakerEnabled;
+                audioEl.muted = isAppMinimized || !speakerEnabled;
             });
         }
 
@@ -830,7 +882,7 @@
 
         function toggleSpeaker() {
             speakerEnabled = !speakerEnabled;
-            document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = !speakerEnabled);
+            document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = isAppMinimized || !speakerEnabled);
             updateVoiceUI();
             if (speakerEnabled) playClickSound();
         }
@@ -1234,10 +1286,13 @@
         let totalPlayers = 8, totalRounds = 3, currentRound = 1, matchInProgress = false, matchCompleted = false;
         let players = [], currentTurn = 0, isPlaying = false, isDealing = false, isPassing = false, roundOver = false, nextRankNumber = 1, soundOn = true, botTimers = [], audioCtx = null;
 
-        function initAudio() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (!isAppMinimized && !document.hidden && audioCtx.state === 'suspended') audioCtx.resume();
+        }
 
         function playClickSound() {
-            if (sfxVolume <= 0.01) return; initAudio();
+            if (isAppMinimized || document.hidden || sfxVolume <= 0.01) return; initAudio();
             const o = audioCtx.createOscillator(), g = audioCtx.createGain();
             o.frequency.setValueAtTime(600, audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.08);
             g.gain.setValueAtTime(0.30 * sfxVolume, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
@@ -1245,7 +1300,7 @@
         }
 
         function playCancelSound() {
-            if (sfxVolume <= 0.01) return; initAudio();
+            if (isAppMinimized || document.hidden || sfxVolume <= 0.01) return; initAudio();
             const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = 'sawtooth';
             o.frequency.setValueAtTime(240, audioCtx.currentTime); o.frequency.linearRampToValueAtTime(110, audioCtx.currentTime + 0.35);
             g.gain.setValueAtTime(0.30 * sfxVolume, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
@@ -1253,7 +1308,7 @@
         }
 
         function playCardPassSound() {
-            if (sfxVolume <= 0.01) return; initAudio();
+            if (isAppMinimized || document.hidden || sfxVolume <= 0.01) return; initAudio();
             const bs = audioCtx.sampleRate * 0.09, buf = audioCtx.createBuffer(1, bs, audioCtx.sampleRate), d = buf.getChannelData(0);
             for (let i = 0; i < bs; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / bs) * Math.PI);
             const n = audioCtx.createBufferSource(); n.buffer = buf;
@@ -1263,7 +1318,7 @@
         }
 
         function playRankSound() {
-            if (sfxVolume <= 0.01) return; initAudio();
+            if (isAppMinimized || document.hidden || sfxVolume <= 0.01) return; initAudio();
             [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
                 const st = audioCtx.currentTime + idx * 0.1, o = audioCtx.createOscillator(), g = audioCtx.createGain();
                 o.type = 'triangle'; o.frequency.setValueAtTime(freq, st);
@@ -1378,7 +1433,6 @@
             showHubScreen();
         }
 
-        // ফাইনাল পয়েন্ট বোর্ডের বাম পাশের "Back to Home" বাটনের কাজ
         function exitFromFinalBoard() {
             playClickSound();
             document.getElementById('final-leaderboard-modal').style.display = 'none';
@@ -1641,7 +1695,6 @@
 
                 const header = document.createElement('div'); header.className = 'seat-header';
 
-                // ১, ২, ৩ সংখ্যার বদলে প্লেয়ারের প্রোফাইল ছবি দেখাবে
                 const badge = document.createElement('div');
                 badge.className = 'seat-badge';
                 badge.style.background = BADGE_COLORS[idx % BADGE_COLORS.length];
