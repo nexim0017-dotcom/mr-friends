@@ -67,7 +67,7 @@
 
         .footer-credits { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); text-align: center; font-size: 9.5px; line-height: 1.3; color: rgba(255, 215, 0, 0.85); background: rgba(0, 0, 0, 0.52); border: 1px solid rgba(255, 215, 0, 0.35); padding: 3px 14px; border-radius: 14px; white-space: nowrap; pointer-events: none; letter-spacing: 0.3px; }
         .footer-credits strong { color: #00e676; }
-        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ (সবসময় কার্ড ও টেবিলের উপরে থাকবে) */
+        /* মডাল বক্স ও স্পষ্ট কাস্টম পপআপ */
         .modal-box { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 2000; justify-content: center; align-items: center; }
         .modal-content { background: #102414; border: 3px solid #ffd700; border-radius: 20px; padding: 14px 20px; width: 440px; max-width: 94vw; text-align: center; box-shadow: 0 0 30px #000; color: #fff; }
         .room-code-bar { display: flex; align-items: center; justify-content: center; gap: 10px; background: #050f07; border: 2px dashed #ffd700; padding: 6px 12px; border-radius: 12px; margin: 6px 0; }
@@ -93,7 +93,6 @@
         .slider-label-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: #ffd700; margin-bottom: 4px; }
         .gold-slider { width: 100%; accent-color: #ffd700; cursor: pointer; height: 6px; }
 
-        /* লবি ও ফাইনাল বোর্ড বাটন: বামে লাল, ডানে সবুজ */
         .action-pair-row { display: flex; gap: 12px; justify-content: space-between; margin-top: 8px; }
         .btn-red-left { flex: 1; background: linear-gradient(180deg, #e53935 0%, #9a0007 100%); color: #fff; border: 2px solid #ffcdd2; border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
         .btn-green-right { flex: 1; background: linear-gradient(180deg, #00e676 0%, #00a152 100%); color: #00220a; border: 2px solid #b9f6ca; border-radius: 22px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; }
@@ -157,7 +156,6 @@
         @keyframes cardJump { 0%, 100% { transform: translateY(0); border-color: #ffd700; } 50% { transform: translateY(-7px); border-color: #00e676; } }
         .my-front-card.can-pass { cursor: pointer; animation: cardJump 0.85s infinite ease-in-out; }
 
-        /* উড়ন্ত কার্ডের z-index পপআপ বক্সের (2000) নিচে রাখা হয়েছে যাতে পপআপের উপর কার্ড না আসে */
         .dealing-card-flyer { position: fixed; width: 24px; height: 35px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 150; pointer-events: none; transition: left 0.1s linear, top 0.1s linear, transform 0.1s linear; }
         .flying-card { position: fixed; width: 24px; height: 36px; background: linear-gradient(145deg, #1a1a1a 0%, #050505 100%); border: 1.5px solid #ffd700; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ffd700; z-index: 150; pointer-events: none; transition: all 0.3s ease-out; }
     </style>
@@ -165,8 +163,8 @@
 <body>
 
     <div id="rotate-warning">
-        <h2>📱 ফোনটি আড়াআড়ি (Landscape) করুন</h2>
-        <p style="margin-top:8px; color:#ffd700;">MR FRIENDS খেলতে স্ক্রিন রোটেট করুন।</p>
+        <h2 id="txt-rotate-title">📱 ফোনটি আড়াআড়ি (Landscape) করুন</h2>
+        <p id="txt-rotate-sub" style="margin-top:8px; color:#ffd700;">MR FRIENDS খেলতে স্ক্রিন রোটেট করুন।</p>
     </div>
 
     <!-- স্পষ্ট কাস্টম নোটিশ ও কনফার্মেশন পপআপ -->
@@ -175,8 +173,8 @@
             <h3 id="custom-dialog-title" style="color:#ffd700; font-size:17px; margin-bottom:8px;">🔔 বিজ্ঞপ্তি</h3>
             <p id="custom-dialog-msg" style="color:#ffffff; font-size:14px; line-height:1.45; margin-bottom:16px;"></p>
             <div class="action-pair-row">
-                <button id="custom-dialog-cancel" class="btn-red-left" style="display:none;">না (Cancel)</button>
-                <button id="custom-dialog-ok" class="btn-green-right">ঠিক আছে (OK)</button>
+                <button id="custom-dialog-cancel" class="btn-red-left" style="display:none;">না</button>
+                <button id="custom-dialog-ok" class="btn-green-right">ঠিক আছে</button>
             </div>
         </div>
     </div>
@@ -184,10 +182,10 @@
     <!-- স্ক্রিন ১: অ্যাকাউন্ট তৈরি -->
     <div id="account-screen" class="screen-overlay smooth-view">
         <div class="auth-card">
-            <h2>👑 MR FRIENDS অ্যাকাউন্ট তৈরি করুন</h2>
+            <h2 id="txt-acc-title">👑 MR FRIENDS অ্যাকাউন্ট তৈরি করুন</h2>
             <div class="avatar-picker">
                 <div class="avatar-preview" id="avatar-preview" onclick="document.getElementById('photo-input').click()">😎</div>
-                <label class="photo-btn" for="photo-input">📷 ছবি আপলোড করুন</label>
+                <label class="photo-btn" for="photo-input" id="txt-upload-photo">📷 ছবি আপলোড করুন</label>
                 <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
             </div>
             <div class="input-group">
@@ -200,7 +198,7 @@
                     </div>
                 </div>
             </div>
-            <button class="gold-btn" onclick="createAccount()">Create Account ▶</button>
+            <button class="gold-btn" id="txt-create-acc-btn" onclick="createAccount()">অ্যাকাউন্ট তৈরি করুন ▶</button>
         </div>
     </div>
 
@@ -215,12 +213,11 @@
                 </div>
             </div>
 
-            <!-- ডান পাশের উপরে মিউজিক ও সাউন্ড কন্ট্রোল পিল -->
             <div class="hub-audio-pill" onclick="openAudioSettingsModal()">
                 <div class="a-icon" id="hub-music-icon">🎵</div>
                 <div class="a-info">
                     <small id="hub-music-status">Relaxing Music</small>
-                    <strong>Sound &amp; BGM</strong>
+                    <strong id="txt-hub-sound-label">সাউন্ড ও মিউজিক</strong>
                 </div>
             </div>
 
@@ -229,33 +226,33 @@
             </div>
 
             <div class="menu-buttons">
-                <button class="menu-btn btn-bot" onclick="openBotGame()">🤖 <span id="txt-play-bot">Play with Bot</span></button>
-                <button class="menu-btn btn-create" onclick="createOnlineRoom()">🏠 <span id="txt-create-room">Create Room</span></button>
-                <button class="menu-btn btn-join" onclick="openJoinRoomModal()">🔑 <span id="txt-join-room">Join Room</span></button>
+                <button class="menu-btn btn-bot" onclick="openBotGame()">🤖 <span id="txt-play-bot">বটের সাথে খেলুন</span></button>
+                <button class="menu-btn btn-create" onclick="createOnlineRoom()">🏠 <span id="txt-create-room">রুম তৈরি করুন</span></button>
+                <button class="menu-btn btn-join" onclick="openJoinRoomModal()">🔑 <span id="txt-join-room">রুমে যোগ দিন</span></button>
             </div>
 
-            <div class="footer-credits">
-                © 2026 <strong>Prime Games</strong> • All Rights Reserved | Developed &amp; Lead Programmed by <strong>MD Imran</strong>
+            <div class="footer-credits" id="txt-footer-credits">
+                © 2026 <strong>Prime Games</strong> • সর্বস্বত্ব সংরক্ষিত | ডেভেলপমেন্ট ও প্রধান প্রোগ্রামার: <strong>MD Imran</strong>
             </div>
         </div>
     </div>
 
-    <!-- মিউজিক ও সাউন্ড সেটিংস মডাল (শুধু Relaxing Music ও Off) -->
+    <!-- মিউজিক ও সাউন্ড সেটিংস মডাল -->
     <div id="audio-settings-modal" class="modal-box smooth-view" style="z-index: 2200;">
         <div class="modal-content" style="width: 390px;">
-            <h3 style="color:#ffd700; font-size:16px;">🎵 Music &amp; Sound Settings</h3>
+            <h3 id="txt-audio-modal-title" style="color:#ffd700; font-size:16px;">🎵 মিউজিক ও সাউন্ড সেটিংস</h3>
             <div class="music-tracks-list">
                 <div class="track-option-btn selected" id="track-btn-1" onclick="selectMusicTrack(1)">
                     <span>🎵 Relaxing Music</span> <span id="track-check-1">✅</span>
                 </div>
                 <div class="track-option-btn" id="track-btn-0" onclick="selectMusicTrack(0)">
-                    <span>🔇 Music Off (বন্ধ রাখুন)</span> <span id="track-check-0"></span>
+                    <span id="txt-music-off-opt">🔇 মিউজিক বন্ধ রাখুন</span> <span id="track-check-0"></span>
                 </div>
             </div>
 
             <div class="slider-box">
                 <div class="slider-label-row">
-                    <span>🎶 Background Music Volume</span>
+                    <span id="txt-bgm-vol-label">🎶 ব্যাকগ্রাউন্ড মিউজিক ভলিউম</span>
                     <span id="bgm-vol-text">50%</span>
                 </div>
                 <input type="range" id="bgm-vol-slider" class="gold-slider" min="0" max="100" value="50" oninput="updateBgmVolume(this.value)">
@@ -263,46 +260,46 @@
 
             <div class="slider-box">
                 <div class="slider-label-row">
-                    <span>🔊 Game Sound Effects (SFX)</span>
+                    <span id="txt-sfx-vol-label">🔊 গেম সাউন্ড ইফেক্ট</span>
                     <span id="sfx-vol-text">80%</span>
                 </div>
                 <input type="range" id="sfx-vol-slider" class="gold-slider" min="0" max="100" value="80" oninput="updateSfxVolume(this.value)">
             </div>
 
-            <button class="gold-btn" style="padding:7px 16px; font-size:13.5px; margin-top:4px;" onclick="closeAudioSettingsModal()">Done ✔</button>
+            <button class="gold-btn" id="txt-audio-done-btn" style="padding:7px 16px; font-size:13.5px; margin-top:4px;" onclick="closeAudioSettingsModal()">সম্পন্ন ✔</button>
         </div>
     </div>
 
     <!-- অনলাইন ওয়েটিং রুম লবি মডাল -->
     <div id="online-lobby-modal" class="modal-box smooth-view">
         <div class="modal-content">
-            <h3 style="color:#ffd700; font-size:16px;">🌐 অনলাইন রুম লবি</h3>
+            <h3 id="txt-lobby-title" style="color:#ffd700; font-size:16px;">🌐 অনলাইন রুম লবি</h3>
             <div class="room-code-bar">
-                <span style="font-size:12px; color:#ccc;">Room Code:</span>
+                <span id="txt-room-code-label" style="font-size:12px; color:#ccc;">রুম কোড:</span>
                 <span class="room-code-text" id="lobby-room-code">MR849</span>
-                <button class="copy-mini-btn" onclick="copyRoomCode()">📋 Copy</button>
+                <button class="copy-mini-btn" id="txt-copy-btn" onclick="copyRoomCode()">📋 কপি</button>
             </div>
 
             <div id="host-lobby-controls" class="lobby-controls-row">
                 <div class="c-dd-wrap" id="online-round-dd-wrap">
-                    <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('online-round-dd-wrap', event)">🔄 রাউন্ড: <span id="online-round-label">3</span> ▾</button>
+                    <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('online-round-dd-wrap', event)">🔄 <span id="txt-online-round-prefix">রাউন্ড:</span> <span id="online-round-label">3</span> ▾</button>
                     <div class="c-dd-menu" id="online-round-menu"></div>
                 </div>
-                <button class="bot-ctrl-btn" onclick="addOnlineBot()">🤖 + Bot যোগ করুন</button>
-                <button class="bot-ctrl-btn remove" onclick="removeOnlineBot()">➖ Bot বাদ দিন</button>
+                <button class="bot-ctrl-btn" id="txt-add-bot-btn" onclick="addOnlineBot()">🤖 + বট যোগ করুন</button>
+                <button class="bot-ctrl-btn remove" id="txt-rem-bot-btn" onclick="removeOnlineBot()">➖ বট বাদ দিন</button>
             </div>
 
-            <div style="font-size:11px; color:#a5d6a7;">রুমের প্লেয়ার তালিকা (<span id="lobby-player-count">1</span>/8):</div>
+            <div style="font-size:11px; color:#a5d6a7;"><span id="txt-lobby-plist-label">রুমের প্লেয়ার তালিকা</span> (<span id="lobby-player-count">1</span>/8):</div>
             <div class="lobby-players-grid" id="lobby-players-list"></div>
 
             <div style="display:flex; justify-content:center; gap:12px; margin-bottom:6px;">
-                <button class="copy-mini-btn" id="lobby-mic-btn" onclick="toggleMic()" style="background:#b71c1c; color:#fff; padding:5px 12px;">🎙️ Mic Off</button>
-                <button class="copy-mini-btn" id="lobby-spk-btn" onclick="toggleSpeaker()" style="background:#2e7d32; color:#fff; padding:5px 12px;">🔊 Speaker On</button>
+                <button class="copy-mini-btn" id="lobby-mic-btn" onclick="toggleMic()" style="background:#b71c1c; color:#fff; padding:5px 12px;">🎙️ মাইক বন্ধ</button>
+                <button class="copy-mini-btn" id="lobby-spk-btn" onclick="toggleSpeaker()" style="background:#2e7d32; color:#fff; padding:5px 12px;">🔊 স্পিকার চালু</button>
             </div>
 
             <div class="action-pair-row">
-                <button class="btn-red-left" onclick="leaveOnlineRoom()">🚪 Leave Room</button>
-                <button class="btn-green-right" id="host-start-online-btn" onclick="hostStartOnlineMatch()">Start Match ▶</button>
+                <button class="btn-red-left" id="txt-leave-room-btn" onclick="leaveOnlineRoom()">🚪 রুম ছাড়ুন</button>
+                <button class="btn-green-right" id="host-start-online-btn" onclick="hostStartOnlineMatch()">খেলা শুরু করুন ▶</button>
             </div>
         </div>
     </div>
@@ -310,11 +307,11 @@
     <!-- Join Room মডাল -->
     <div id="join-room-modal" class="modal-box smooth-view">
         <div class="modal-content">
-            <h3 style="color:#ffd700;">🔑 রুমে জয়েন করুন</h3>
+            <h3 id="txt-join-modal-title" style="color:#ffd700;">🔑 রুমে যোগ দিন</h3>
             <input type="text" id="join-code-input" placeholder="যেমন: MR849" style="width:100%; padding:10px; margin:12px 0; border-radius:10px; border:2px solid #ffd700; background:#050f07; color:#00e676; font-size:18px; text-align:center; font-weight:bold; text-transform:uppercase;">
             <div class="action-pair-row">
-                <button class="btn-red-left" onclick="closeJoinModal()">Cancel</button>
-                <button class="btn-green-right" onclick="joinOnlineRoom()">Join Now ▶</button>
+                <button class="btn-red-left" id="txt-join-cancel-btn" onclick="closeJoinModal()">বাতিল</button>
+                <button class="btn-green-right" id="txt-join-now-btn" onclick="joinOnlineRoom()">যোগ দিন ▶</button>
             </div>
         </div>
     </div>
@@ -322,20 +319,20 @@
     <!-- ম্যাচ ক্যান্সেল মডাল -->
     <div id="match-cancel-modal" class="modal-box smooth-view">
         <div class="modal-content" style="border-color:#ff1744;">
-            <h3 style="color:#ff5252; font-size:20px;">🚫 ম্যাচ বাতিল (Cancelled)</h3>
+            <h3 id="txt-cancel-modal-title" style="color:#ff5252; font-size:20px;">🚫 ম্যাচ বাতিল</h3>
             <p id="cancel-reason-text" style="font-size:14px; color:#fff; margin:14px 0;"></p>
-            <button class="gold-btn" style="padding:8px 20px; font-size:15px;" onclick="confirmReturnToHub()">মেইন মেনুতে ফিরে যান</button>
+            <button class="gold-btn" id="txt-cancel-return-btn" style="padding:8px 20px; font-size:15px;" onclick="confirmReturnToHub()">মেইন মেনুতে ফিরে যান</button>
         </div>
     </div>
 
     <!-- ফাইনাল স্কোরবোর্ড মডাল -->
     <div id="final-leaderboard-modal" class="modal-box smooth-view">
         <div class="modal-content">
-            <h3 style="color:#ffd700; font-size:18px;">🏆 ফাইনাল ম্যাচ পয়েন্ট বোর্ড</h3>
+            <h3 id="txt-final-board-title" style="color:#ffd700; font-size:18px;">🏆 ফাইনাল ম্যাচ পয়েন্ট বোর্ড</h3>
             <p id="final-rounds-summary" style="font-size:11px; color:#a5d6a7; margin-top:2px;"></p>
             <div class="final-board-list" id="final-board-list"></div>
             <div class="action-pair-row">
-                <button class="btn-red-left" onclick="exitFromFinalBoard()">🚪 Back to Home</button>
+                <button class="btn-red-left" id="txt-back-home-btn" onclick="exitFromFinalBoard()">🚪 হোমে ফিরে যান</button>
                 <button class="btn-green-right" id="final-rematch-btn" onclick="closeFinalLeaderboard()">নতুন ম্যাচ খেলুন ↻</button>
             </div>
         </div>
@@ -345,20 +342,20 @@
     <div id="game-screen" class="smooth-view">
         <div class="top-bar">
             <div class="top-left-controls">
-                <button class="exit-match-btn" onclick="handleExitMatch()">🚪 Exit</button>
+                <button class="exit-match-btn" id="txt-exit-btn" onclick="handleExitMatch()">🚪 বের হন</button>
 
                 <div id="setup-selectors" style="display:flex; gap:5px;">
                     <div class="c-dd-wrap" id="offline-player-dd-wrap">
-                        <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('offline-player-dd-wrap', event)">👥 Players: <span id="offline-player-label">8</span> ▾</button>
+                        <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('offline-player-dd-wrap', event)">👥 <span id="txt-off-players-prefix">প্লেয়ার:</span> <span id="offline-player-label">8</span> ▾</button>
                         <div class="c-dd-menu" id="offline-player-menu"></div>
                     </div>
                     <div class="c-dd-wrap" id="offline-round-dd-wrap">
-                        <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('offline-round-dd-wrap', event)">🔄 Rounds: <span id="offline-round-label">3</span> ▾</button>
+                        <button type="button" class="c-dd-btn" onclick="toggleCustomDropdown('offline-round-dd-wrap', event)">🔄 <span id="txt-off-rounds-prefix">রাউন্ড:</span> <span id="offline-round-label">3</span> ▾</button>
                         <div class="c-dd-menu" id="offline-round-menu"></div>
                     </div>
                 </div>
 
-                <div id="round-indicator-pill">Round 1 / 3</div>
+                <div id="round-indicator-pill">রাউন্ড 1 / 3</div>
             </div>
 
             <div class="brand-banner">
@@ -367,10 +364,10 @@
             </div>
 
             <div class="top-right-controls">
-                <button class="start-game-btn" id="main-action-btn" onclick="handleMainAction()">Start Game ▶</button>
+                <button class="start-game-btn" id="main-action-btn" onclick="handleMainAction()">খেলা শুরু করুন ▶</button>
                 <div class="voice-controls-stack">
-                    <div class="round-ctrl-btn" id="sound-btn" onclick="openAudioSettingsModal()" title="Music & Sound Settings">🎵</div>
-                    <div class="round-ctrl-btn mic-off" id="mic-btn" onclick="toggleMic()" style="display:none;" title="Mic On/Off">🎙️</div>
+                    <div class="round-ctrl-btn" id="sound-btn" onclick="openAudioSettingsModal()">🎵</div>
+                    <div class="round-ctrl-btn mic-off" id="mic-btn" onclick="toggleMic()" style="display:none;">🎙️</div>
                     <div id="turn-countdown-box">⏳ 10s</div>
                 </div>
             </div>
@@ -385,6 +382,217 @@
 
     <div id="remote-audios" style="display:none;"></div>
     <script>
+        /* ================= সম্পূর্ণ বাংলা ও ইংরেজি ভাষা সিস্টেম ================= */
+        let currentLang = 'bn';
+
+        const LANG_TEXT = {
+            bn: {
+                rotateTitle: '📱 ফোনটি আড়াআড়ি (Landscape) করুন',
+                rotateSub: 'MR FRIENDS খেলতে স্ক্রিন রোটেট করুন।',
+                noticeTitle: '🔔 বিজ্ঞপ্তি',
+                confirmTitle: '⚠️ নিশ্চিত করুন',
+                okBtn: 'ঠিক আছে',
+                yesBtn: 'হ্যাঁ',
+                noBtn: 'না',
+                accTitle: '👑 MR FRIENDS অ্যাকাউন্ট তৈরি করুন',
+                uploadPhoto: '📷 ছবি আপলোড করুন',
+                namePlaceholder: 'আপনার নাম লিখুন...',
+                createAccBtn: 'অ্যাকাউন্ট তৈরি করুন ▶',
+                enterNameErr: 'দয়া করে আপনার নাম লিখুন!',
+                hubSoundLabel: 'সাউন্ড ও মিউজিক',
+                musicOffShort: 'মিউজিক বন্ধ',
+                playBot: 'বটের সাথে খেলুন',
+                createRoom: 'রুম তৈরি করুন',
+                joinRoom: 'রুমে যোগ দিন',
+                footerCredits: '© 2026 <strong>Prime Games</strong> • সর্বস্বত্ব সংরক্ষিত | ডেভেলপমেন্ট ও প্রধান প্রোগ্রামার: <strong>MD Imran</strong>',
+                audioModalTitle: '🎵 মিউজিক ও সাউন্ড সেটিংস',
+                musicOffOpt: '🔇 মিউজিক বন্ধ রাখুন',
+                bgmVolLabel: '🎶 ব্যাকগ্রাউন্ড মিউজিক ভলিউম',
+                sfxVolLabel: '🔊 গেম সাউন্ড ইফেক্ট',
+                audioDoneBtn: 'সম্পন্ন ✔',
+                lobbyTitle: '🌐 অনলাইন রুম লবি',
+                roomCodeLabel: 'রুম কোড:',
+                copyBtn: '📋 কপি',
+                copiedAlert: (c) => `রুম কোড (${c}) কপি হয়েছে! বন্ধুদের পাঠিয়ে দিন।`,
+                copySuccessTitle: '📋 কপি সফল',
+                onlineRoundPrefix: 'রাউন্ড:',
+                addBotBtn: '🤖 + বট যোগ করুন',
+                remBotBtn: '➖ বট বাদ দিন',
+                lobbyPlistLabel: 'রুমের প্লেয়ার তালিকা',
+                botTag: '🤖 বট',
+                hostTag: '👑 হোস্ট',
+                readyTag: '✅ প্রস্তুত',
+                micOn: '🎙️ মাইক চালু',
+                micOff: '🎙️ মাইক বন্ধ',
+                spkOn: '🔊 স্পিকার চালু',
+                spkOff: '🔇 স্পিকার বন্ধ',
+                leaveRoomBtn: '🚪 রুম ছাড়ুন',
+                startMatchBtn: 'খেলা শুরু করুন ▶',
+                joinModalTitle: '🔑 রুমে যোগ দিন',
+                joinPlaceholder: 'যেমন: MR849',
+                cancelBtn: 'বাতিল',
+                joinNowBtn: 'যোগ দিন ▶',
+                enterCodeErr: 'রুম কোড লিখুন!',
+                roomNotFoundErr: 'এই কোডের কোনো রুম পাওয়া যায়নি!',
+                roomStartedErr: 'এই রুমে খেলা ইতিমধ্যে শুরু হয়ে গেছে!',
+                roomFullErr: 'রুমটি পূর্ণ হয়ে গেছে (সর্বোচ্চ ৮ জন)!',
+                noBotToRemErr: 'রুমে বাদ দেওয়ার মতো কোনো বট নেই!',
+                min3PlayersErr: 'খেলা শুরু করতে কমপক্ষে ৩ জন প্লেয়ার (মানুষ বা বট মিলিয়ে) থাকতে হবে!',
+                hostClosedErr: 'হোস্ট রুমটি বন্ধ করে দিয়েছেন।',
+                micOnlineOnlyErr: 'মাইক শুধু অনলাইন রুমে বন্ধুদের সাথে খেলার সময় কাজ করবে!',
+                micPermErr: 'মাইক্রোফোন পারমিশন দিন! ফোনের Settings -> Apps -> MR Friends -> Permissions থেকে Microphone Allow করে দিন।',
+                cancelModalTitle: '🚫 ম্যাচ বাতিল',
+                cancelReason: (name) => `⚠️ "${name}" ম্যাচ থেকে বের হয়ে যাওয়ায় (বা অফলাইন হওয়ায়) পুরো ম্যাচটি বাতিল করা হয়েছে!`,
+                cancelReturnBtn: 'মেইন মেনুতে ফিরে যান',
+                exitOnlineConfirm: 'আপনি অনলাইন ম্যাচ থেকে বের হলে সবার জন্য পুরো ম্যাচটি বাতিল হয়ে যাবে। বের হতে চান?',
+                exitOfflineConfirm: 'আপনি ম্যাচ থেকে বের হলে পুরো ম্যাচটি বাতিল হয়ে যাবে। বের হতে চান?',
+                finalBoardTitle: '🏆 ফাইনাল ম্যাচ পয়েন্ট বোর্ড',
+                finalSummary: (r) => `মোট ${r} রাউন্ড শেষে অর্জিত ফাইনাল পয়েন্ট তালিকা`,
+                backHomeBtn: '🚪 হোমে ফিরে যান',
+                rematchBtn: 'নতুন ম্যাচ খেলুন ↻',
+                exitBtn: '🚪 বের হন',
+                offPlayersPrefix: 'প্লেয়ার:',
+                offRoundsPrefix: 'রাউন্ড:',
+                roundWord: 'রাউন্ড',
+                startGameBtn: 'খেলা শুরু করুন ▶',
+                restartBtn: 'আবার শুরু ↻',
+                nextRoundBtn: (c, t) => `পরবর্তী রাউন্ড (${c}/${t}) ▶`,
+                waitHostNext: '⏳ হোস্ট পরবর্তী রাউন্ড শুরু করছেন...',
+                playAgainBtn: 'আবার খেলুন ↻',
+                newMatchBtn: 'নতুন ম্যাচ ↻',
+                lastTag: '❌ শেষ',
+                youName: 'আপনি',
+                botPrefix: 'বট',
+                roundBanner: (r, w, l, lp) => `রাউন্ড ${r}: 🏆 ১ম: ${w} (+20)  |  ❌ শেষ: ${l} (+${lp})`
+            },
+            en: {
+                rotateTitle: '📱 Rotate Phone to Landscape',
+                rotateSub: 'Please rotate your screen to play MR FRIENDS.',
+                noticeTitle: '🔔 Notice',
+                confirmTitle: '⚠️ Confirm Action',
+                okBtn: 'OK',
+                yesBtn: 'Yes',
+                noBtn: 'No',
+                accTitle: '👑 Create MR FRIENDS Account',
+                uploadPhoto: '📷 Upload Photo',
+                namePlaceholder: 'Enter your name...',
+                createAccBtn: 'Create Account ▶',
+                enterNameErr: 'Please enter your name!',
+                hubSoundLabel: 'Sound & BGM',
+                musicOffShort: 'Music: Off',
+                playBot: 'Play with Bot',
+                createRoom: 'Create Room',
+                joinRoom: 'Join Room',
+                footerCredits: '© 2026 <strong>Prime Games</strong> • All Rights Reserved | Developed &amp; Lead Programmed by <strong>MD Imran</strong>',
+                audioModalTitle: '🎵 Music & Sound Settings',
+                musicOffOpt: '🔇 Music Off',
+                bgmVolLabel: '🎶 Background Music Volume',
+                sfxVolLabel: '🔊 Game Sound Effects (SFX)',
+                audioDoneBtn: 'Done ✔',
+                lobbyTitle: '🌐 Online Room Lobby',
+                roomCodeLabel: 'Room Code:',
+                copyBtn: '📋 Copy',
+                copiedAlert: (c) => `Room Code (${c}) copied! Share it with your friends.`,
+                copySuccessTitle: '📋 Copied',
+                onlineRoundPrefix: 'Rounds:',
+                addBotBtn: '🤖 + Add Bot',
+                remBotBtn: '➖ Remove Bot',
+                lobbyPlistLabel: 'Room Players List',
+                botTag: '🤖 Bot',
+                hostTag: '👑 Host',
+                readyTag: '✅ Ready',
+                micOn: '🎙️ Mic On',
+                micOff: '🎙️ Mic Off',
+                spkOn: '🔊 Speaker On',
+                spkOff: '🔇 Speaker Off',
+                leaveRoomBtn: '🚪 Leave Room',
+                startMatchBtn: 'Start Match ▶',
+                joinModalTitle: '🔑 Join Room',
+                joinPlaceholder: 'e.g. MR849',
+                cancelBtn: 'Cancel',
+                joinNowBtn: 'Join Now ▶',
+                enterCodeErr: 'Please enter the Room Code!',
+                roomNotFoundErr: 'No room found with this code!',
+                roomStartedErr: 'The match in this room has already started!',
+                roomFullErr: 'This room is full (maximum 8 players)!',
+                noBotToRemErr: 'There is no Bot in the room to remove!',
+                min3PlayersErr: 'At least 3 players (Humans + Bots) are required to start!',
+                hostClosedErr: 'The host has closed the room.',
+                micOnlineOnlyErr: 'Microphone only works in Online Rooms with friends!',
+                micPermErr: 'Please allow Microphone permission in Settings -> Apps -> MR Friends -> Permissions.',
+                cancelModalTitle: '🚫 Match Cancelled',
+                cancelReason: (name) => `⚠️ Match cancelled because "${name}" left the game or went offline!`,
+                cancelReturnBtn: 'Return to Main Menu',
+                exitOnlineConfirm: 'If you leave the online match, the entire match will be cancelled for everyone. Do you want to exit?',
+                exitOfflineConfirm: 'If you leave the match, the current match will be cancelled. Do you want to exit?',
+                finalBoardTitle: '🏆 Final Match Leaderboard',
+                finalSummary: (r) => `Final points earned after ${r} rounds`,
+                backHomeBtn: '🚪 Back to Home',
+                rematchBtn: 'Play New Match ↻',
+                exitBtn: '🚪 Exit',
+                offPlayersPrefix: 'Players:',
+                offRoundsPrefix: 'Rounds:',
+                roundWord: 'Round',
+                startGameBtn: 'Start Game ▶',
+                restartBtn: 'Restart ↻',
+                nextRoundBtn: (c, t) => `Next Round (${c}/${t}) ▶`,
+                waitHostNext: '⏳ Waiting for Host Next Round...',
+                playAgainBtn: 'Play Again ↻',
+                newMatchBtn: 'New Match ↻',
+                lastTag: '❌ LAST',
+                youName: 'You',
+                botPrefix: 'Bot',
+                roundBanner: (r, w, l, lp) => `Round ${r}: 🏆 1st: ${w} (+20)  |  ❌ LAST: ${l} (+${lp})`
+            }
+        };
+
+        function t(key) {
+            const pack = LANG_TEXT[currentLang] || LANG_TEXT.bn;
+            return pack[key] !== undefined ? pack[key] : LANG_TEXT.bn[key];
+        }
+
+        function applyLanguageUI() {
+            document.getElementById('txt-rotate-title').innerText = t('rotateTitle');
+            document.getElementById('txt-rotate-sub').innerText = t('rotateSub');
+            document.getElementById('txt-acc-title').innerText = t('accTitle');
+            document.getElementById('txt-upload-photo').innerText = t('uploadPhoto');
+            document.getElementById('user-name-input').placeholder = t('namePlaceholder');
+            document.getElementById('txt-create-acc-btn').innerText = t('createAccBtn');
+            document.getElementById('txt-hub-sound-label').innerText = t('hubSoundLabel');
+            document.getElementById('txt-play-bot').innerText = t('playBot');
+            document.getElementById('txt-create-room').innerText = t('createRoom');
+            document.getElementById('txt-join-room').innerText = t('joinRoom');
+            document.getElementById('txt-footer-credits').innerHTML = t('footerCredits');
+            document.getElementById('txt-audio-modal-title').innerText = t('audioModalTitle');
+            document.getElementById('txt-music-off-opt').innerText = t('musicOffOpt');
+            document.getElementById('txt-bgm-vol-label').innerText = t('bgmVolLabel');
+            document.getElementById('txt-sfx-vol-label').innerText = t('sfxVolLabel');
+            document.getElementById('txt-audio-done-btn').innerText = t('audioDoneBtn');
+            document.getElementById('txt-lobby-title').innerText = t('lobbyTitle');
+            document.getElementById('txt-room-code-label').innerText = t('roomCodeLabel');
+            document.getElementById('txt-copy-btn').innerText = t('copyBtn');
+            document.getElementById('txt-online-round-prefix').innerText = t('onlineRoundPrefix');
+            document.getElementById('txt-add-bot-btn').innerText = t('addBotBtn');
+            document.getElementById('txt-rem-bot-btn').innerText = t('remBotBtn');
+            document.getElementById('txt-lobby-plist-label').innerText = t('lobbyPlistLabel');
+            document.getElementById('txt-leave-room-btn').innerText = t('leaveRoomBtn');
+            document.getElementById('host-start-online-btn').innerText = t('startMatchBtn');
+            document.getElementById('txt-join-modal-title').innerText = t('joinModalTitle');
+            document.getElementById('join-code-input').placeholder = t('joinPlaceholder');
+            document.getElementById('txt-join-cancel-btn').innerText = t('cancelBtn');
+            document.getElementById('txt-join-now-btn').innerText = t('joinNowBtn');
+            document.getElementById('txt-cancel-modal-title').innerText = t('cancelModalTitle');
+            document.getElementById('txt-cancel-return-btn').innerText = t('cancelReturnBtn');
+            document.getElementById('txt-final-board-title').innerText = t('finalBoardTitle');
+            document.getElementById('txt-back-home-btn').innerText = t('backHomeBtn');
+            document.getElementById('final-rematch-btn').innerText = t('rematchBtn');
+            document.getElementById('txt-exit-btn').innerText = t('exitBtn');
+            document.getElementById('txt-off-players-prefix').innerText = t('offPlayersPrefix');
+            document.getElementById('txt-off-rounds-prefix').innerText = t('offRoundsPrefix');
+            updateAudioSettingsUI();
+            updateVoiceUI();
+        }
+
         /* ================= অ্যাপ মিনিমাইজ করলে সব সাউন্ড বন্ধ (ম্যাচ চলতে থাকবে) ================= */
         let isAppMinimized = false;
 
@@ -426,11 +634,16 @@
             document.querySelectorAll('#remote-audios audio').forEach(a => a.muted = !speakerEnabled);
         });
 
-        /* ================= Relaxing Music (আপনার পাঠানো ভিডিওর হুবহু শান্ত ইলেকট্রিক পিয়ানো সুর) ================= */
+        /* ================= Relaxing Music (শুধুমাত্র Main Lobby / Homepage-এ বাজবে) ================= */
         let selectedMusicTrack = 1; // 1 = Relaxing Music, 0 = Off
         let bgmVolume = 0.50;
         let sfxVolume = 0.80;
         let bgmInterval = null, bgmStep = 0;
+
+        function isHomeHubActive() {
+            const hub = document.getElementById('hub-screen');
+            return hub && hub.style.display === 'flex';
+        }
 
         function loadAudioPrefs() {
             const saved = localStorage.getItem('mr_friends_audio');
@@ -469,7 +682,11 @@
             saveAudioPrefs();
             updateAudioSettingsUI();
             playClickSound();
-            restartBgmLoop();
+            if (isHomeHubActive() && selectedMusicTrack !== 0) {
+                restartBgmLoop();
+            } else {
+                stopBgmLoop();
+            }
         }
 
         function updateBgmVolume(val) {
@@ -504,53 +721,55 @@
             const hubStatus = document.getElementById('hub-music-status');
             const hubIcon = document.getElementById('hub-music-icon');
             if (hubStatus) {
-                hubStatus.innerText = selectedMusicTrack === 0 ? 'Music: Off' : 'Relaxing Music';
+                hubStatus.innerText = selectedMusicTrack === 0 ? t('musicOffShort') : 'Relaxing Music';
                 hubIcon.innerText = selectedMusicTrack === 0 ? '🔇' : '🎵';
             }
         }
 
-        // ওয়ার্ম ইলেকট্রিক পিয়ানো / বেল টোন (আপনার ভিডিওর শান্ত সুরের মতো)
-        function playElectricPianoNote(freq, duration, gainMult = 1.0) {
+        // আপনার ভিডিওর মতো নরম অনুভূত পিয়ানো (Felt Piano + Warm Ambient Pad)
+        function playSoftFeltPiano(freq, duration, isPad = false) {
             if (isAppMinimized || document.hidden) return;
+            if (!isHomeHubActive()) return; // শুধু হোমপেজেই বাজবে
             if (selectedMusicTrack === 0 || bgmVolume <= 0.01) return;
-            if (isOnlineMode && micEnabled) return;
+
             try {
                 initAudio();
                 if (audioCtx.state === 'suspended') return;
                 const now = audioCtx.currentTime;
 
-                const osc1 = audioCtx.createOscillator();
-                const osc2 = audioCtx.createOscillator();
+                const osc = audioCtx.createOscillator();
+                const subOsc = audioCtx.createOscillator();
                 const filter = audioCtx.createBiquadFilter();
                 const gain = audioCtx.createGain();
 
-                osc1.type = 'sine';
-                osc1.frequency.setValueAtTime(freq, now);
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
 
-                osc2.type = 'triangle';
-                osc2.frequency.setValueAtTime(freq * 2, now); // নরম ওভারটোন (Bell warmth)
+                subOsc.type = 'sine';
+                subOsc.frequency.setValueAtTime(freq * 0.5, now);
 
+                // লো-পাস ফিল্টার তীক্ষ্ণতা কমিয়ে নরম পিয়ানোর অনুভূতি দেয়
                 filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(950, now);
+                filter.frequency.setValueAtTime(isPad ? 420 : 680, now);
 
-                const peak = Math.min(0.20, bgmVolume * 0.18 * gainMult);
+                const peak = Math.min(0.16, bgmVolume * (isPad ? 0.09 : 0.14));
                 gain.gain.setValueAtTime(0.0001, now);
-                gain.gain.linearRampToValueAtTime(peak, now + 0.08);
+                gain.gain.linearRampToValueAtTime(peak, now + (isPad ? 0.55 : 0.06));
                 gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
-                const osc2Gain = audioCtx.createGain();
-                osc2Gain.gain.setValueAtTime(0.18, now);
+                const subGain = audioCtx.createGain();
+                subGain.gain.setValueAtTime(0.35, now);
 
-                osc1.connect(filter);
-                osc2.connect(osc2Gain);
-                osc2Gain.connect(filter);
+                osc.connect(filter);
+                subOsc.connect(subGain);
+                subGain.connect(filter);
                 filter.connect(gain);
                 gain.connect(audioCtx.destination);
 
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + duration + 0.05);
-                osc2.stop(now + duration + 0.05);
+                osc.start(now);
+                subOsc.start(now);
+                osc.stop(now + duration + 0.08);
+                subOsc.stop(now + duration + 0.08);
             } catch (e) {}
         }
 
@@ -560,42 +779,46 @@
 
         function restartBgmLoop() {
             stopBgmLoop();
-            if (selectedMusicTrack === 0) return;
+            if (selectedMusicTrack === 0 || !isHomeHubActive()) return;
 
-            // আপনার ভিডিওর শান্ত পিয়ানো মেলোডি ও আরপেজিও নোট সিকোয়েন্স
-            const relaxingMelody = [
-                { notes: [523.25, 261.63], dur: 2.2 }, // C5 + C4
-                { notes: [392.00], dur: 1.8 },         // G4
-                { notes: [329.63], dur: 1.8 },         // E4
-                { notes: [392.00], dur: 1.8 },         // G4
-                { notes: [440.00, 174.61], dur: 2.2 }, // A4 + F3
-                { notes: [349.23], dur: 1.8 },         // F4
-                { notes: [329.63], dur: 1.8 },         // E4
-                { notes: [293.66], dur: 1.8 },         // D4
-                { notes: [329.63, 220.00], dur: 2.2 }, // E4 + A3
-                { notes: [392.00], dur: 1.8 },         // G4
-                { notes: [493.88], dur: 1.8 },         // B4
-                { notes: [392.00], dur: 1.8 },         // G4
-                { notes: [349.23, 196.00], dur: 2.2 }, // F4 + G3
-                { notes: [329.63], dur: 1.8 },         // E4
-                { notes: [293.66], dur: 2.0 },         // D4
-                { notes: [261.63], dur: 2.4 }          // C4
+            // আপনার পাঠানো ভিডিওর "Quiet Start" শান্ত পিয়ানো মেলোডি ও কর্ড
+            const quietStartSequence = [
+                { pad: 130.81, note: 329.63, dur: 2.8 }, // C3 pad + E4
+                { pad: null,   note: 392.00, dur: 2.4 }, // G4
+                { pad: null,   note: 493.88, dur: 2.6 }, // B4
+                { pad: null,   note: 392.00, dur: 2.4 }, // G4
+                { pad: 174.61, note: 440.00, dur: 2.8 }, // F3 pad + A4
+                { pad: null,   note: 392.00, dur: 2.4 }, // G4
+                { pad: null,   note: 329.63, dur: 2.6 }, // E4
+                { pad: null,   note: 293.66, dur: 2.4 }, // D4
+                { pad: 220.00, note: 329.63, dur: 2.8 }, // A3 pad + E4
+                { pad: null,   note: 392.00, dur: 2.4 }, // G4
+                { pad: null,   note: 523.25, dur: 2.8 }, // C5
+                { pad: null,   note: 493.88, dur: 2.4 }, // B4
+                { pad: 196.00, note: 392.00, dur: 2.8 }, // G3 pad + G4
+                { pad: null,   note: 329.63, dur: 2.4 }, // E4
+                { pad: null,   note: 293.66, dur: 2.6 }, // D4
+                { pad: null,   note: 261.63, dur: 3.0 }  // C4
             ];
 
             bgmStep = 0;
-            bgmInterval = setInterval(() => {
-                if (isAppMinimized || document.hidden) return;
-                const stepObj = relaxingMelody[bgmStep % relaxingMelody.length];
-                stepObj.notes.forEach((f, idx) => {
-                    playElectricPianoNote(f, stepObj.dur, idx === 0 ? 1.0 : 0.65);
-                });
+            const playStep = () => {
+                if (isAppMinimized || document.hidden || !isHomeHubActive() || selectedMusicTrack === 0) return;
+                const item = quietStartSequence[bgmStep % quietStartSequence.length];
+                if (item.pad) playSoftFeltPiano(item.pad, 3.8, true);
+                if (item.note) playSoftFeltPiano(item.note, item.dur, false);
                 bgmStep++;
-            }, 950);
+            };
+
+            playStep();
+            bgmInterval = setInterval(playStep, 1150);
         }
 
         window.addEventListener('pointerdown', () => {
-            if (!bgmInterval && selectedMusicTrack !== 0) restartBgmLoop();
-        }, { once: true });
+            if (isHomeHubActive() && !bgmInterval && selectedMusicTrack !== 0) {
+                restartBgmLoop();
+            }
+        });
 
         /* ================= কাস্টম ড্রপডাউন ================= */
         let selectedLang = 'bn';
@@ -652,7 +875,9 @@
             closeAllCustomDropdowns();
             if (type === 'lang') {
                 selectedLang = val;
+                currentLang = val;
                 document.getElementById('lang-dd-label').innerText = label;
+                applyLanguageUI();
             } else if (type === 'offline-player') {
                 selectedOfflinePlayers = parseInt(val);
                 document.getElementById('offline-player-label').innerText = label;
@@ -671,26 +896,27 @@
         window.addEventListener('click', closeAllCustomDropdowns);
 
         /* ================= স্পষ্ট কাস্টম পপআপ ফাংশন ================= */
-        function showCustomAlert(msg, title = '🔔 বিজ্ঞপ্তি') {
+        function showCustomAlert(msg, title = null) {
             const modal = document.getElementById('custom-dialog-modal');
-            document.getElementById('custom-dialog-title').innerText = title;
+            document.getElementById('custom-dialog-title').innerText = title || t('noticeTitle');
             document.getElementById('custom-dialog-msg').innerText = msg;
             const okBtn = document.getElementById('custom-dialog-ok');
             const cancelBtn = document.getElementById('custom-dialog-cancel');
             cancelBtn.style.display = 'none';
-            okBtn.innerText = 'ঠিক আছে (OK)';
+            okBtn.innerText = t('okBtn');
             okBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; };
             modal.style.display = 'flex';
         }
 
         function showCustomConfirm(msg, onYes) {
             const modal = document.getElementById('custom-dialog-modal');
-            document.getElementById('custom-dialog-title').innerText = '⚠️ নিশ্চিত করুন';
+            document.getElementById('custom-dialog-title').innerText = t('confirmTitle');
             document.getElementById('custom-dialog-msg').innerText = msg;
             const okBtn = document.getElementById('custom-dialog-ok');
             const cancelBtn = document.getElementById('custom-dialog-cancel');
             cancelBtn.style.display = 'inline-block';
-            okBtn.innerText = 'হ্যাঁ (Yes)';
+            cancelBtn.innerText = t('noBtn');
+            okBtn.innerText = t('yesBtn');
             okBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; onYes(); };
             cancelBtn.onclick = () => { playClickSound(); modal.style.display = 'none'; };
             modal.style.display = 'flex';
@@ -770,8 +996,17 @@
             initCustomDropdowns();
             loadAudioPrefs();
             const saved = localStorage.getItem('mr_friends_profile');
-            if (saved) { userProfile = JSON.parse(saved); showHubScreen(); }
-            else { document.getElementById('account-screen').style.display = 'flex'; }
+            if (saved) {
+                userProfile = JSON.parse(saved);
+                currentLang = userProfile.lang || 'bn';
+                selectedLang = currentLang;
+                applyLanguageUI();
+                showHubScreen();
+            } else {
+                stopBgmLoop(); // অ্যাকাউন্ট খোলার আগে মিউজিক বাজবে না
+                applyLanguageUI();
+                document.getElementById('account-screen').style.display = 'flex';
+            }
         }
 
         function handlePhotoUpload(e) {
@@ -795,18 +1030,27 @@
         function createAccount() {
             playClickSound(); enterLandscape();
             const nameVal = document.getElementById('user-name-input').value.trim();
-            if (!nameVal) { showCustomAlert('দয়া করে আপনার নাম লিখুন!'); return; }
+            if (!nameVal) { showCustomAlert(t('enterNameErr')); return; }
             userProfile = { uid: userProfile ? userProfile.uid : ('MR' + Math.floor(1000 + Math.random() * 9000)), name: nameVal, lang: selectedLang, photo: uploadedPhotoData || (userProfile ? userProfile.photo : null) };
+            currentLang = selectedLang;
             localStorage.setItem('mr_friends_profile', JSON.stringify(userProfile));
-            showHubScreen();
+            applyLanguageUI();
+            showHubScreen(); // অ্যাকাউন্ট খোলার পর হোমপেজে গেলে মিউজিক বাজা শুরু হবে
         }
+
         function editAccount() {
-            playClickSound(); document.getElementById('hub-screen').style.display = 'none'; document.getElementById('account-screen').style.display = 'flex';
+            playClickSound();
+            stopBgmLoop();
+            document.getElementById('hub-screen').style.display = 'none';
+            document.getElementById('account-screen').style.display = 'flex';
             document.getElementById('user-name-input').value = userProfile.name;
             if (userProfile.photo) document.getElementById('avatar-preview').innerHTML = `<img src="${userProfile.photo}">`;
             selectedLang = userProfile.lang || 'bn';
+            currentLang = selectedLang;
             document.getElementById('lang-dd-label').innerText = selectedLang === 'bn' ? 'বাংলা' : 'English';
+            applyLanguageUI();
         }
+
         function showHubScreen() {
             document.getElementById('account-screen').style.display = 'none';
             document.getElementById('game-screen').style.display = 'none';
@@ -816,11 +1060,8 @@
             document.getElementById('hub-user-name').innerText = userProfile.name;
             document.getElementById('hub-user-id').innerText = `ID: ${userProfile.uid}`;
             if (userProfile.photo) document.getElementById('hub-user-pic').innerHTML = `<img src="${userProfile.photo}">`;
-            const isBn = userProfile.lang === 'bn';
-            document.getElementById('txt-play-bot').innerText = isBn ? 'Play with Bot (বটের সাথে খেলুন)' : 'Play with Bot';
-            document.getElementById('txt-create-room').innerText = isBn ? 'Create Room (রুম তৈরি করুন)' : 'Create Room';
-            document.getElementById('txt-join-room').innerText = isBn ? 'Join Room (রুমে যোগ দিন)' : 'Join Room';
-            restartBgmLoop();
+            applyLanguageUI();
+            restartBgmLoop(); // শুধু মেইন হোমপেজে মিউজিক বাজবে
         }
 
         /* ================= লাইভ ভয়েস চ্যাট ================= */
@@ -852,7 +1093,7 @@
         async function toggleMic() {
             playClickSound();
             if (!isOnlineMode) {
-                showCustomAlert('মাইক শুধু অনলাইন রুমে বন্ধুদের সাথে খেলার সময় কাজ করবে!');
+                showCustomAlert(t('micOnlineOnlyErr'));
                 return;
             }
             if (!micEnabled) {
@@ -870,7 +1111,7 @@
                         }
                     });
                 } catch (err) {
-                    showCustomAlert('মাইক্রোফোন পারমিশন দিন! ফোনের Settings -> Apps -> MR Friends -> Permissions থেকে Microphone Allow করে দিন।');
+                    showCustomAlert(t('micPermErr'));
                     return;
                 }
             } else {
@@ -893,15 +1134,15 @@
             const lobbySpk = document.getElementById('lobby-spk-btn');
 
             if (lobbySpk) {
-                lobbySpk.innerText = speakerEnabled ? '🔊 Speaker On' : '🔇 Speaker Off';
+                lobbySpk.innerText = speakerEnabled ? t('spkOn') : t('spkOff');
                 lobbySpk.style.background = speakerEnabled ? '#2e7d32' : '#555';
             }
             if (micEnabled) {
                 gameMic.classList.remove('mic-off'); gameMic.classList.add('mic-on');
-                if (lobbyMic) { lobbyMic.innerText = '🎙️ Mic On'; lobbyMic.style.background = '#00c853'; }
+                if (lobbyMic) { lobbyMic.innerText = t('micOn'); lobbyMic.style.background = '#00c853'; }
             } else {
                 gameMic.classList.remove('mic-on'); gameMic.classList.add('mic-off');
-                if (lobbyMic) { lobbyMic.innerText = '🎙️ Mic Off'; lobbyMic.style.background = '#b71c1c'; }
+                if (lobbyMic) { lobbyMic.innerText = t('micOff'); lobbyMic.style.background = '#b71c1c'; }
             }
         }
 
@@ -917,6 +1158,7 @@
         /* ================= অনলাইন রুম তৈরি, জয়েন ও BOT যোগ করা ================= */
         function createOnlineRoom() {
             playClickSound(); enterLandscape();
+            stopBgmLoop(); // রুম তৈরি করলে BGM বন্ধ হয়ে যাবে
             isOnlineMode = true; isRoomHost = true; lastAnimatedOnlineRound = ''; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
             currentRoomCode = 'MR' + Math.floor(100 + Math.random() * 900);
 
@@ -946,17 +1188,18 @@
             if (!isRoomHost || !currentRoomCode) return;
             playClickSound();
             if (players.length >= 8) {
-                showCustomAlert('রুমে সর্বোচ্চ ৮ জন প্লেয়ার (মানুষ + বট) থাকতে পারবে!');
+                showCustomAlert(t('roomFullErr'));
                 return;
             }
             const usedNames = players.map(p => p.name);
-            const botName = BOT_NAMES.find(n => !usedNames.includes(n + ' (Bot)')) || ('Bot ' + (players.length + 1));
+            const botLabel = t('botPrefix');
+            const botName = BOT_NAMES.find(n => !usedNames.some(u => u.startsWith(n))) || `${botLabel} ${players.length + 1}`;
             const updated = players.map(p => ({
                 uid: p.uid, name: p.name, photo: p.photo || '', isBot: !!p.isBot, cards: p.cards || [], rank: p.rank || 0, isLast: !!p.isLast, totalPoints: p.totalPoints || 0
             }));
             updated.push({
                 uid: 'BOT_' + Math.floor(1000 + Math.random() * 9000),
-                name: botName + ' (Bot)',
+                name: `${botName} (${botLabel})`,
                 photo: '',
                 isBot: true,
                 cards: [],
@@ -972,7 +1215,7 @@
             playClickSound();
             const botIndices = players.map((p, i) => p.isBot ? i : -1).filter(i => i !== -1);
             if (botIndices.length === 0) {
-                showCustomAlert('রুমে বাদ দেওয়ার মতো কোনো Bot নেই!');
+                showCustomAlert(t('noBotToRemErr'));
                 return;
             }
             const lastBotIdx = botIndices[botIndices.length - 1];
@@ -988,19 +1231,20 @@
         function joinOnlineRoom() {
             playClickSound(); enterLandscape();
             const code = document.getElementById('join-code-input').value.trim().toUpperCase();
-            if (!code) { showCustomAlert('রুম কোড লিখুন!'); return; }
+            if (!code) { showCustomAlert(t('enterCodeErr')); return; }
 
             const roomRef = db.ref(`rooms/${code}`);
             roomRef.once('value', snap => {
-                if (!snap.exists()) { showCustomAlert('এই কোডের কোনো রুম পাওয়া যায়নি!'); return; }
+                if (!snap.exists()) { showCustomAlert(t('roomNotFoundErr')); return; }
                 const data = snap.val();
-                if (data.status !== 'waiting') { showCustomAlert('এই রুমে খেলা ইতিমধ্যে শুরু হয়ে গেছে!'); return; }
+                if (data.status !== 'waiting') { showCustomAlert(t('roomStartedErr')); return; }
 
                 let pList = data.players || [];
                 if (pList.length >= 8) {
-                    showCustomAlert('রুমটি পূর্ণ হয়ে গেছে (সর্বোচ্চ ৮ জন)!');
+                    showCustomAlert(t('roomFullErr'));
                     return;
                 }
+                stopBgmLoop(); // রুমে জয়েন করলে BGM বন্ধ হয়ে যাবে
                 isOnlineMode = true; isRoomHost = false; currentRoomCode = code;
                 lastAnimatedOnlineRound = ''; lastOnlineMoveId = ''; lastOnlineRankSum = 0;
 
@@ -1026,7 +1270,7 @@
         function copyRoomCode() {
             playClickSound();
             navigator.clipboard.writeText(currentRoomCode);
-            showCustomAlert(`রুম কোড (${currentRoomCode}) কপি হয়েছে! বন্ধুদের পাঠিয়ে দিন।`, '📋 কপি সফল');
+            showCustomAlert(t('copiedAlert')(currentRoomCode), t('copySuccessTitle'));
         }
 
         function leaveOnlineRoom() {
@@ -1062,7 +1306,7 @@
                 if (!snap.exists()) {
                     if (isOnlineMode) {
                         detachOnlineRoom();
-                        showCustomAlert('হোস্ট রুমটি বন্ধ করে দিয়েছেন।');
+                        showCustomAlert(t('hostClosedErr'));
                         showHubScreen();
                     }
                     return;
@@ -1106,11 +1350,12 @@
                     players.forEach((p, i) => {
                         const chip = document.createElement('div');
                         chip.className = 'lobby-player-chip';
-                        const tag = p.isBot ? '🤖 Bot' : (p.uid === data.hostUid ? '👑 Host' : '✅ Ready');
+                        const tag = p.isBot ? t('botTag') : (p.uid === data.hostUid ? t('hostTag') : t('readyTag'));
                         chip.innerHTML = `<span>${i + 1}. <strong>${p.name}</strong></span> <span>${tag}</span>`;
                         listEl.appendChild(chip);
                     });
                 } else {
+                    stopBgmLoop();
                     document.getElementById('online-lobby-modal').style.display = 'none';
                     document.getElementById('final-leaderboard-modal').style.display = 'none';
                     document.getElementById('hub-screen').style.display = 'none';
@@ -1120,7 +1365,7 @@
 
                     const roundPill = document.getElementById('round-indicator-pill');
                     roundPill.style.display = 'inline-block';
-                    roundPill.innerText = `🌐 Round ${currentRound} / ${totalRounds}`;
+                    roundPill.innerText = `🌐 ${t('roundWord')} ${currentRound} / ${totalRounds}`;
 
                     isPlaying = (data.status === 'playing');
                     roundOver = (data.status === 'round_over' || data.status === 'match_over');
@@ -1184,17 +1429,17 @@
                         const lastP = players.find(p => p.isLast);
                         const lastPts = getPointsForRank(totalPlayers);
                         const banner = document.getElementById('winner-banner');
-                        banner.innerText = `Round ${currentRound}: 🏆 1st: ${firstW ? firstW.name : ''} (+20)  |  ❌ LAST: ${lastP ? lastP.name : ''} (+${lastPts})`;
+                        banner.innerText = t('roundBanner')(currentRound, firstW ? firstW.name : '', lastP ? lastP.name : '', lastPts);
                         banner.style.display = 'block';
 
                         if (isRoomHost) {
                             btn.style.display = 'flex';
                             btn.classList.add('next-round-mode');
-                            btn.innerHTML = `Next Round (${currentRound + 1}/${totalRounds}) ▶`;
+                            btn.innerHTML = t('nextRoundBtn')(currentRound + 1, totalRounds);
                         } else {
                             btn.style.display = 'flex';
                             btn.classList.remove('next-round-mode');
-                            btn.innerHTML = '⏳ Host Next Round...';
+                            btn.innerHTML = t('waitHostNext');
                         }
                         renderSeats(false);
                     } else if (data.status === 'match_over') {
@@ -1206,7 +1451,7 @@
                         if (isRoomHost) {
                             btn.style.display = 'flex';
                             btn.classList.remove('next-round-mode');
-                            btn.innerHTML = 'Play Again ↻';
+                            btn.innerHTML = t('playAgainBtn');
                         } else {
                             btn.style.display = 'none';
                         }
@@ -1227,7 +1472,7 @@
         function hostStartOnlineMatch() {
             if (!isRoomHost || !currentRoomCode) return;
             if (players.length < 3) {
-                showCustomAlert('অনলাইনে খেলতে কমপক্ষে ৩ জন প্লেয়ার (মানুষ বা Bot মিলিয়ে) রুমে থাকতে হবে!');
+                showCustomAlert(t('min3PlayersErr'));
                 return;
             }
             playClickSound();
@@ -1379,11 +1624,17 @@
             try { if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) {}
         }
         function clearAllTimers() { botTimers.forEach(t => clearTimeout(t)); botTimers = []; document.querySelectorAll('.dealing-card-flyer, .flying-card').forEach(el => el.remove()); }
-        function formatOrdinal(n) { return n === 1 ? '🏆 1st' : n === 2 ? '🥈 2nd' : n === 3 ? '🥉 3rd' : `🎖️ ${n}th`; }
+        function formatOrdinal(n) {
+            if (currentLang === 'bn') {
+                return n === 1 ? '🏆 ১ম' : n === 2 ? '🥈 ২য়' : n === 3 ? '🥉 ৩য়' : `🎖️ ${n}ম`;
+            }
+            return n === 1 ? '🏆 1st' : n === 2 ? '🥈 2nd' : n === 3 ? '🥉 3rd' : `🎖️ ${n}th`;
+        }
         function getPointsForRank(rank) { return Math.max(0, 20 - (rank - 1) * 2); }
 
         function openBotGame() {
             playClickSound(); enterLandscape();
+            stopBgmLoop(); // বট মোডে ঢুকলে BGM বন্ধ হয়ে যাবে
             isOnlineMode = false;
             document.getElementById('mic-btn').style.display = 'none';
             document.getElementById('hub-screen').style.display = 'none';
@@ -1395,7 +1646,7 @@
             playClickSound();
             if (isOnlineMode) {
                 if ((isPlaying || !matchCompleted)) {
-                    showCustomConfirm('আপনি অনলাইন ম্যাচ থেকে বের হলে সবার জন্য পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?', () => {
+                    showCustomConfirm(t('exitOnlineConfirm'), () => {
                         if (currentRoomCode) {
                             db.ref(`rooms/${currentRoomCode}/cancelledBy`).onDisconnect().cancel();
                             db.ref(`rooms/${currentRoomCode}`).update({ cancelledBy: userProfile.name });
@@ -1411,7 +1662,7 @@
             }
 
             if ((isPlaying || isDealing || matchInProgress) && !matchCompleted) {
-                showCustomConfirm('আপনি ম্যাচ থেকে বের হলে পুরো ম্যাচটি বাতিল (Cancel) হয়ে যাবে। বের হতে চান?', () => {
+                showCustomConfirm(t('exitOfflineConfirm'), () => {
                     cancelMatch(userProfile ? userProfile.name : 'Player 1');
                 });
             } else { clearAllTimers(); stopTurnTimer(); showHubScreen(); }
@@ -1422,7 +1673,7 @@
             document.getElementById('center-deck-pile').style.display = 'none';
             document.getElementById('setup-selectors').style.display = 'flex';
             document.getElementById('round-indicator-pill').style.display = 'none';
-            document.getElementById('cancel-reason-text').innerText = `⚠️ "${leaverName}" ম্যাচ থেকে বের হয়ে যাওয়ায় (বা অফলাইন হওয়ায়) পুরো ম্যাচটি বাতিল করা হয়েছে!`;
+            document.getElementById('cancel-reason-text').innerText = t('cancelReason')(leaverName);
             document.getElementById('match-cancel-modal').style.display = 'flex';
         }
 
@@ -1472,9 +1723,9 @@
             const btn = document.getElementById('main-action-btn');
             btn.style.display = 'flex';
             btn.classList.remove('next-round-mode');
-            btn.innerHTML = 'Start Game ▶';
+            btn.innerHTML = t('startGameBtn');
 
-            const myName = userProfile ? userProfile.name : 'আপনি';
+            const myName = userProfile ? userProfile.name : t('youName');
             const myPhoto = userProfile ? (userProfile.photo || '') : '';
             players = Array.from({ length: totalPlayers }, (_, i) => ({
                 id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', isBot: i !== 0, cards: ['?', '?', '?', '?'], rank: null, isLast: false, totalPoints: 0
@@ -1508,7 +1759,7 @@
             totalPlayers = selectedOfflinePlayers;
             totalRounds = selectedOfflineRounds;
             currentRound = 1; matchInProgress = true; matchCompleted = false; myOnlineSeatIndex = 0;
-            const myName = userProfile ? userProfile.name : 'আপনি';
+            const myName = userProfile ? userProfile.name : t('youName');
             const myPhoto = userProfile ? (userProfile.photo || '') : '';
             players = Array.from({ length: totalPlayers }, (_, i) => ({
                 id: i, name: i === 0 ? myName : BOT_NAMES[i - 1], photo: i === 0 ? myPhoto : '', isBot: i !== 0, cards: [], finalCards: [], rank: null, isLast: false, totalPoints: 0
@@ -1524,11 +1775,11 @@
             document.getElementById('setup-selectors').style.display = 'none';
             const roundPill = document.getElementById('round-indicator-pill');
             roundPill.style.display = 'inline-block';
-            roundPill.innerText = `🔄 Round ${currentRound} / ${totalRounds}`;
+            roundPill.innerText = `🔄 ${t('roundWord')} ${currentRound} / ${totalRounds}`;
 
             const btn = document.getElementById('main-action-btn');
             btn.classList.remove('next-round-mode');
-            btn.innerHTML = 'Restart ↻';
+            btn.innerHTML = t('restartBtn');
             document.getElementById('winner-banner').style.display = 'none';
 
             players.forEach(p => { p.cards = []; p.finalCards = []; p.rank = null; p.isLast = false; });
@@ -1637,18 +1888,18 @@
 
                 const firstWinner = players.find(p => p.rank === 1);
                 const banner = document.getElementById('winner-banner');
-                banner.innerText = `Round ${currentRound}: 🏆 1st: ${firstWinner.name} (+20)  |  ❌ LAST: ${lastName} (+${lastPts})`;
+                banner.innerText = t('roundBanner')(currentRound, firstWinner.name, lastName, lastPts);
                 banner.style.display = 'block';
 
                 const btn = document.getElementById('main-action-btn');
                 if (currentRound < totalRounds) {
                     btn.classList.add('next-round-mode');
-                    btn.innerHTML = `Next Round (${currentRound + 1}/${totalRounds}) ▶`;
+                    btn.innerHTML = t('nextRoundBtn')(currentRound + 1, totalRounds);
                 } else {
                     matchCompleted = true; matchInProgress = false;
                     document.getElementById('setup-selectors').style.display = 'flex';
                     btn.classList.remove('next-round-mode');
-                    btn.innerHTML = 'New Match ↻';
+                    btn.innerHTML = t('newMatchBtn');
                     setTimeout(showFinalLeaderboard, 1300);
                 }
             }
@@ -1656,13 +1907,13 @@
 
         function showFinalLeaderboard() {
             const sorted = [...players].sort((a, b) => b.totalPoints - a.totalPoints);
-            document.getElementById('final-rounds-summary').innerText = `মোট ${totalRounds} রাউন্ড শেষে অর্জিত ফাইনাল পয়েন্ট তালিকা`;
+            document.getElementById('final-rounds-summary').innerText = t('finalSummary')(totalRounds);
             const listEl = document.getElementById('final-board-list');
             listEl.innerHTML = '';
             sorted.forEach((p, idx) => {
                 const row = document.createElement('div');
                 row.className = `fb-row ${idx === 0 ? 'fb-top' : ''}`;
-                const medal = idx === 0 ? '👑 1st' : idx === 1 ? '🥈 2nd' : idx === 2 ? '🥉 3rd' : `#${idx + 1}`;
+                const medal = idx === 0 ? (currentLang === 'bn' ? '👑 ১ম' : '👑 1st') : idx === 1 ? (currentLang === 'bn' ? '🥈 ২য়' : '🥈 2nd') : idx === 2 ? (currentLang === 'bn' ? '🥉 ৩য়' : '🥉 3rd') : `#${idx + 1}`;
                 row.innerHTML = `<span>${medal} — <strong>${p.name}</strong></span> <span style="color:#ffd700; font-weight:900;">💎 ${p.totalPoints} pts</span>`;
                 listEl.appendChild(row);
             });
@@ -1721,7 +1972,7 @@
                     r.innerText = `${formatOrdinal(p.rank)} (+${getPointsForRank(p.rank)})`; header.appendChild(r);
                 } else if (p.isLast) {
                     const l = document.createElement('div'); l.className = 'rank-tag rank-last';
-                    l.innerText = '❌ LAST'; header.appendChild(l);
+                    l.innerText = t('lastTag'); header.appendChild(l);
                 }
                 seat.appendChild(header);
 
